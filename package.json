@@ -4,12 +4,24 @@
   "description": "",
   "main": "index.js",
   "scripts": {
-    "test": "echo \"Error: no test specified\" && exit 1"
+    "dev": "pnpm run --parallel \"/^dev:.*/\"",
+    "dev:client": "vite",
+    "dev:server": "node --watch src/server/main.js",
+    "build": "vite build"
   },
   "keywords": [],
   "author": "",
   "license": "ISC",
   "type": "module",
   "private": true,
-  "packageManager": "pnpm@12.30.1"
+  "packageManager": "pnpm@12.30.1",
+  "dependencies": {
+    "@hono/node-server": "^1.19.20",
+    "hono": "^4.13.27",
+    "vue": "^3.5.48"
+  },
+  "devDependencies": {
+    "@vitejs/plugin-vue": "^6.1.2",
+    "vite": "^7.3.8"
+  }
 }

@@ -1,6 +1,10 @@
 # Dependencies
 node_modules/
 
+# Agent
+.agent
+.claude
+
 # Build
 dist/
 coverage/
@@ -29,3 +33,5 @@ logs/
 .vscode/*
 !.vscode/extensions.json
 !.vscode/settings.json
+
+# gent
