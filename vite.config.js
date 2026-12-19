@@ -18,7 +18,8 @@ export default defineConfig({
     strictPort: true,
 
     proxy: {
-      '/api': serverUrl
+      // 結尾要有斜線：只轉送 /api/... 給後端，否則前端自己的 /api.js 也會被轉走
+      '/api/': serverUrl
     }
   }
 })

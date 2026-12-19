@@ -12,6 +12,8 @@ const isProduction = process.env.NODE_ENV === 'production'
 const app = createApp({
   store: openStore(join(dataDir, 'data.db')),
   provider: createOpenAIProvider(envProviderConfig()),
+  // 回合結算用 VARIABLE_LLM_*，沒填的欄位沿用主模型（ADR-0004）
+  settlementProvider: createOpenAIProvider(envProviderConfig(), { role: 'variable' }),
   contentDir,
   clientDir: isProduction ? './dist/client' : undefined
 })

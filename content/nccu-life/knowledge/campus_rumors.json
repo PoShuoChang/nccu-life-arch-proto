@@ -1,0 +1,85 @@
+[
+  {
+    "id": "RUM-001",
+    "category": "campus_rumors",
+    "title": "等車和走路到底哪個比較快",
+    "content": "山上宿舍學生常討論雨天與尖峰時段校園公車隊伍很長，有時等下去未必比步行划算。官方確實有校園接駁系統，但排隊長度屬每日情境。非常適合轉為遊戲事件：`等公車 / 走好漢坡 / 翹掉第一節`。",
+    "tags": [
+      "校園公車",
+      "排隊",
+      "下雨",
+      "遲到"
+    ],
+    "locations": [
+      "行政大樓",
+      "山上校區"
+    ],
+    "source_type": "rumor",
+    "source_url": "https://www.dcard.tw/f/nccu/p/234316569",
+    "verified": false,
+    "credibility": "medium",
+    "safe_as_fact": false
+  },
+  {
+    "id": "RUM-002",
+    "category": "campus_rumors",
+    "title": "動物園分館梗其實不是完全亂講",
+    "content": "學生會用「木柵動物園分館」形容校園動物很多。這是玩笑，但官方生態調查確實記錄山羌、白鼻心、大赤鼯鼠、食蟹獴、蛙類、蛇類等多種野生動物。因此這個迷因的有趣之處，在於誇張名稱背後真的有很高的生態多樣性。",
+    "tags": [
+      "動物園分館",
+      "野生動物",
+      "後山",
+      "迷因"
+    ],
+    "locations": [
+      "政大後山",
+      "山上校區"
+    ],
+    "source_type": "rumor",
+    "source_url": "https://www.nccu.edu.tw/p/404-1000-16024.php?Lang=zh-tw",
+    "verified": false,
+    "credibility": "medium",
+    "safe_as_fact": false
+  },
+  {
+    "id": "RUM-003",
+    "category": "campus_rumors",
+    "title": "考試週有人像住在圖書館",
+    "content": "學生網路語言常把長時間泡在圖書館的人戲稱為「地縛靈」。這不是政大官方稱呼，但達賢與中正圖書館確實在考試期間有特殊使用安排，反映考試週座位需求。遊戲可以讓角色連續數天在圖書館讀書，壓力下降或上升依個性而定。",
+    "tags": [
+      "期中",
+      "期末",
+      "圖書館",
+      "地縛靈"
+    ],
+    "locations": [
+      "中正圖書館",
+      "達賢圖書館"
+    ],
+    "source_type": "rumor",
+    "source_url": "https://www.lib.nccu.edu.tw/p/403-1000-100-1.php?Lang=zh-tw",
+    "verified": false,
+    "credibility": "medium",
+    "safe_as_fact": false
+  },
+  {
+    "id": "RUM-004",
+    "category": "campus_rumors",
+    "title": "校園地圖和學生腦內地圖是兩回事",
+    "content": "政大山坡地形讓「怎麼走比較省力」成為生活技能。官方地圖標示道路與建築，但學生實際移動往往會自行形成樓梯、電梯、後門、接駁等組合。這種知識很適合作為 NPC 傳授，而不需要硬編一條永久有效的「秘密通道」。",
+    "tags": [
+      "捷徑",
+      "新生",
+      "校園地圖",
+      "山上"
+    ],
+    "locations": [
+      "山上校區"
+    ],
+    "source_type": "rumor",
+    "source_url": "https://bdmap.nccu.edu.tw/",
+    "verified": false,
+    "credibility": "medium",
+    "safe_as_fact": false
+  }
+]

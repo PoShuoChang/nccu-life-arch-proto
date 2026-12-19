@@ -86,7 +86,7 @@ cp .env.example .env
 | `LLM_BASE_URL` | （必填） | OpenAI Chat Completions 相容 API 的位址，例如 `https://api.openai.com/v1` |
 | `LLM_API_KEY` | （必填） | API key |
 | `LLM_MODEL` | （必填） | 模型名稱 |
-| `VARIABLE_LLM_BASE_URL`、`VARIABLE_LLM_API_KEY`、`VARIABLE_LLM_MODEL` | 沿用主模型 | 選填，變量獨立更新用的模型（之後的功能），只會覆寫有填的欄位 |
+| `VARIABLE_LLM_BASE_URL`、`VARIABLE_LLM_API_KEY`、`VARIABLE_LLM_MODEL` | 沿用主模型 | 選填，回合結算（裁定數值變化、決定選項）用的模型，只會覆寫有填的欄位 |
 
 `HOST`、`PORT` 這類設定統一由 `src/server/config.js` 讀取；後端和 Vite 開發伺服器的 proxy 共用這一份，所以只要改一個地方。LLM 設定則是每次送出回合時才讀取，缺少的話，回合會回傳錯誤並列出缺少哪些變數。key 不會經過任何 API 回傳給前端。
 
@@ -98,7 +98,10 @@ cp .env.example .env
 .
 ├── src/
 │   ├── client/          前端（Vue）。這裡同時是 Vite 的 root
-│   │   ├── App.vue      遊玩畫面
+│   │   ├── App.vue      在開始畫面和遊戲畫面之間切換
+│   │   ├── components/  開始畫面、卡片式遊玩畫面、純聊天畫面
+│   │   ├── styles/      設計 tokens 和共用樣式
+│   │   ├── api.js       呼叫 API、讀取回合的 SSE
 │   │   └── sse.js       解析 SSE 串流
 │   ├── server/          後端（Hono），只負責收送和寫入
 │   │   ├── app.js       用 createApp() 建立 app（依賴從外部傳入），不會啟動伺服器，方便測試
@@ -106,16 +109,20 @@ cp .env.example .env
 │   │   ├── provider-config.js  從 .env 讀 LLM 設定
 │   │   ├── config.js    讀取 HOST、PORT、DATA_DIR、CONTENT_DIR（後端和 Vite 共用）
 │   │   └── main.js      進入點：組裝真正的依賴，然後啟動伺服器
-│   ├── core/            組裝管線，不依賴 Hono 和 Vue
+│   ├── core/            遊戲引擎和組裝管線，不依賴 Hono 和 Vue
 │   │   ├── assembly.js  模組的形狀、依 slot 排序組成 messages、afterResponse
-│   │   ├── pack.js      載入劇本包（pack.yaml）
+│   │   ├── pack.js      載入劇本包（pack.yaml 和它引用的檔案）
+│   │   ├── fields.js    欄位描述 → zod
 │   │   ├── round.js     一個回合：組裝 → 串流 → afterResponse
-│   │   ├── modules/     內建模組（system、history）
+│   │   ├── game/        遊戲引擎：時間軸、抽事件、條件、回合結算、結局
+│   │   ├── knowledge/   知識圖（GraphRAG）
+│   │   ├── modules/     內建模組（system、character、variables、timeline、event、graphrag、history）
 │   │   └── provider/    provider 的形狀和 OpenAI 相容的實作
 │   └── shared/          預留給前後端共用的程式碼（還沒有內容）
-├── content/             劇本包（目前只有 minimal）
+├── content/             劇本包：minimal（純聊天）、nccu-life（政大生活模擬器）
 ├── tests/
 │   ├── core/            組裝、劇本包、模組、provider、依賴邊界
+│   ├── game/            遊戲引擎、回合結算、知識圖、nccu-life 的內容檢查
 │   ├── server/          透過 HTTP 測試 API
 │   └── helpers.js       測試用的 app 和假 provider
 ├── docs/
@@ -152,7 +159,7 @@ cp .env.example .env
 import { makeTestApp, scriptedProvider } from './tests/helpers.js'
 
 const provider = scriptedProvider(async function* () { yield '你好' })
-const { app } = makeTestApp({ provider })   // 記憶體資料庫 + 暫存的 demo 劇本包
+const { app } = makeTestApp({ provider })   // 記憶體資料庫 + 暫存的 demo、quest 劇本包
 const res = await app.request('/api/health')
 ```
 
@@ -161,7 +168,6 @@ const res = await app.request('/api/health')
 已經決定的事項（OpenAI 相容 API、SQLite 訊息樹、劇本包只是資料、維持 JavaScript）見 [`docs/adr/`](docs/adr/)。還沒決定的：
 
 - 專案正式名稱：RolePlayLab 還是 Mimesis
-- 模組的 `beforeRequest` 要繼續同時執行，還是改成依序執行，讓後面的模組讀得到前面模組放進 ctx 的資料（做時間軸、事件模組之前要決定）
 
 ## 給 AI agent
 
@@ -170,3 +176,5 @@ const res = await app.request('/api/health')
 ## 授權
 
 ISC（見 `package.json`）
+
+`content/nccu-life/assets/icons/` 的圖示來自 [Tabler Icons](https://tabler.io/icons)，MIT 授權，授權條款放在同一個資料夾的 `Tabler-LICENSE.txt`。

@@ -1,0 +1,19 @@
+# 大二上・期末：社團交接
+id: y2s1-final
+category: activities
+title: 期末週撞上社團交接
+description: 期末考和社團幹部交接排在同一週。學長姐問你要不要接下一屆的職位，報告的截止日也一個接一個逼近。
+tags: [期末, 社團, 學生活動]
+choices:
+  - id: take-the-role
+    label: 接下幹部職位
+    hint: 責任變重，但能學到帶人和規劃。
+    effects: { skills: 5, social: 5, experience: 4, stress: 4 }
+  - id: help-handover-only
+    label: 只幫忙交接，不接職位
+    hint: 維持關係，也保住讀書時間。
+    effects: { social: 3, academic: 3, stress: 1 }
+  - id: step-back
+    label: 先退出社團專心課業
+    hint: 成績穩住了，生活圈變小一點。
+    effects: { academic: 6, social: -3, stress: -2 }

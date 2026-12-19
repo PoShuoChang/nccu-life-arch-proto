@@ -1,0 +1,137 @@
+[
+  {
+    "id": "academics-01",
+    "category": "academics",
+    "title": "選課與加退選",
+    "content": "學期初依個人課程規劃處理選課與加退選；時程、規則及名額以教務處當學期公告為準。",
+    "tags": [
+      "academics"
+    ],
+    "locations": [
+      "國立政治大學校園"
+    ],
+    "source_type": "scenario",
+    "source_url": null,
+    "verified": false
+  },
+  {
+    "id": "academics-02",
+    "category": "academics",
+    "title": "通識課程規劃",
+    "content": "通識課程可以納入個人學習規劃。類別、認列與畢業要求應以當年度課程及學籍規定為準。",
+    "tags": [
+      "academics"
+    ],
+    "locations": [
+      "國立政治大學校園"
+    ],
+    "source_type": "scenario",
+    "source_url": null,
+    "verified": false
+  },
+  {
+    "id": "academics-03",
+    "category": "academics",
+    "title": "早八課程的早晨",
+    "content": "早晨趕課是常見的大學生活情境。前一晚準備教材與確認交通，可以降低匆忙感。",
+    "tags": [
+      "academics"
+    ],
+    "locations": [
+      "國立政治大學校園"
+    ],
+    "source_type": "scenario",
+    "source_url": null,
+    "verified": false
+  },
+  {
+    "id": "academics-04",
+    "category": "academics",
+    "title": "期中考週",
+    "content": "期中考週可能讓課業安排變得密集。將複習拆成短時段並保留休息，有助於管理壓力。",
+    "tags": [
+      "academics"
+    ],
+    "locations": [
+      "國立政治大學校園"
+    ],
+    "source_type": "scenario",
+    "source_url": null,
+    "verified": false
+  },
+  {
+    "id": "academics-05",
+    "category": "academics",
+    "title": "期末報告與考試",
+    "content": "學期末常需同時處理報告、考試與其他承諾。提前確認截止時間是通用的時間管理做法。",
+    "tags": [
+      "academics"
+    ],
+    "locations": [
+      "國立政治大學校園"
+    ],
+    "source_type": "scenario",
+    "source_url": null,
+    "verified": false
+  },
+  {
+    "id": "academics-06",
+    "category": "academics",
+    "title": "分組報告協作",
+    "content": "分組作業需要協調分工、時程與溝通方式。小組成員可先約定交付內容及檢查時間。",
+    "tags": [
+      "academics"
+    ],
+    "locations": [
+      "國立政治大學校園"
+    ],
+    "source_type": "scenario",
+    "source_url": null,
+    "verified": false
+  },
+  {
+    "id": "academics-07",
+    "category": "academics",
+    "title": "學分與畢業規劃",
+    "content": "修課與畢業要求依學院、學系及入學年度而異；請以校方和系所正式規定核對，不應用通用數字代替。",
+    "tags": [
+      "academics"
+    ],
+    "locations": [
+      "國立政治大學校園"
+    ],
+    "source_type": "scenario",
+    "source_url": null,
+    "verified": false
+  },
+  {
+    "id": "academics-08",
+    "category": "academics",
+    "title": "雙主修與輔系探索",
+    "content": "雙主修或輔系可能增加跨領域學習機會，也需要檢視課程負擔。資格、申請時程與規定請查校方公告。",
+    "tags": [
+      "academics"
+    ],
+    "locations": [
+      "國立政治大學校園"
+    ],
+    "source_type": "scenario",
+    "source_url": null,
+    "verified": false
+  },
+  {
+    "id": "academics-09",
+    "category": "academics",
+    "title": "交換學生準備",
+    "content": "交換計畫可能涉及校內甄選、語言與學分規劃。各年度合作名額與申請資格須以國合處公告為準。",
+    "tags": [
+      "academics"
+    ],
+    "locations": [
+      "國立政治大學校園"
+    ],
+    "source_type": "scenario",
+    "source_url": null,
+    "verified": false
+  }
+]

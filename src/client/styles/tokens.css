@@ -1,0 +1,30 @@
+/* 設計 tokens：色票和字型沿用 nccu-life 的 tokens.css，名稱改成通用的 --rpl- 前綴。 */
+:root {
+  --rpl-ink: #492a1b;
+  --rpl-brand: #a65931;
+  --rpl-brand-hover: #914722;
+  --rpl-highlight: #ffe577;
+  --rpl-page: #fff5dd;
+  --rpl-card: #fff9eb;
+  --rpl-field: #fffef8;
+  --rpl-track: #ecd7ba;
+  --rpl-fill: #c4835b;
+  --rpl-gain: #7e4b2b;
+  --rpl-loss: #781010;
+  --rpl-alert: #a7382d;
+  --rpl-tape: #f7ce60;
+  --rpl-muted: #92765d;
+  --rpl-line: #d9c3a2;
+  --rpl-soft: #f7e6bb;
+  --rpl-text: 'Huninn', 'Noto Sans TC', sans-serif;
+  --rpl-number: 'Nunito', sans-serif;
+  --rpl-card-radius: 26px;
+  --rpl-modal-radius: 36px;
+  --rpl-option-radius: 18px;
+  --rpl-input-radius: 16px;
+  --rpl-card-shadow: 2px 7px 0 var(--rpl-ink);
+  --rpl-modal-shadow: 6px 11px 0 var(--rpl-ink);
+  --rpl-enter: cubic-bezier(.33, 1, .68, 1);
+  --rpl-exit: cubic-bezier(.32, 0, .67, 0);
+  --rpl-between: cubic-bezier(.65, 0, .35, 1);
+}

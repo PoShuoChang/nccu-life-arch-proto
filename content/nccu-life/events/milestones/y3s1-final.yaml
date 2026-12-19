@@ -1,0 +1,19 @@
+# 大三上・期末：實習申請
+id: y3s1-final
+category: money
+title: 期末考週的實習申請
+description: 暑期實習的申請在期末週截止。履歷還是空白的，期末報告也還沒動工，身邊已經有同學拿到面試通知。
+tags: [期末, 時間管理, 壓力]
+choices:
+  - id: apply-many
+    label: 熬夜把履歷投出去
+    hint: 機會變多，期末會很辛苦。
+    effects: { skills: 4, experience: 4, academic: -2, stress: 7 }
+  - id: ask-career-center
+    label: 找學長姐和職涯中心改履歷
+    hint: 慢一點，但投得比較精準。
+    effects: { skills: 4, social: 3, stress: 3 }
+  - id: skip-this-round
+    label: 這次先不申請，顧好期末
+    hint: 成績穩住，實習等下次。
+    effects: { academic: 6, stress: -2 }

@@ -1,0 +1,137 @@
+[
+  {
+    "id": "student_life-01",
+    "category": "student_life",
+    "title": "室友的作息協調",
+    "content": "室友可能有不同的睡眠與讀書習慣。透過友善溝通約定安靜時段與共用空間使用方式，可以減少摩擦。",
+    "tags": [
+      "student_life"
+    ],
+    "locations": [
+      "國立政治大學校園"
+    ],
+    "source_type": "scenario",
+    "source_url": null,
+    "verified": false
+  },
+  {
+    "id": "student_life-02",
+    "category": "student_life",
+    "title": "系隊練習",
+    "content": "參加系隊能認識同學並培養運動習慣；練習時間與招募方式由各隊自行公告。",
+    "tags": [
+      "student_life"
+    ],
+    "locations": [
+      "國立政治大學校園"
+    ],
+    "source_type": "scenario",
+    "source_url": null,
+    "verified": false
+  },
+  {
+    "id": "student_life-03",
+    "category": "student_life",
+    "title": "社團探索",
+    "content": "社團提供課業之外的興趣與人際交流機會。招生活動及社團資訊以學生社團公告為準。",
+    "tags": [
+      "student_life"
+    ],
+    "locations": [
+      "國立政治大學校園"
+    ],
+    "source_type": "scenario",
+    "source_url": null,
+    "verified": false
+  },
+  {
+    "id": "student_life-04",
+    "category": "student_life",
+    "title": "系學會活動",
+    "content": "系學會可能協助舉辦系上交流或活動。活動內容依各系學會規劃，遊戲情境不影射特定團體。",
+    "tags": [
+      "student_life"
+    ],
+    "locations": [
+      "國立政治大學校園"
+    ],
+    "source_type": "scenario",
+    "source_url": null,
+    "verified": false
+  },
+  {
+    "id": "student_life-05",
+    "category": "student_life",
+    "title": "迎新與宿營",
+    "content": "迎新活動可能幫助新生認識同學與校園。日期、形式及參與方式依主辦單位通知為準。",
+    "tags": [
+      "student_life"
+    ],
+    "locations": [
+      "國立政治大學校園"
+    ],
+    "source_type": "scenario",
+    "source_url": null,
+    "verified": false
+  },
+  {
+    "id": "student_life-06",
+    "category": "student_life",
+    "title": "系烤的分工",
+    "content": "系上聚會可能透過分工準備餐點與場地。事先確認採買、清潔與飲食需求有助活動順利。",
+    "tags": [
+      "student_life"
+    ],
+    "locations": [
+      "國立政治大學校園"
+    ],
+    "source_type": "scenario",
+    "source_url": null,
+    "verified": false
+  },
+  {
+    "id": "student_life-07",
+    "category": "student_life",
+    "title": "打工和實習的平衡",
+    "content": "打工或實習能帶來經驗，也會占用時間。安排時應考量課程、休息與個人承受程度。",
+    "tags": [
+      "student_life"
+    ],
+    "locations": [
+      "國立政治大學校園"
+    ],
+    "source_type": "scenario",
+    "source_url": null,
+    "verified": false
+  },
+  {
+    "id": "student_life-08",
+    "category": "student_life",
+    "title": "感情與人際界線",
+    "content": "同儕互動中尊重彼此的意願與界線很重要。遇到困擾時可以向信任的人或校內資源求助。",
+    "tags": [
+      "student_life"
+    ],
+    "locations": [
+      "國立政治大學校園"
+    ],
+    "source_type": "scenario",
+    "source_url": null,
+    "verified": false
+  },
+  {
+    "id": "student_life-09",
+    "category": "student_life",
+    "title": "課業與生活平衡",
+    "content": "保留睡眠、用餐與休息時間是持續投入課業的重要部分。計畫可依當週負荷調整。",
+    "tags": [
+      "student_life"
+    ],
+    "locations": [
+      "國立政治大學校園"
+    ],
+    "source_type": "scenario",
+    "source_url": null,
+    "verified": false
+  }
+]

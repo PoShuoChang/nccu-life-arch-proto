@@ -1,0 +1,106 @@
+[
+  {
+    "id": "LEG-001",
+    "category": "urban_legends",
+    "title": "騎馬銅像半夜會換腳",
+    "content": "政大學生間流傳一個很經典的玩笑式都市傳說：深夜經過山上的騎馬銅像時，馬會偷偷換一隻腳站。後續版本甚至發展成「投硬幣後會載你上山」或「帶你逛校園」。學生貼文也直接承認多數這類故事帶有編造與惡搞成分，所以最適合在遊戲中由學長姐用半真半假的語氣講給新生聽。",
+    "tags": [
+      "都市傳說",
+      "銅像",
+      "馬",
+      "深夜",
+      "新生嚇人"
+    ],
+    "locations": [
+      "好漢坡附近",
+      "山上校區"
+    ],
+    "source_type": "urban_legend",
+    "source_url": "https://www.dcard.tw/f/nccu/p/256702283",
+    "verified": false,
+    "credibility": "low",
+    "safe_as_fact": false
+  },
+  {
+    "id": "LEG-002",
+    "category": "urban_legends",
+    "title": "精神堡壘附近的軍裝學長傳說",
+    "content": "一則學生間流傳的故事，聲稱深夜在精神堡壘附近會看到穿軍裝的人影，並把故事與早期政大歷史及戰亂年代牽連。公開學生討論本身也呈現「一屆傳一屆」的口述性質，沒有可靠證據證實靈異內容。適合做成 NPC 傳聞，而不是世界觀中的確定超自然事件。",
+    "tags": [
+      "精神堡壘",
+      "軍裝",
+      "校園傳說",
+      "夜間"
+    ],
+    "locations": [
+      "百年樓",
+      "精神堡壘"
+    ],
+    "source_type": "urban_legend",
+    "source_url": "https://www.dcard.tw/f/nccu/p/240252678",
+    "verified": false,
+    "credibility": "low",
+    "safe_as_fact": false
+  },
+  {
+    "id": "LEG-003",
+    "category": "urban_legends",
+    "title": "綜院 751 的惡寒故事",
+    "content": "學生都市傳說文章中，751 教室被塑造成綜院怪談地點之一，故事利用「高樓」、「夜間」、「教室上方空間」等元素製造恐怖感。來源作者同時提醒，靈異部分很多都是學生創作，因此知識庫應明確讓模型知道它是故事素材。",
+    "tags": [
+      "綜院751",
+      "怪談",
+      "夜間",
+      "教室"
+    ],
+    "locations": [
+      "綜合院館"
+    ],
+    "source_type": "urban_legend",
+    "source_url": "https://www.dcard.tw/f/nccu/p/256702283",
+    "verified": false,
+    "credibility": "low",
+    "safe_as_fact": false
+  },
+  {
+    "id": "LEG-004",
+    "category": "urban_legends",
+    "title": "沒有值班卻替你指路的管理員",
+    "content": "同一批綜院故事中流傳一則典型校園鬼故事：研究生深夜離開大樓，在黑暗中獲得「管理員」指引，隔天卻被告知當時沒有管理員。故事結構與各地常見的校園怪談高度相似，無法證實，應以 folklore 處理。",
+    "tags": [
+      "綜院",
+      "管理員",
+      "深夜",
+      "研究生",
+      "鬼故事"
+    ],
+    "locations": [
+      "綜合院館"
+    ],
+    "source_type": "urban_legend",
+    "source_url": "https://www.dcard.tw/f/nccu/p/256702283",
+    "verified": false,
+    "credibility": "low",
+    "safe_as_fact": false
+  },
+  {
+    "id": "LEG-005",
+    "category": "urban_legends",
+    "title": "沒人敢拿的紫色雨傘",
+    "content": "學生創作的「政大都市傳說特輯」中，有一把長期躺在傘架、始終沒人拿走的紫色雨傘，被刻意塑造成詭異物件。這個故事其實非常適合遊戲：玩家在下大雨時只剩那把傘，選項可以是「拿走」、「淋雨」、「問警衛」。不需要設定真的有鬼。",
+    "tags": [
+      "雨傘",
+      "下雨",
+      "都市傳說",
+      "選擇事件"
+    ],
+    "locations": [
+      "政大校園"
+    ],
+    "source_type": "urban_legend",
+    "source_url": "https://www.dcard.tw/f/nccu/p/256702283",
+    "verified": false,
+    "credibility": "low",
+    "safe_as_fact": false
+  }
+]

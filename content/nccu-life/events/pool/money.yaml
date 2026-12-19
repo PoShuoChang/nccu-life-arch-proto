@@ -1,0 +1,115 @@
+# 由 nccu-life 的事件轉換而來（一次性腳本，見 .scratch/prompt-builder/spec.md「移植 nccu-life 的內容」）。
+- id: low-budget
+  type: main
+  category: money
+  title: 月底生活費有點緊
+  description: 看了看錢包，你開始盤點接下來幾天的支出。
+  tags:
+    - 金錢
+    - 時間管理
+  when:
+    path: money
+    op: <=
+    value: 25
+  choices:
+    - id: plan-weekly-budget
+      label: 先排一份簡單預算
+      hint: 花點時間規劃，焦慮感下降但娛樂變少。
+      effects:
+        stress: -3
+        academic: 1
+        experience: 2
+    - id: take-extra-shift
+      label: 詢問能否多排一班
+      hint: 可能增加收入，也會消耗體力。
+      effects:
+        money: 5
+        stress: 3
+        experience: 2
+    - id: ask-family
+      label: 向家人商量支援
+      hint: 短期壓力減少，但需要開口討論財務。
+      effects:
+        money: 4
+        stress: -2
+        social: 1
+        experience: 2
+- id: work-class-conflict
+  type: main
+  category: money
+  title: 打工排班撞上課程
+  description: 你發現排班時間和課程準備撞在一起，得重新協調。
+  tags:
+    - 金錢
+    - 時間管理
+  choices:
+    - id: keep-shift
+      label: 照常完成班次
+      hint: 收入照計畫入帳，但讀書時間變少。
+      effects:
+        money: 3
+        academic: -2
+        stress: 2
+        skills: 2
+        experience: 2
+    - id: swap-shift
+      label: 詢問同事能否換班
+      hint: 少賺一點，替課業留出空間。
+      requires:
+        path: money
+        op: ">="
+        value: 1
+      effects:
+        money: -1
+        academic: 2
+        stress: -1
+        social: 1
+        skills: 2
+        experience: 2
+    - id: reduce-hours
+      label: 和主管討論減少工時
+      hint: 短期收入降低，換回較穩定的作息。
+      requires:
+        path: money
+        op: ">="
+        value: 2
+      effects:
+        money: -2
+        stress: -3
+        skills: 2
+        experience: 2
+- id: empty-wallet
+  type: advanced
+  category: money
+  title: 可用生活費快見底了
+  description: 盤點近期支出後，你發現手邊的生活費已不足以應付接下來幾天。
+  tags:
+    - 金錢
+    - 時間管理
+  when:
+    path: money
+    op: <=
+    value: 3
+  probability: 1
+  choices:
+    - id: make-emergency-budget
+      label: 先安排必要支出
+      hint: 減少非必要花費，讓剩下的錢用得更久。
+      effects:
+        stress: -5
+        experience: 2
+    - id: ask-for-support
+      label: 向信任的人求助
+      hint: 先取得一筆周轉金，並增加一點人際連結。
+      effects:
+        money: 8
+        social: 2
+        stress: 2
+        experience: 2
+    - id: look-for-extra-shift
+      label: 詢問短期打工機會
+      hint: 增加一些收入，也會消耗體力。
+      effects:
+        money: 5
+        stress: 4
+        experience: 2

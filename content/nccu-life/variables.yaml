@@ -1,0 +1,7 @@
+# 六項核心數值，範圍 0~200（nccu-life 的 GAME_RULES）
+academic:   { type: number, label: 學業, min: 0, max: 200, default: 50 }
+skills:     { type: number, label: 技能, min: 0, max: 200, default: 35 }
+social:     { type: number, label: 人脈, min: 0, max: 200, default: 30 }
+stress:     { type: number, label: 壓力, min: 0, max: 200, default: 25 }
+money:      { type: number, label: 金錢, min: 0, max: 200, default: 100 }
+experience: { type: number, label: 經歷, min: 0, max: 200, default: 0 }

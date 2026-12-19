@@ -17,10 +17,11 @@ import { assemble, runAfterResponse } from './assembly.js'
  * @param {import('./provider/types.js').ChatProvider} options.provider
  * @param {AbortSignal} options.signal
  * @param {(delta: string) => void | Promise<void>} options.onText  每收到一段文字就呼叫一次
+ * @param {import('./game/engine.js').RoundState} [options.state]  遊戲引擎算好的狀態；純聊天的劇本包沒有
  * @returns {Promise<RoundResult>}
  */
-export async function runRound({ pack, history, input, provider, signal, onText }) {
-  const ctx = { pack, history, input }
+export async function runRound({ pack, history, input, provider, signal, onText, state }) {
+  const ctx = { pack, history, input, state }
   const messages = await assemble(pack.modules, ctx)
 
   let output = ''

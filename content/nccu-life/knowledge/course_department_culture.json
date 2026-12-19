@@ -1,0 +1,103 @@
+[
+  {
+    "id": "ACA-001",
+    "category": "course_department_culture",
+    "title": "政大的選課有分發與遞補機制",
+    "content": "政大選課具有初選、分發、加退選與遞補等機制，不宜讓模擬器把選課寫成「凌晨十二點大家同時按 F5」。實際規則會調整，遊戲可以抽象成「志願／分發／候補」三階段。",
+    "tags": [
+      "選課",
+      "分發",
+      "遞補",
+      "課表"
+    ],
+    "locations": [
+      "online"
+    ],
+    "source_type": "official",
+    "source_url": "https://aca.nccu.edu.tw/download/course/114選課說明.pdf",
+    "verified": true,
+    "credibility": "high",
+    "safe_as_fact": true
+  },
+  {
+    "id": "ACA-002",
+    "category": "course_department_culture",
+    "title": "第一堂課才知道這門課到底長什麼樣",
+    "content": "開課初期教師通常會介紹課程內容、評分方式與要求，學生也會在加退選階段評估是否保留。因此遊戲可以在開學第一週大量生成「去聽第一堂」「退掉」「改選別的」事件。",
+    "tags": [
+      "第一週",
+      "加退選",
+      "課程大綱",
+      "試課"
+    ],
+    "locations": [
+      "各教室"
+    ],
+    "source_type": "official",
+    "source_url": "https://oic.nccu.edu.tw/Post/859",
+    "verified": true,
+    "credibility": "high",
+    "safe_as_fact": true
+  },
+  {
+    "id": "ACA-003",
+    "category": "course_department_culture",
+    "title": "選課系統本身就是新生第一個 Boss",
+    "content": "公開學生討論中，新生反覆詢問學分上下限、通識、必修、搶課與加簽。這種「制度理解焦慮」非常適合模擬器新手階段；可以讓學長姐 NPC 提醒，而不是用長篇教學畫面硬塞規則。",
+    "tags": [
+      "新生",
+      "選課",
+      "焦慮",
+      "學分"
+    ],
+    "locations": [
+      "online",
+      "系辦"
+    ],
+    "source_type": "scenario",
+    "source_url": "https://www.dcard.tw/f/nccu/p/259530955",
+    "verified": false,
+    "credibility": "medium",
+    "safe_as_fact": false
+  },
+  {
+    "id": "ACA-004",
+    "category": "course_department_culture",
+    "title": "選課資訊是一種社交貨幣",
+    "content": "政大學生存在選課交流社群，會交換課程心得、老師風格與選課策略。對遊戲來說可以建立「課程口碑」系統：NPC 推薦不一定可靠，而玩家自己修過後才能形成真實評價。",
+    "tags": [
+      "熱門課",
+      "選課交流",
+      "課程評價",
+      "社群"
+    ],
+    "locations": [
+      "online"
+    ],
+    "source_type": "official",
+    "source_url": "https://www.dcard.tw/f/nccu/p/229421134",
+    "verified": true,
+    "credibility": "medium",
+    "safe_as_fact": true
+  },
+  {
+    "id": "ACA-005",
+    "category": "course_department_culture",
+    "title": "老學長姐的選課故事不一定適用新生",
+    "content": "政大公告自 115 學年度第 2 學期起將紙本加簽暨退課作業線上化。因此知識庫應保留時間欄位。NPC 可以說「我們以前還要拿紙跑系辦」，但系統不該讓 2027 年角色真的依舊使用過時流程。",
+    "tags": [
+      "加簽",
+      "線上化",
+      "校務制度",
+      "世代差異"
+    ],
+    "locations": [
+      "online"
+    ],
+    "source_type": "official",
+    "source_url": "https://moltke.nccu.edu.tw/Registration/registration.do?action=conferenceInfo&conferenceID=X27325",
+    "verified": true,
+    "credibility": "high",
+    "safe_as_fact": true
+  }
+]

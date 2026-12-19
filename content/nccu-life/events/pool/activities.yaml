@@ -1,0 +1,218 @@
+# 由 nccu-life 的事件轉換而來（一次性腳本，見 .scratch/prompt-builder/spec.md「移植 nccu-life 的內容」）。
+- id: club-invite
+  type: main
+  category: activities
+  title: 社團夥伴邀你留下來
+  description: 活動剛結束，幾位夥伴邀你一起參加下次的企劃。
+  tags:
+    - 社團
+    - 社交
+  choices:
+    - id: volunteer
+      label: 接下一項小任務
+      hint: 投入更多時間，換來參與感和人際連結。
+      effects:
+        social: 6
+        stress: 2
+        skills: 1
+        experience: 3
+      flags:
+        - club_involved
+    - id: join-casually
+      label: 先以一般成員參加
+      hint: 保留自己的時間，也維持社團互動。
+      effects:
+        social: 3
+        skills: 1
+        experience: 3
+      flags:
+        - club_involved
+    - id: decline-kindly
+      label: 婉拒並說明最近課業多
+      hint: 把時間留給自己，少一些社交收穫。
+      effects:
+        stress: -2
+        social: -1
+        skills: 1
+        experience: 3
+- id: campus-event
+  type: main
+  category: activities
+  title: 校園活動正在熱鬧進行
+  description: 校園裡有活動攤位和表演聲，你的朋友也傳訊息問要不要一起去。
+  tags:
+    - 社團聯展
+    - 學生活動
+  choices:
+    - id: help-at-booth
+      label: 留下來幫忙顧攤
+      hint: 多花體力，獲得參與感和人際交流。
+      effects:
+        social: 5
+        skills: 1
+        experience: 2
+    - id: walk-around
+      label: 逛逛活動攤位
+      hint: 輕鬆感受氣氛，也可能認識新朋友。
+      requires:
+        path: money
+        op: ">="
+        value: 1
+      effects:
+        money: -1
+        social: 3
+        skills: 1
+        experience: 2
+    - id: keep-plans
+      label: 照原本計畫去讀書
+      hint: 維持自己的安排，錯過一些活動熱鬧。
+      effects:
+        academic: 3
+        stress: 1
+        skills: 1
+        experience: 2
+- id: club-room-booking
+  type: main
+  category: activities
+  title: 社團教室臨時需要調整
+  description: 原本預定的活動空間有變，你和夥伴得快速想出替代安排。
+  tags:
+    - 社團
+    - 社交
+  choices:
+    - id: move-outdoors
+      label: 改到戶外集合
+      hint: 活動照常進行，也讓大家多一點交流。
+      effects:
+        social: 4
+        skills: 1
+        experience: 3
+    - id: use-common-area
+      label: 改用公共空間
+      hint: 順利找到地方，但需要大家一起整理。
+      effects:
+        social: 2
+        academic: 1
+        skills: 1
+        experience: 3
+    - id: reschedule-activity
+      label: 和夥伴另約時間
+      hint: 今天先休息，活動延期讓人有些可惜。
+      effects:
+        stress: -2
+        skills: 1
+        experience: 3
+- id: random-campus-flyer
+  type: random
+  category: activities
+  title: 收到一張活動傳單
+  description: 有人遞來一張校園活動傳單，活動內容看起來和你的興趣有些關聯。
+  tags:
+    - 生態
+    - 校園
+  probability: 0.08
+  choices:
+    - id: save-flyer
+      label: 收下傳單看看時間
+      hint: 留一個未來參加活動的可能。
+      effects:
+        social: 1
+        experience: 1
+    - id: ask-about-event
+      label: 多問幾句活動內容
+      hint: 了解活動資訊，也和現場的人聊了幾句。
+      effects:
+        social: 2
+        experience: 1
+    - id: politely-decline
+      label: 婉拒並繼續行程
+      hint: 專注完成原本的安排。
+      effects:
+        academic: 1
+        experience: 1
+- id: random-baozhong-tea-festival
+  type: random
+  category: activities
+  title: 包種茶節的午後
+  description: 校園裡飄著茶香，朋友邀你去看看包種茶節的活動。你可以停下手邊安排，感受一下校園節慶的氣氛。
+  tags:
+    - 社團聯展
+    - 學生活動
+    - 包種茶節
+    - 校園文化
+  probability: 0.08
+  choices:
+    - id: join-tea-activity
+      label: 和朋友一起參加活動
+      hint: 多認識一些校園文化，也和朋友留下共同回憶。
+      effects:
+        social: 2
+        experience: 3
+        skills: 1
+    - id: learn-about-tea
+      label: 逛逛攤位了解包種茶
+      hint: 花一點時間認識在地茶文化，帶著新話題回到日常。
+      effects:
+        skills: 2
+        experience: 2
+        stress: -1
+    - id: keep-current-plan
+      label: 先完成原本安排
+      hint: 把活動留待下次，維持自己的步調。
+      effects:
+        academic: 2
+        skills: 1
+        experience: 2
+- id: advanced-general-convener
+  type: advanced
+  category: activities
+  title: 接下總召的邀請
+  description: 籌備團隊希望你擔任下一場大型活動的總召。這會帶來責任，也讓你有機會把想法真正落實。
+  tags:
+    - 社團
+    - 學生活動
+    - 組織
+    - 領導
+  stages:
+    - y2s1
+    - y2s2
+    - y3s1
+    - y3s2
+    - y4s1
+  when:
+    and:
+      - path: social
+        op: ">="
+        value: 50
+      - path: experience
+        op: ">="
+        value: 5
+      - flag: club_involved
+  probability: 1
+  choices:
+    - id: lead-event
+      label: 接下總召並組成工作團隊
+      hint: 承擔高強度協調工作，累積領導經驗。
+      effects:
+        skills: 7
+        social: 8
+        experience: 8
+        stress: 7
+      flags:
+        - convener_completed
+    - id: co-lead
+      label: 提議和夥伴共同負責
+      hint: 分擔壓力，仍能參與重要決策。
+      effects:
+        skills: 5
+        social: 6
+        experience: 8
+        stress: 5
+      flags:
+        - convener_completed
+    - id: decline-convener
+      label: 婉拒，先完成目前承諾
+      hint: 保留時間照顧課業與既有安排。
+      effects:
+        academic: 2
+        stress: -3

@@ -1,4 +1,5 @@
 import { describe, expect, it } from 'vitest'
+import { createOpenAIProvider } from '../../src/core/provider/openai.js'
 import { envProviderConfig } from '../../src/server/provider-config.js'
 
 const main = { LLM_BASE_URL: 'https://a/v1', LLM_API_KEY: 'k1', LLM_MODEL: 'big' }
@@ -32,5 +33,19 @@ describe('envProviderConfig', () => {
     const source = envProviderConfig(env)
     Object.assign(env, main)
     expect(source.get('main').model).toBe('big')
+  })
+
+  it('回合結算的 provider（role: variable）送出 VARIABLE_LLM_MODEL，沒填的欄位沿用主模型', async () => {
+    const sent = []
+    const fakeFetch = async (url, init) => {
+      sent.push({ url, auth: init.headers.authorization, model: JSON.parse(init.body).model })
+      return new Response('data: [DONE]\n\n', { status: 200 })
+    }
+    const env = { ...main, VARIABLE_LLM_MODEL: 'small' }
+    const provider = createOpenAIProvider(envProviderConfig(env), { role: 'variable', fetch: fakeFetch })
+    for await (const _ of provider.stream([], { signal: new AbortController().signal })) {
+      // 沒有內容
+    }
+    expect(sent).toEqual([{ url: 'https://a/v1/chat/completions', auth: 'Bearer k1', model: 'small' }])
   })
 })

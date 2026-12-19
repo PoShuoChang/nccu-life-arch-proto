@@ -1,0 +1,326 @@
+# 由 nccu-life 的事件轉換而來（一次性腳本，見 .scratch/prompt-builder/spec.md「移植 nccu-life 的內容」）。
+- id: library-full
+  type: main
+  category: study
+  title: 圖書館座位滿了
+  description: 常坐的位置已經有人，你得決定今天要在哪裡讀書。
+  tags:
+    - 圖書館
+    - 自習
+    - 達賢圖書館
+  choices:
+    - id: find-another-floor
+      label: 多繞幾層找位子
+      hint: 花時間找座位，最後找到一處安靜角落。
+      effects:
+        stress: 3
+        academic: 4
+        skills: 2
+        experience: 1
+    - id: study-outside
+      label: 到戶外找個地方讀
+      hint: 環境沒那麼安靜，但心情輕鬆一些。
+      effects:
+        academic: 1
+        stress: -2
+        skills: 2
+        experience: 1
+    - id: return-to-dorm
+      label: 回宿舍讀書
+      hint: 省下找位子的時間，也容易被其他事情分心。
+      effects:
+        academic: -1
+        skills: 2
+        experience: 1
+- id: midterm-cram
+  type: main
+  category: study
+  title: 期中考前的臨時抱佛腳
+  description: 考試範圍比你記得的還多，今晚的安排突然變得重要。
+  tags:
+    - 期中
+    - 讀書
+    - 壓力
+  choices:
+    - id: study-late
+      label: 再讀一個時段
+      hint: 多準備一些，但精神和壓力都會受影響。
+      effects:
+        academic: 8
+        stress: 7
+        skills: 2
+        experience: 1
+    - id: make-a-plan
+      label: 整理重點後休息
+      hint: 用較穩定的節奏準備，成績提升有限但壓力較小。
+      effects:
+        academic: 4
+        stress: 1
+        skills: 2
+        experience: 1
+    - id: ask-a-friend
+      label: 找同學一起複習
+      hint: 交換筆記和觀念，也增加一點社交連結。
+      effects:
+        academic: 5
+        social: 3
+        stress: 2
+        skills: 2
+        experience: 1
+- id: group-project
+  type: main
+  category: study
+  title: 分組報告遇到溝通落差
+  description: 組員對分工的理解不太一樣，截止日卻沒有因此變遠。
+  tags:
+    - 讀書
+    - 選課
+    - 課表
+  choices:
+    - id: coordinate-tasks
+      label: 重新整理分工與期限
+      hint: 花心力協調，讓大家對接下來的工作更清楚。
+      effects:
+        stress: 2
+        academic: 4
+        social: 2
+        skills: 2
+        experience: 1
+    - id: do-extra-work
+      label: 先把缺口補起來
+      hint: 報告進度前進，但你得額外承擔工作量。
+      effects:
+        academic: 6
+        stress: 6
+        social: -2
+        skills: 2
+        experience: 1
+    - id: request-help
+      label: 和組員坦白討論困難
+      hint: 進度暫時慢一點，換來較公平的分工。
+      effects:
+        stress: -2
+        social: 3
+        academic: 1
+        skills: 2
+        experience: 1
+- id: missed-course
+  type: main
+  category: study
+  title: 想選的課沒有選上
+  description: 選課結果和預期不同，你需要決定如何安排這學期。
+  tags:
+    - 選課
+    - 加退選
+    - 加簽
+  choices:
+    - id: find-alternative
+      label: 研究替代課程
+      hint: 花時間調整課表，仍能找到新的學習方向。
+      effects:
+        stress: 3
+        academic: 2
+        skills: 2
+        experience: 1
+    - id: ask-for-add
+      label: 詢問是否有候補方式
+      hint: 多做一些功課，但結果仍不一定。
+      effects:
+        stress: 4
+        academic: 1
+        skills: 2
+        experience: 1
+    - id: take-a-break
+      label: 先接受結果休息一下
+      hint: 暫時放下焦慮，之後再重新規劃。
+      effects:
+        stress: -4
+        skills: 2
+        experience: 1
+- id: deadline-near
+  type: main
+  category: study
+  title: 報告截止時間逼近
+  description: 課程平台提醒你，報告期限就在眼前。
+  tags:
+    - 讀書
+    - 選課
+    - 課表
+  choices:
+    - id: finish-tonight
+      label: 今晚把報告完成
+      hint: 成果更完整，但會犧牲一些體力。
+      effects:
+        academic: 8
+        stress: 5
+        skills: 2
+        experience: 1
+    - id: submit-current
+      label: 整理現有內容先交出去
+      hint: 準時完成，品質和壓力取得折衷。
+      effects:
+        academic: 3
+        stress: -1
+        skills: 2
+        experience: 1
+    - id: ask-extension
+      label: 詢問是否能延後繳交
+      hint: 承受不確定性，但能多爭取一點時間。
+      effects:
+        stress: 3
+        academic: 1
+        social: 1
+        skills: 2
+        experience: 1
+- id: course-announcement
+  type: main
+  category: study
+  title: 課堂公布新的小作業
+  description: 下課前老師補充了一項短作業，你得決定何時安排進度。
+  tags:
+    - 讀書
+    - 選課
+    - 課表
+  choices:
+    - id: start-outline
+      label: 先列出作業大綱
+      hint: 趁記憶清楚先整理方向，之後比較好接續。
+      effects:
+        academic: 3
+        stress: -1
+        skills: 2
+        experience: 1
+      flags:
+        - cross_field_curious
+    - id: ask-classmate
+      label: 和同學確認要求
+      hint: 釐清細節，也多建立一點課堂互動。
+      effects:
+        social: 2
+        academic: 1
+        stress: -1
+        skills: 2
+        experience: 1
+    - id: schedule-later
+      label: 先記進行事曆
+      hint: 保留現在的安排，但要記得之後回來處理。
+      effects:
+        stress: 1
+        skills: 2
+        experience: 1
+- id: study-group-chat
+  type: main
+  category: study
+  title: 讀書群組突然熱鬧起來
+  description: 同學在群組分享考試重點與疑問，你得決定要不要加入討論。
+  tags:
+    - 讀書
+    - 選課
+    - 課表
+  choices:
+    - id: join-discussion
+      label: 加入討論整理重點
+      hint: 交換觀念後更有方向，但注意力消耗不少。
+      effects:
+        academic: 4
+        social: 2
+        stress: 2
+        skills: 2
+        experience: 1
+      flags:
+        - cross_field_curious
+    - id: read-only
+      label: 先閱讀同學整理的內容
+      hint: 吸收部分資訊，保留自己的讀書節奏。
+      effects:
+        academic: 2
+        stress: -1
+        skills: 2
+        experience: 1
+      flags:
+        - cross_field_curious
+    - id: mute-for-now
+      label: 暫時關閉群組通知
+      hint: 把注意力留給手邊進度，避免被訊息打斷。
+      effects:
+        academic: 2
+        stress: 1
+        skills: 2
+        experience: 1
+- id: random-open-study-space
+  type: random
+  category: study
+  title: 意外找到安靜的空間
+  description: 原本以為沒有座位，轉個彎卻發現一處安靜的空間正好空著。
+  tags:
+    - 讀書
+    - 選課
+    - 課表
+  probability: 0.1
+  choices:
+    - id: use-the-quiet-space
+      label: 趁空檔整理筆記
+      hint: 安靜環境讓你更容易集中精神。
+      effects:
+        academic: 3
+        stress: -1
+        skills: 2
+        experience: 1
+    - id: take-a-short-break
+      label: 先坐下休息一下
+      hint: 短暫歇腳後再繼續今天的安排。
+      effects:
+        stress: -2
+        skills: 2
+        experience: 1
+- id: advanced-double-major
+  type: advanced
+  category: study
+  title: 雙主修申請的抉擇
+  description: 跨領域課程讓你愈來愈確定另一個專業方向。你開始評估雙主修所需的時間與投入。
+  tags:
+    - 選課
+    - 學分
+    - 系所
+    - 雙主修
+    - 跨域
+  stages:
+    - y1s2
+    - y2s1
+    - y2s2
+    - y3s1
+  when:
+    and:
+      - path: academic
+        op: ">="
+        value: 65
+      - path: skills
+        op: ">="
+        value: 40
+      - flag: cross_field_curious
+  probability: 1
+  choices:
+    - id: apply-double-major
+      label: 正式準備雙主修申請
+      hint: 投入時間規劃課程與申請資料。
+      effects:
+        academic: 4
+        skills: 10
+        experience: 8
+        stress: 8
+      flags:
+        - double_major_started
+    - id: take-electives
+      label: 先用選修課持續探索
+      hint: 保留彈性，循序累積第二專長。
+      effects:
+        academic: 3
+        skills: 7
+        experience: 4
+        stress: 2
+    - id: stay-focused
+      label: 專注完成原主修規劃
+      hint: 把資源留給目前最重要的學業目標。
+      effects:
+        academic: 5
+        stress: -2

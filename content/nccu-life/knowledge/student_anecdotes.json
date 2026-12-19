@@ -1,0 +1,125 @@
+[
+  {
+    "id": "ANE-001",
+    "category": "student_anecdotes",
+    "title": "「原來學校真的在山上」",
+    "content": "新生剛入學時，地圖上的距離看起來不遠，實際爬過一次才會理解高度差。這可以作為新手劇情：玩家第一次徒步去山上，抵達教室時 energy 已先被扣掉。",
+    "tags": [
+      "新生",
+      "好漢坡",
+      "體力",
+      "第一次"
+    ],
+    "locations": [
+      "好漢坡"
+    ],
+    "source_type": "student_anecdote",
+    "source_url": "https://www.dcard.tw/f/nccu/p/234316569",
+    "verified": false,
+    "credibility": "medium",
+    "safe_as_fact": false
+  },
+  {
+    "id": "ANE-002",
+    "category": "student_anecdotes",
+    "title": "「隊伍這麼長，我是不是直接走？」",
+    "content": "政大校園公車與坡地讓「等還是走」變成非常自然的微型決策。這種小事比大事件更能讓大學生模擬器有真實感，而且非常適合即時事件系統。",
+    "tags": [
+      "等車",
+      "好漢坡",
+      "決策",
+      "遲到"
+    ],
+    "locations": [
+      "行政大樓",
+      "山上"
+    ],
+    "source_type": "student_anecdote",
+    "source_url": "https://oic.nccu.edu.tw/Post/866",
+    "verified": false,
+    "credibility": "medium",
+    "safe_as_fact": false
+  },
+  {
+    "id": "ANE-003",
+    "category": "student_anecdotes",
+    "title": "一週後課表可能跟原本完全不同",
+    "content": "加退選期間，學生會根據第一堂課的課綱、作業、評分與個人興趣重新決定課表。遊戲第一週可以讓玩家自由度較高，但第二週後鎖定課表，強化學期節奏感。",
+    "tags": [
+      "加退選",
+      "第一週",
+      "課表",
+      "試課"
+    ],
+    "locations": [
+      "各教室"
+    ],
+    "source_type": "official",
+    "source_url": "https://oic.nccu.edu.tw/Post/859",
+    "verified": true,
+    "credibility": "high",
+    "safe_as_fact": true
+  },
+  {
+    "id": "ANE-004",
+    "category": "student_anecdotes",
+    "title": "平常很空的讀書計畫在考前一次爆發",
+    "content": "考試期間圖書館會調整部分閱覽區使用資格，顯示此時需求較高。遊戲可在期中前自動提高學生 NPC 出現在圖書館的機率，讓整個世界狀態跟著學期進程變化。",
+    "tags": [
+      "期中",
+      "圖書館",
+      "讀書",
+      "壓力"
+    ],
+    "locations": [
+      "中正圖書館",
+      "達賢圖書館"
+    ],
+    "source_type": "official",
+    "source_url": "https://www.lib.nccu.edu.tw/p/403-1000-100-1.php?Lang=zh-tw",
+    "verified": true,
+    "credibility": "high",
+    "safe_as_fact": true
+  },
+  {
+    "id": "ANE-005",
+    "category": "student_anecdotes",
+    "title": "一件小事可以同時打擊體力、心情和出席率",
+    "content": "對坡地校園而言，忘傘並不是單純「淋雨」。它會改變你要不要等車、是否回宿舍拿傘、是否遲到。這種事件非常適合讓遊戲數值產生連鎖反應。",
+    "tags": [
+      "下雨",
+      "雨傘",
+      "上山",
+      "遲到"
+    ],
+    "locations": [
+      "政大校園"
+    ],
+    "source_type": "student_anecdote",
+    "source_url": "https://www.dcard.tw/f/nccu/p/256702283",
+    "verified": false,
+    "credibility": "medium",
+    "safe_as_fact": false
+  },
+  {
+    "id": "ANE-006",
+    "category": "student_anecdotes",
+    "title": "政大怪談有時可能只是飛鼠",
+    "content": "政大夜間確有大赤鼯鼠等野生動物活動，因此遊戲可以故意把夜間野生動物事件與都市傳說混合：先描述樹上巨大聲響與黑影，最後揭曉只是飛鼠；偶爾不揭曉，保留校園傳說的趣味。",
+    "tags": [
+      "飛鼠",
+      "夜間",
+      "怪談",
+      "誤認"
+    ],
+    "locations": [
+      "山上校區",
+      "後山"
+    ],
+    "source_type": "student_anecdote",
+    "source_url": "https://www.nccu.edu.tw/p/404-1000-16024.php?Lang=zh-tw",
+    "verified": false,
+    "credibility": "medium",
+    "safe_as_fact": false
+  }
+]

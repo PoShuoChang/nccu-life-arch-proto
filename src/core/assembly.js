@@ -26,8 +26,10 @@ export const SLOTS = Object.freeze(['system', 'before-history', 'history', 'afte
  * 模組在 beforeRequest / afterResponse 收到的 ctx。
  * @typedef {object} ModuleContext
  * @property {import('./pack.js').Pack} pack  目前的劇本包，用 pack.readText() 讀檔
- * @property {ChatMessage[]} history  從頭到目前位置的訊息，舊的在前
+ * @property {(ChatMessage & { snapshot?: any })[]} history  從頭到目前位置的訊息，舊的在前；AI 訊息可能帶著快照
  * @property {string} input  這回合玩家送出的內容
+ * @property {import('./game/engine.js').RoundState} [state]  遊戲引擎在 assemble() 之前算好的狀態；
+ *   只有劇本包有 game 區塊時才有。beforeRequest 是同時執行的，所以模組之間要共用的資料都從這裡讀
  */
 
 /**

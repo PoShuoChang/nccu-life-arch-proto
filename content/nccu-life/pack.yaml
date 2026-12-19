@@ -1,0 +1,34 @@
+# 政大生活模擬器：內容移植自 .ref/nccu-life。
+name: 政大生活模擬器
+game:
+  settlementPrompt: settlement.md
+  effects:
+    perVariableLimit: 10   # 每項效果 -10 ~ +10
+    budget: 18             # 一般事件的效果絕對值總和上限
+    advancedBudget: 30     # ADVANCED 事件的上限
+    retries: 1
+  randomEventProbability: 0.18
+ui:
+  # 抽事件轉盤的類別；icon 是 assets/ 底下的路徑（圖示來自 Tabler Icons，MIT 授權）
+  categories:
+    - { id: study, label: 課業與選課, icon: icons/study.svg }
+    - { id: activities, label: 社團與節慶, icon: icons/activities.svg }
+    - { id: food, label: 校園飲食, icon: icons/food.svg }
+    - { id: money, label: 打工與收支, icon: icons/money.svg }
+    - { id: transport, label: 通勤與交通, icon: icons/transport.svg }
+    - { id: friends, label: 朋友與聚會, icon: icons/friends.svg }
+    - { id: dorm, label: 宿舍生活, icon: icons/dorm.svg }
+    - { id: rest, label: 壓力與休息, icon: icons/rest.svg }
+    - { id: animals, label: 校園動物, icon: icons/animals.svg }
+    - { id: legend, label: 校園傳說, icon: icons/legend.svg }
+modules:
+  - id: system
+  - id: character
+  - id: variables
+  - id: timeline
+  - id: graphrag
+    config: { hops: 2, topK: 5 }
+  - id: history
+    config:
+      maxRounds: 12
+  - id: event

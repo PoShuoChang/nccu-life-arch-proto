@@ -1,0 +1,11 @@
+# 8 個學期；一般事件依 3,2,3,2,3,2,3,2 分配，共 20 個。
+# 前 7 個學期以期末大時間點結束，大四下的一般事件結束後就是畢業（結局）。
+stages:
+  - { id: y1s1, label: 大一上, eventsBefore: 3, milestone: events/milestones/y1s1-final.yaml }
+  - { id: y1s2, label: 大一下, eventsBefore: 2, milestone: events/milestones/y1s2-final.yaml }
+  - { id: y2s1, label: 大二上, eventsBefore: 3, milestone: events/milestones/y2s1-final.yaml }
+  - { id: y2s2, label: 大二下, eventsBefore: 2, milestone: events/milestones/y2s2-final.yaml }
+  - { id: y3s1, label: 大三上, eventsBefore: 3, milestone: events/milestones/y3s1-final.yaml }
+  - { id: y3s2, label: 大三下, eventsBefore: 2, milestone: events/milestones/y3s2-final.yaml }
+  - { id: y4s1, label: 大四上, eventsBefore: 3, milestone: events/milestones/y4s1-final.yaml }
+  - { id: y4s2, label: 大四下, eventsBefore: 2 }

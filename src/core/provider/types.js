@@ -8,7 +8,7 @@
  */
 
 /**
- * 'main' 是主模型；'variable' 是獨立更新變量用的模型（之後的功能）。
+ * 'main' 是主模型（敘事）；'variable' 是回合結算用的模型。
  * @typedef {'main' | 'variable'} ProviderRole
  */
 

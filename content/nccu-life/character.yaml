@@ -1,0 +1,6 @@
+name: { type: string, label: 你的名字, maxLength: 40 }
+department:
+  type: enum
+  label: 科系
+  options: [中文系, 政治系, 企管系, 傳播學院, 外文系, 其他]
+  default: 中文系

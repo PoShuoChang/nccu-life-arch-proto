@@ -1,0 +1,19 @@
+# 大四上・期末：畢業前的最後一個期末
+id: y4s1-final
+category: study
+title: 畢業專題和最後的期末
+description: 畢業專題的期中審查剛結束，老師要你們大改方向。期末考、求職、研究所推甄的消息同時擠進來，你得決定最後這段路要怎麼走。
+tags: [期末, 讀書, 壓力, 系所]
+choices:
+  - id: polish-capstone
+    label: 全力修改畢業專題
+    hint: 作品變得完整，其他事先放一邊。
+    effects: { skills: 6, academic: 3, experience: 3, stress: 4 }
+  - id: start-job-hunt
+    label: 開始找工作、投履歷
+    hint: 為畢業後鋪路，專題就先維持及格。
+    effects: { experience: 5, money: 3, skills: 2, stress: 4 }
+  - id: prepare-grad-school
+    label: 準備研究所推甄
+    hint: 讀書和寫讀書計畫，壓力不小。
+    effects: { academic: 7, stress: 5 }

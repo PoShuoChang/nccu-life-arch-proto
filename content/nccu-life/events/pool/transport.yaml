@@ -1,0 +1,59 @@
+# 由 nccu-life 的事件轉換而來（一次性腳本，見 .scratch/prompt-builder/spec.md「移植 nccu-life 的內容」）。
+- id: rainy-morning
+  type: main
+  category: transport
+  title: 木柵的雨來得正是時候
+  description: 早八前開始下雨。上山的步道變得濕滑，校園接駁站也聚起等車的人。
+  tags:
+    - 下雨
+    - 雨傘
+    - 好漢坡
+    - 遲到
+  choices:
+    - id: wait-for-shuttle
+      label: 排隊等校車
+      hint: 晚一點到教室，但不用淋著雨爬坡。
+      effects:
+        stress: 2
+        academic: -1
+        experience: 1
+    - id: walk-in-rain
+      label: 撐傘走上去
+      hint: 趕上課程，鞋襪和心情都受到一點考驗。
+      effects:
+        stress: 5
+        academic: 2
+        experience: 1
+    - id: message-classmate
+      label: 傳訊息問課堂重點
+      hint: 留在室內整理筆記，也承擔缺席的代價。
+      effects:
+        stress: -1
+        academic: -3
+        social: 2
+        experience: 1
+- id: campus-bus-queue
+  type: main
+  category: transport
+  title: 接駁車前排起隊伍
+  description: 你望了一眼隊伍和時間，開始盤算是等車還是改走其他路線。
+  tags:
+    - 校園公車
+    - 排隊
+    - 遲到
+    - 好漢坡
+  choices:
+    - id: stay-in-line
+      label: 繼續排隊
+      hint: 保留體力，接受可能遲到的風險。
+      effects:
+        stress: 4
+        academic: -1
+        experience: 1
+    - id: take-the-hill
+      label: 改走坡道
+      hint: 用體力換取時間，趕到課堂時氣喘吁吁。
+      effects:
+        stress: 2
+        academic: 2
+        experience: 1

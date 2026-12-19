@@ -1,0 +1,72 @@
+# 由 nccu-life 的事件轉換而來（一次性腳本，見 .scratch/prompt-builder/spec.md「移植 nccu-life 的內容」）。
+- id: noisy-roommate
+  type: main
+  category: dorm
+  title: 室友還醒著
+  description: 你已經有點累，室友那邊仍傳來聊天和影片聲。
+  tags:
+    - 宿舍
+    - 室友
+    - 隔音
+  when:
+    path: stress
+    op: ">="
+    value: 25
+  choices:
+    - id: talk-calmly
+      label: 先和室友溝通
+      hint: 需要一點勇氣，但可能一起找到作息共識。
+      effects:
+        social: 2
+        stress: -3
+        skills: 1
+        experience: 1
+    - id: use-earplugs
+      label: 戴耳塞準備睡覺
+      hint: 不引發衝突，睡眠品質略受影響。
+      effects:
+        stress: 2
+        skills: 1
+        experience: 1
+    - id: study-elsewhere
+      label: 帶著書去公共空間
+      hint: 避開噪音繼續讀書，但犧牲休息。
+      effects:
+        academic: 3
+        stress: 3
+        skills: 1
+        experience: 1
+- id: random-dorm-laundry
+  type: random
+  category: dorm
+  title: 洗衣間剛好有人在等
+  description: 你帶著一袋衣服走到洗衣間，發現幾台洗衣機都有人使用。室友建議你們一起安排接下來的時間。
+  tags:
+    - 宿舍
+    - 室友
+    - 宿舍生活
+  probability: 0.08
+  choices:
+    - id: wait-and-chat
+      label: 等候時和室友聊天
+      hint: 洗衣多花了一點時間，彼此也多熟悉一些。
+      effects:
+        social: 2
+        experience: 1
+        stress: 1
+        skills: 1
+    - id: come-back-later
+      label: 先回去做別的事
+      hint: 把等待時間拿去完成一件小事，再回來處理衣服。
+      effects:
+        academic: 1
+        stress: -1
+        skills: 1
+        experience: 1
+    - id: coordinate-turns
+      label: 和大家協調使用順序
+      hint: 幫忙安排輪流，讓等待過程更順暢。
+      effects:
+        skills: 2
+        social: 1
+        experience: 2

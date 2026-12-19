@@ -1,0 +1,19 @@
+# 大二下・期末：要不要申請輔系或雙主修
+id: y2s2-final
+category: study
+title: 期末考和跨領域的念頭
+description: 期末考前，輔系和雙主修的申請也要截止了。你對另一個領域愈來愈好奇，但多修一個學位代表之後兩年都會很滿。
+tags: [期末, 選課, 學分, 系所]
+choices:
+  - id: apply-minor
+    label: 申請輔系
+    hint: 多一個專長，課表會變得很擠。
+    effects: { skills: 6, academic: 2, experience: 3, stress: 5 }
+  - id: audit-first
+    label: 先旁聽幾門課再決定
+    hint: 保留彈性，慢慢探索。
+    effects: { skills: 3, academic: 2, stress: 1 }
+  - id: stay-major
+    label: 專心在本科系
+    hint: 把力氣放在把本科讀好。
+    effects: { academic: 6, stress: -1 }

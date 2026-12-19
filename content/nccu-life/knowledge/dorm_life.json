@@ -1,0 +1,105 @@
+[
+  {
+    "id": "DOR-001",
+    "category": "dorm_life",
+    "title": "住宿地點會直接改變你的每日路線",
+    "content": "政大校內宿舍主要有山上的自強宿舍區與山下的莊敬宿舍區。對遊戲角色而言，「住哪裡」不該只是背景設定，而會影響每天爬坡、搭車、吃飯和上課的時間成本。",
+    "tags": [
+      "自強宿舍",
+      "莊敬宿舍",
+      "山上",
+      "山下"
+    ],
+    "locations": [
+      "自強宿舍",
+      "莊敬宿舍"
+    ],
+    "source_type": "official",
+    "source_url": "https://oic.nccu.edu.tw/Post/353",
+    "verified": true,
+    "credibility": "high",
+    "safe_as_fact": true
+  },
+  {
+    "id": "DOR-002",
+    "category": "dorm_life",
+    "title": "懶得下山後，每樣東西突然都變重要",
+    "content": "山上住宿意味著日常採買需要更多規劃。學生經驗帖常提醒新生生活用品不用一次帶齊，但也會特別注意潮濕、雨季與日用品。這適合轉化成遊戲的「宿舍庫存」或臨時缺東西事件。",
+    "tags": [
+      "宿舍",
+      "生活用品",
+      "山上",
+      "潮濕"
+    ],
+    "locations": [
+      "自強宿舍"
+    ],
+    "source_type": "scenario",
+    "source_url": "https://www.dcard.tw/f/nccu/p/234316569",
+    "verified": false,
+    "credibility": "medium",
+    "safe_as_fact": false
+  },
+  {
+    "id": "DOR-003",
+    "category": "dorm_life",
+    "title": "宿舍條件本身就是事件來源",
+    "content": "公開住宿心得中可見學生抱怨蟑螂、浴室空間、隔音與室友噪音。這類評價高度主觀，也可能因棟別與整修而改變，因此不能描述成「所有宿舍都如此」。比較好的遊戲用法是做成隨機事件：半夜室友吵鬧、發現蟲、洗衣機被占用等。",
+    "tags": [
+      "宿舍",
+      "蟑螂",
+      "隔音",
+      "室友"
+    ],
+    "locations": [
+      "莊敬宿舍",
+      "自強宿舍"
+    ],
+    "source_type": "scenario",
+    "source_url": "https://www.dcard.tw/f/nccu/p/261315632",
+    "verified": false,
+    "credibility": "low",
+    "safe_as_fact": false
+  },
+  {
+    "id": "DOR-004",
+    "category": "dorm_life",
+    "title": "外送員找到你也是一門學問",
+    "content": "學生分享山上住宿叫外送時，需要把宿舍與進出資訊交代清楚。具體門禁規則可能調整，但「住山上、定位和交貨位置比山下複雜」是一個很有真實感的日常事件。",
+    "tags": [
+      "外送",
+      "宿舍",
+      "宵夜",
+      "山上"
+    ],
+    "locations": [
+      "自強宿舍"
+    ],
+    "source_type": "scenario",
+    "source_url": "https://www.dcard.tw/f/nccu/p/242695089",
+    "verified": false,
+    "credibility": "medium",
+    "safe_as_fact": false
+  },
+  {
+    "id": "DOR-005",
+    "category": "dorm_life",
+    "title": "住校不等於永遠不會遲到",
+    "content": "即使住校，山坡地形、接駁與不同教學區仍可能讓學生低估移動時間。「還有十分鐘才出門」可以直接做成風險事件，尤其角色住山上而第一堂在山下、或反過來。",
+    "tags": [
+      "宿舍",
+      "遲到",
+      "跑堂",
+      "校園公車"
+    ],
+    "locations": [
+      "自強宿舍",
+      "山下校區"
+    ],
+    "source_type": "scenario",
+    "source_url": "https://en.cicii.nccu.edu.tw/article-transportation.html",
+    "verified": false,
+    "credibility": "medium",
+    "safe_as_fact": false
+  }
+]

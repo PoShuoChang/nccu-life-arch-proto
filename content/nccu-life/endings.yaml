@@ -1,0 +1,51 @@
+# 畢業結算：照 nccu-life 的 evaluateGraduation 改寫。
+# 分數 = round(六項平均) × 0.65 + 學業 × 0.35 − 壓力懲罰，再夾在 0~200。
+score:
+  average: { of: [academic, skills, social, stress, money, experience], weight: 0.65 }
+  terms:
+    - { variable: academic, weight: 0.35 }
+  penalties:          # 只扣第一個符合的，較重的寫在前面
+    - { when: { path: stress, op: '>=', value: 180 }, value: 15 }
+    - { when: { path: stress, op: '>=', value: 150 }, value: 8 }
+  clamp: [0, 200]
+
+endings:
+  - id: honors
+    label: 卓越畢業
+    when: { path: score, op: '>=', value: 125 }
+    prompt: >-
+      寫畢業典禮那天。四年下來，玩家在課業和生活之間都留下了扎實的成績。
+      呼應這四年的幾個關鍵選擇，讓這份成就感是具體的，而不是空泛的讚美。
+      結尾停在一個安靜、真實的畫面，不要說教。
+  - id: distinction
+    label: 優良畢業
+    when: { path: score, op: '>=', value: 95 }
+    prompt: >-
+      寫畢業典禮那天。玩家的大學生活有起有落，但整體走得穩。
+      挑一兩段回憶，讓玩家看見自己這四年的變化。語氣溫暖，帶一點對未來的不確定。
+  - id: pass
+    label: 順利畢業
+    when: { path: score, op: '>=', value: 60 }
+    prompt: >-
+      寫畢業典禮那天。玩家不是最亮眼的那一個，但順利走完了四年。
+      呈現普通大學生的真實感：有遺憾、有好笑的回憶，也有對下一步的迷惘。不要把成績當成人生價值的標準。
+  - id: experienced
+    label: 歷練畢業
+    prompt: >-
+      寫畢業典禮那天。這四年走得跌跌撞撞，很多事沒有照計畫發展。
+      不要寫成失敗，而是寫出玩家從這些經歷裡帶走的東西。語氣誠實，不煽情、不說教。
+
+titles:
+  - { id: campus-organizer, label: 校園活動推手, when: { path: social, op: '>=', value: 126 } }
+  - id: double-major
+    label: 跨域修課達人
+    when: { and: [{ path: skills, op: '>=', value: 125 }, { path: experience, op: '>=', value: 60 }] }
+  - { id: resilient-graduate, label: 逆風前行者, when: { path: stress, op: '>=', value: 180 } }
+  - id: well-rounded
+    label: 全方位探索者
+    when:
+      and:
+        - { path: academic, op: '>=', value: 100 }
+        - { path: skills, op: '>=', value: 100 }
+        - { path: social, op: '>=', value: 100 }
+        - { path: experience, op: '>=', value: 80 }

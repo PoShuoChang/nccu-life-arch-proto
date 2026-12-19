@@ -1,0 +1,19 @@
+# 大一上・期末：第一次的大學期末考
+id: y1s1-final
+category: study
+title: 第一次的大學期末考
+description: 期末考週來了。高中時的讀書方法好像不太管用，學長姐說的「考古題」也不知道該從哪裡找。你得決定怎麼度過這一週。
+tags: [期末, 讀書, 圖書館, 新生]
+choices:
+  - id: library-marathon
+    label: 每天泡在圖書館
+    hint: 讀得扎實，但會把自己繃得很緊。
+    effects: { academic: 8, stress: 6, social: -1 }
+  - id: find-past-exams
+    label: 問學長姐要考古題
+    hint: 認識一些人，讀書也比較有方向。
+    effects: { academic: 5, social: 4, stress: 2 }
+  - id: steady-pace
+    label: 照自己的節奏，不熬夜
+    hint: 成績普通，但精神狀態穩定。
+    effects: { academic: 3, stress: -3 }
