@@ -11,6 +11,9 @@ node_modules/
 .scratch
 skills-lock.json
 
+# Project notes (local explanations, not part of the repo)
+notes/
+
 # Build
 dist/
 coverage/
