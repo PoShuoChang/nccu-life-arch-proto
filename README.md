@@ -1,4 +1,4 @@
-# RolePlayLab
+# nccu-life-arch-proto
 
 > 這是一個實驗性專案，用來嘗試新的架構，不保證穩定。
 
