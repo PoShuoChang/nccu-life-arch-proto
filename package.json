@@ -2,12 +2,14 @@
   "name": "roleplaylab",
   "version": "1.0.0",
   "description": "",
-  "main": "index.js",
   "scripts": {
     "dev": "pnpm run --parallel \"/^dev:.*/\"",
     "dev:client": "vite",
     "dev:server": "node --watch src/server/main.js",
-    "build": "vite build"
+    "build": "vite build",
+    "start": "NODE_ENV=production node src/server/main.js",
+    "test": "vitest run",
+    "test:watch": "vitest --watch"
   },
   "keywords": [],
   "author": "",
@@ -18,10 +20,16 @@
   "dependencies": {
     "@hono/node-server": "^1.19.20",
     "hono": "^4.13.27",
-    "vue": "^3.5.48"
+    "vue": "^3.5.48",
+    "yaml": "^2.9.1",
+    "zod": "^4.6.7"
   },
   "devDependencies": {
     "@vitejs/plugin-vue": "^6.1.2",
-    "vite": "^7.3.8"
+    "vite": "^7.3.8",
+    "vitest": "^5.1.2"
+  },
+  "engines": {
+    "node": ">=24"
   }
 }

@@ -1,0 +1,7 @@
+# 最小的劇本包：只有 system prompt 和對話紀錄。
+name: 最小劇本包
+modules:
+  - id: system
+  - id: history
+    config:
+      maxRounds: 20

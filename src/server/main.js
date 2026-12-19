@@ -1,19 +1,25 @@
-import { Hono } from 'hono'
+import { join } from 'node:path'
 import { serve } from '@hono/node-server'
+import { createOpenAIProvider } from '../core/provider/openai.js'
+import { createApp } from './app.js'
+import { contentDir, dataDir, serverConfig, serverUrl } from './config.js'
+import { envProviderConfig } from './provider-config.js'
+import { openStore } from './store.js'
 
-const app = new Hono()
+const isProduction = process.env.NODE_ENV === 'production'
 
-app.get('/api/health', (c) => {
-  return c.json({
-    status: 'ok',
-    message: 'Hono is running'
-  })
+// 在這裡把真正的依賴組裝起來；測試則會換成假的。
+const app = createApp({
+  store: openStore(join(dataDir, 'data.db')),
+  provider: createOpenAIProvider(envProviderConfig()),
+  contentDir,
+  clientDir: isProduction ? './dist/client' : undefined
 })
 
 serve({
   fetch: app.fetch,
-  hostname: '127.0.0.1',
-  port: 3000
+  hostname: serverConfig.host,
+  port: serverConfig.port
 })
 
-console.log('Backend: http://127.0.0.1:3000')
+console.log(`Backend: ${serverUrl}${isProduction ? ' (serving dist/client)' : ''}`)
