@@ -27,7 +27,7 @@ export function createOpenAIProvider(source, { role = 'main', fetch: fetchImpl =
 
       if (!response.ok || !response.body) {
         const detail = await response.text().catch(() => '')
-        throw new ProviderError(`LLM request failed: ${response.status} ${detail}`.trim())
+        throw new ProviderError(`LLM request failed: ${response.status}`, detail)
       }
 
       for await (const data of readSseData(response.body)) {

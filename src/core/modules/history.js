@@ -6,7 +6,7 @@ const configSchema = z.object({
 })
 
 /**
- * 放入最近的對話紀錄，最後接上這回合玩家的輸入。
+ * 放入最近幾回合的訊息，最後接上這回合玩家的輸入。
  *
  * @type {import('../assembly.js').Module}
  */

@@ -23,8 +23,21 @@
  * 能把 messages 送給 LLM、並以串流方式回傳文字的東西。
  *
  * @typedef {object} ChatProvider
- * @property {(messages: { role: string, content: string }[], options: { signal: AbortSignal }) => AsyncIterable<string>} stream
+ * @property {(messages: import('../assembly.js').ChatMessage[], options: { signal: AbortSignal }) => AsyncIterable<string>} stream
  */
 
-/** LLM 設定缺少、請求失敗，或串流中途出錯。 */
-export class ProviderError extends Error {}
+/**
+ * LLM 設定缺少、請求失敗，或串流中途出錯。
+ * message 會顯示給玩家；detail 是上游回傳的原始內容，只記錄在伺服器上，
+ * 因為有些服務會在錯誤內容裡附上（部分遮罩的）API key。
+ */
+export class ProviderError extends Error {
+  /**
+   * @param {string} message
+   * @param {string} [detail]
+   */
+  constructor(message, detail) {
+    super(message)
+    this.detail = detail
+  }
+}

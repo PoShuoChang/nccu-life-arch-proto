@@ -20,7 +20,7 @@ import { z } from 'zod'
 export class PackError extends Error {}
 
 // 只允許小寫英數字和連字號，避免 id 裡出現 ../ 這類路徑。
-const PACK_ID = /^[a-z0-9][a-z0-9-]*$/
+const PACK_ID_PATTERN = /^[a-z0-9][a-z0-9-]*$/
 
 const packYamlSchema = z.object({
   name: z.string().min(1),
@@ -46,7 +46,7 @@ function formatIssues(error) {
  * @returns {Promise<Pack>}
  */
 export async function loadPack(contentDir, id, registry) {
-  if (!PACK_ID.test(id)) throw new PackError(`Invalid pack id: ${id}`)
+  if (!PACK_ID_PATTERN.test(id)) throw new PackError(`Invalid pack id: ${id}`)
   const dir = join(contentDir, id)
 
   let raw

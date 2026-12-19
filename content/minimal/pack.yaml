@@ -1,4 +1,4 @@
-# 最小的劇本包：只有 system prompt 和對話紀錄。
+# 最小的劇本包：只有 system prompt 和最近的訊息。
 name: 最小劇本包
 modules:
   - id: system

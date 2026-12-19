@@ -2,7 +2,7 @@
 
 一個角色扮演應用程式，前端用 Vue 3，後端用 Hono。
 
-> **目前狀態：** 已經打通最小的完整流程：在畫面上和模型串流對話，每回合寫入 SQLite。劇本包目前只有 `minimal`（system prompt + 對話紀錄）。後續工作見 [`.scratch/prompt-builder/`](.scratch/prompt-builder/)。網頁標題暫時叫 `Mimesis`，專案的正式名稱還沒決定。
+> **目前狀態：** 已經打通最小的完整流程：在畫面上送出行動，模型的回應會串流顯示，每個回合寫入 SQLite。劇本包目前只有 `minimal`（system prompt + 最近的訊息）。後續工作記錄在本機的 `.scratch/prompt-builder/`（不進 git）。網頁標題暫時叫 `Mimesis`，專案的正式名稱還沒決定。
 
 ## 技術組成
 
@@ -29,7 +29,7 @@ cp .env.example .env   # 填入 LLM_BASE_URL、LLM_API_KEY、LLM_MODEL
 pnpm dev
 ```
 
-啟動後打開 <http://127.0.0.1:5173>，就可以直接開始對話。
+啟動後打開 <http://127.0.0.1:5173>，就可以直接開始玩。
 
 ## 指令
 
@@ -98,7 +98,7 @@ cp .env.example .env
 .
 ├── src/
 │   ├── client/          前端（Vue）。這裡同時是 Vite 的 root
-│   │   ├── App.vue      對話畫面
+│   │   ├── App.vue      遊玩畫面
 │   │   └── sse.js       解析 SSE 串流
 │   ├── server/          後端（Hono），只負責收送和寫入
 │   │   ├── app.js       用 createApp() 建立 app（依賴從外部傳入），不會啟動伺服器，方便測試
@@ -109,7 +109,7 @@ cp .env.example .env
 │   ├── core/            組裝管線，不依賴 Hono 和 Vue
 │   │   ├── assembly.js  模組的形狀、依 slot 排序組成 messages、afterResponse
 │   │   ├── pack.js      載入劇本包（pack.yaml）
-│   │   ├── turn.js      一個回合：組裝 → 串流 → afterResponse
+│   │   ├── round.js     一個回合：組裝 → 串流 → afterResponse
 │   │   ├── modules/     內建模組（system、history）
 │   │   └── provider/    provider 的形狀和 OpenAI 相容的實作
 │   └── shared/          預留給前後端共用的程式碼（還沒有內容）
@@ -145,9 +145,8 @@ const res = await app.request('/api/health')
 
 ## 尚未決定的事
 
-下面這些方向還沒定，決定之後會寫進 `docs/architecture.md` 或 `docs/adr/`。已經決定的事項（OpenAI 相容 API、SQLite 訊息樹、維持 JavaScript）見 [`docs/adr/`](docs/adr/)。
+下面這些方向還沒定，決定之後會寫進 `docs/architecture.md` 或 `docs/adr/`。已經決定的事項（OpenAI 相容 API、SQLite 訊息樹、維持 JavaScript）見 [`docs/adr/`](docs/adr/)。`src/core` 不依賴 Hono 和 Vue（有測試把關），`src/shared` 放前後端共用的純函式。
 
-- `src/core` 和 `src/shared` 的分工和依賴規則
 - 專案正式名稱：RolePlayLab 還是 Mimesis
 
 ## 給 AI agent

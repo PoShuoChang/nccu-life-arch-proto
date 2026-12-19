@@ -12,12 +12,12 @@ const pendingInput = ref(null) // 送出中的玩家訊息；null 代表目前�
 const streamed = ref('') // 正在串流的 AI 回應
 const error = ref(null)
 const failedInput = ref(null) // 失敗的輸入，給「重試」按鈕用
-const log = ref(null)
+const messageList = ref(null) // 訊息列表的 DOM 元素，用來捲動到底
 let controller = null // 用來中斷目前的回合
 
 async function scrollToEnd() {
   await nextTick() // 等 Vue 更新完 DOM 再捲動
-  log.value?.scrollTo({ top: log.value.scrollHeight })
+  messageList.value?.scrollTo({ top: messageList.value.scrollHeight })
 }
 
 async function loadGame(id) {
@@ -114,7 +114,7 @@ onMounted(async () => {
       <button class="secondary" :disabled="pendingInput !== null" @click="newGame">新遊戲</button>
     </header>
 
-    <section ref="log" class="log">
+    <section ref="messageList" class="log">
       <p v-if="!messages.length && pendingInput === null" class="hint">說點什麼來開始吧。</p>
       <article v-for="m in messages" :key="m.id" :class="['msg', m.role]">{{ m.content }}</article>
       <template v-if="pendingInput !== null">

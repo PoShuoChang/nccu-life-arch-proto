@@ -16,15 +16,24 @@ export const SLOTS = Object.freeze(['system', 'before-history', 'history', 'afte
  */
 
 /**
+ * 送給 LLM 的一則訊息。
+ * @typedef {object} ChatMessage
+ * @property {'system' | 'user' | 'assistant'} role
+ * @property {string} content
+ */
+
+/**
+ * 模組在 beforeRequest / afterResponse 收到的 ctx。
  * @typedef {object} ModuleContext
- * @property {{ role: string, content: string }[]} history  從頭到目前位置的訊息，舊的在前
+ * @property {import('./pack.js').Pack} pack  目前的劇本包，用 pack.readText() 讀檔
+ * @property {ChatMessage[]} history  從頭到目前位置的訊息，舊的在前
  * @property {string} input  這回合玩家送出的內容
  */
 
 /**
  * @typedef {object} Module
  * @property {string} id
- * @property {import('zod').ZodType | null} configSchema  驗證 pack.yaml 裡這個模組的設定
+ * @property {import('zod').ZodType} configSchema  驗證 pack.yaml 裡這個模組的設定
  * @property {(ctx: ModuleContext, config: any) => Promise<Segment[]>} [beforeRequest]
  * @property {(ctx: ModuleContext, config: any, output: string) => Promise<void>} [afterResponse]
  */
@@ -41,7 +50,7 @@ export const SLOTS = Object.freeze(['system', 'before-history', 'history', 'afte
  *
  * @param {ModuleInstance[]} instances
  * @param {ModuleContext} ctx
- * @returns {Promise<{ role: string, content: string }[]>}
+ * @returns {Promise<ChatMessage[]>}
  */
 export async function assemble(instances, ctx) {
   const perModule = await Promise.all(

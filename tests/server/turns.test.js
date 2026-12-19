@@ -33,7 +33,7 @@ describe('POST /api/games/:id/turns', () => {
     ])
   })
 
-  it('下一回合會帶上之前的對話', async () => {
+  it('下一回合會帶上之前的訊息', async () => {
     let n = 0
     const provider = scriptedProvider(async function* () {
       yield `reply ${++n}`
@@ -116,7 +116,7 @@ describe('POST /api/games/:id/turns', () => {
 
     expect(slowEvents.at(-1)).toEqual({
       event: 'error',
-      data: { message: 'The game moved on while this turn was running' }
+      data: { message: 'The game moved on while this round was running' }
     })
     expect((await getMessages(app, gameId)).map((m) => m.content)).toEqual(['fast', 'reply to fast'])
   })

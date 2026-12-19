@@ -87,14 +87,15 @@ describe('createOpenAIProvider', () => {
     expect(await collect(provider.stream([], { signal: signal() }))).toEqual(['你好'])
   })
 
-  it('HTTP 錯誤時丟出包含狀態碼和內容的錯誤', async () => {
-    const fetchImpl = async () =>
-      new Response('{"error":{"message":"Incorrect API key"}}', { status: 401 })
+  it('HTTP 錯誤時：訊息只有狀態碼，上游內容放在 detail（可能含有遮罩過的 key）', async () => {
+    const body = '{"error":{"message":"Incorrect API key provided: sk-ab***yz"}}'
+    const fetchImpl = async () => new Response(body, { status: 401 })
     const provider = createOpenAIProvider(source, { fetch: fetchImpl })
 
-    await expect(collect(provider.stream([], { signal: signal() }))).rejects.toThrow(
-      'LLM request failed: 401'
-    )
+    const error = await collect(provider.stream([], { signal: signal() })).catch((e) => e)
+
+    expect(error.message).toBe('LLM request failed: 401')
+    expect(error.detail).toBe(body)
   })
 
   it('串流中途收到 error 物件時丟出錯誤', async () => {

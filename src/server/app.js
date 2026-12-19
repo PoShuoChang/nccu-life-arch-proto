@@ -4,7 +4,7 @@ import { streamSSE } from 'hono/streaming'
 import { z } from 'zod'
 import { builtinModules } from '../core/modules/index.js'
 import { loadPack, PackError } from '../core/pack.js'
-import { runTurn } from '../core/turn.js'
+import { runRound } from '../core/round.js'
 
 const createGameBody = z.object({ packId: z.string() })
 const turnBody = z.object({ input: z.string().trim().min(1) })
@@ -17,11 +17,23 @@ const turnBody = z.object({ input: z.string().trim().min(1) })
  * @param {import('./store.js').Store} options.store
  * @param {import('../core/provider/types.js').ChatProvider} options.provider
  * @param {string} options.contentDir  放劇本包的目錄
- * @param {Record<string, import('../core/assembly.js').Module>} [options.modules]  可用的模組
  * @param {string} [options.clientDir]  正式環境時，從這個目錄提供打包好的前端
  */
-export function createApp({ store, provider, contentDir, modules = builtinModules, clientDir }) {
+export function createApp({ store, provider, contentDir, clientDir }) {
   const app = new Hono()
+
+  /**
+   * 載入劇本包；劇本包有問題時回傳 { error }，讓路由決定回應的狀態碼。
+   * @returns {Promise<{ pack: import('../core/pack.js').Pack } | { error: string }>}
+   */
+  async function tryLoadPack(packId) {
+    try {
+      return { pack: await loadPack(contentDir, packId, builtinModules) }
+    } catch (error) {
+      if (error instanceof PackError) return { error: error.message }
+      throw error
+    }
+  }
 
   app.get('/api/health', (c) => {
     return c.json({
@@ -34,12 +46,9 @@ export function createApp({ store, provider, contentDir, modules = builtinModule
     const body = createGameBody.safeParse(await c.req.json().catch(() => null))
     if (!body.success) return c.json({ error: 'packId is required' }, 400)
 
-    try {
-      await loadPack(contentDir, body.data.packId, modules)
-    } catch (error) {
-      if (error instanceof PackError) return c.json({ error: error.message }, 400)
-      throw error
-    }
+    // 玩家選了不存在的劇本包 → 請求有誤（400）
+    const loaded = await tryLoadPack(body.data.packId)
+    if ('error' in loaded) return c.json({ error: loaded.error }, 400)
 
     const game = store.createGame(body.data.packId)
     return c.json({ id: game.id, packId: game.packId }, 201)
@@ -58,13 +67,10 @@ export function createApp({ store, provider, contentDir, modules = builtinModule
     const body = turnBody.safeParse(await c.req.json().catch(() => null))
     if (!body.success) return c.json({ error: 'input is required' }, 400)
 
-    let pack
-    try {
-      pack = await loadPack(contentDir, game.packId, modules)
-    } catch (error) {
-      if (error instanceof PackError) return c.json({ error: error.message }, 500)
-      throw error
-    }
+    // 遊戲建立後劇本包才壞掉（作者改壞了檔案）→ 伺服器端的問題（500）
+    const loaded = await tryLoadPack(game.packId)
+    if ('error' in loaded) return c.json({ error: loaded.error }, 500)
+    const { pack } = loaded
     const history = store.pathToHead(game).map(({ role, content }) => ({ role, content }))
 
     return streamSSE(c, async (stream) => {
@@ -74,7 +80,7 @@ export function createApp({ store, provider, contentDir, modules = builtinModule
       stream.onAbort(() => abort.abort())
 
       try {
-        const { output, warnings } = await runTurn({
+        const { output, warnings } = await runRound({
           pack,
           history,
           input: body.data.input,
@@ -94,6 +100,7 @@ export function createApp({ store, provider, contentDir, modules = builtinModule
         })
       } catch (error) {
         if (abort.signal.aborted) return // 玩家已經離開，沒有人會收到錯誤訊息
+        console.error('Round failed:', error, error?.detail ?? '')
         await stream.writeSSE({
           event: 'error',
           data: JSON.stringify({ message: error instanceof Error ? error.message : 'Turn failed' })

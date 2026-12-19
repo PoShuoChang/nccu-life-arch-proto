@@ -24,7 +24,7 @@ import { DatabaseSync } from 'node:sqlite'
 export class StaleHeadError extends Error {}
 
 // 訊息存成一棵樹：每則訊息記錄它的父訊息（ADR-0002）。
-// games.head_id 指向目前位置，從 head 沿著 parent_id 往回走就是目前的對話。
+// games.head_id 指向目前位置，從 head 沿著 parent_id 往回走，就得到目前這條路線上的訊息。
 const SCHEMA = `
 CREATE TABLE IF NOT EXISTS games (
   id TEXT PRIMARY KEY,
@@ -123,7 +123,7 @@ export function openStore(path) {
           assistantId, gameId, userId, 'assistant', round.output, JSON.stringify(round.snapshot), at
         )
         const { changes } = moveHead.run(assistantId, gameId, expectedHeadId)
-        if (changes !== 1) throw new StaleHeadError('The game moved on while this turn was running')
+        if (changes !== 1) throw new StaleHeadError('The game moved on while this round was running')
         db.exec('COMMIT')
       } catch (error) {
         db.exec('ROLLBACK')

@@ -12,7 +12,7 @@ const ENV_SUFFIX = { baseUrl: 'BASE_URL', apiKey: 'API_KEY', model: 'MODEL' }
  */
 export function envProviderConfig(env = process.env) {
   /** 讀取某個前綴（LLM 或 VARIABLE_LLM）的設定，只留下有填的欄位 */
-  const read = (prefix) =>
+  const readPrefixed = (prefix) =>
     Object.fromEntries(
       Object.entries(ENV_SUFFIX)
         .map(([key, suffix]) => [key, env[`${prefix}_${suffix}`]])
@@ -21,7 +21,10 @@ export function envProviderConfig(env = process.env) {
 
   return {
     get(role) {
-      const config = role === 'variable' ? { ...read('LLM'), ...read('VARIABLE_LLM') } : read('LLM')
+      const config =
+        role === 'variable'
+          ? { ...readPrefixed('LLM'), ...readPrefixed('VARIABLE_LLM') }
+          : readPrefixed('LLM')
       const missing = Object.keys(ENV_SUFFIX).filter((key) => !config[key])
       if (missing.length) {
         const names = missing.map((key) => `LLM_${ENV_SUFFIX[key]}`)
