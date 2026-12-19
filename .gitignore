@@ -4,6 +4,7 @@ node_modules/
 # Agent
 .agent
 .claude
+.scratch
 
 # Build
 dist/
