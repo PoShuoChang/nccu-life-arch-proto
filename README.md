@@ -134,7 +134,6 @@ cp .env.example .env
 │   ├── api.md           API 清單
 │   ├── adr/             架構決策紀錄
 │   ├── architecture.md  架構：分層、回合流程、模組、劇本包、資料
-│   ├── open-questions.md 還沒決定的事
 │   └── agents/          給 AI agent 看的工作規則
 ├── GLOSSARY.md          領域用語
 ├── AGENTS.md            給 AI agent 的程式碼約定和工作規則
