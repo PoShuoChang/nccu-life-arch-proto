@@ -1,6 +1,6 @@
 # RolePlayLab
 
-一個角色扮演應用程式，前端用 Vue 3，後端用 Hono。
+單人、在本機執行的劇本式角色扮演遊戲。作者用**劇本包**定義世界和規則，後端依照劇本包的設定，用一串**模組**把 prompt 組好再送給模型。前端用 Vue 3，後端用 Hono。
 
 > **目前狀態：** 已經打通最小的完整流程：在畫面上送出行動，模型的回應會串流顯示，每個回合寫入 SQLite。劇本包目前只有 `minimal`（system prompt + 最近的訊息）。後續工作記錄在本機的 `.scratch/prompt-builder/`（不進 git）。網頁標題暫時叫 `Mimesis`，專案的正式名稱還沒決定。
 
@@ -114,18 +114,31 @@ cp .env.example .env
 │   │   └── provider/    provider 的形狀和 OpenAI 相容的實作
 │   └── shared/          預留給前後端共用的程式碼（還沒有內容）
 ├── content/             劇本包（目前只有 minimal）
-├── tests/               Vitest 測試；helpers.js 提供測試用的 app 和假 provider
+├── tests/
+│   ├── core/            組裝、劇本包、模組、provider、依賴邊界
+│   ├── server/          透過 HTTP 測試 API
+│   └── helpers.js       測試用的 app 和假 provider
 ├── docs/
 │   ├── api.md           API 清單
 │   ├── adr/             架構決策紀錄
-│   ├── architecture.md  架構說明（還沒有內容）
+│   ├── architecture.md  架構：分層、回合流程、模組、劇本包、資料
 │   └── agents/          給 AI agent 看的工作規則
 ├── GLOSSARY.md          領域用語
+├── AGENTS.md            給 AI agent 的程式碼約定和工作規則
 ├── .env.example
 ├── vite.config.js
 ├── vitest.config.js
 └── package.json
 ```
+
+下面這兩個目錄只存在本機，已經列在 `.gitignore` 裡：
+
+- `.scratch/`：issue 和規格（本機的 issue tracker）
+- `.agents/`、`.claude/`：AI agent 的 skill 和設定
+
+## 架構
+
+分層、一個回合的流程、模組怎麼排序、怎麼新增模組、劇本包格式、資料表，都寫在 [`docs/architecture.md`](docs/architecture.md)。
 
 ## API
 
@@ -145,13 +158,14 @@ const res = await app.request('/api/health')
 
 ## 尚未決定的事
 
-下面這些方向還沒定，決定之後會寫進 `docs/architecture.md` 或 `docs/adr/`。已經決定的事項（OpenAI 相容 API、SQLite 訊息樹、維持 JavaScript）見 [`docs/adr/`](docs/adr/)。`src/core` 不依賴 Hono 和 Vue（有測試把關），`src/shared` 放前後端共用的純函式。
+已經決定的事項（OpenAI 相容 API、SQLite 訊息樹、劇本包只是資料、維持 JavaScript）見 [`docs/adr/`](docs/adr/)。還沒決定的：
 
 - 專案正式名稱：RolePlayLab 還是 Mimesis
+- 模組的 `beforeRequest` 要繼續同時執行，還是改成依序執行，讓後面的模組讀得到前面模組放進 ctx 的資料（做時間軸、事件模組之前要決定）
 
 ## 給 AI agent
 
-工作規則（issue 怎麼追蹤、triage 標籤、領域文件放哪裡）寫在 [`AGENTS.md`](AGENTS.md)。
+程式碼約定和工作規則（issue 怎麼追蹤、triage 標籤、領域文件放哪裡）寫在 [`AGENTS.md`](AGENTS.md)。
 
 ## 授權
 
