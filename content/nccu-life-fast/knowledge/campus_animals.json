@@ -1,0 +1,106 @@
+[
+  {
+    "id": "ANI-001",
+    "category": "campus_animals",
+    "title": "晚上可能真的會看到飛鼠",
+    "content": "政大官方生態報導指出，校園可見大赤鼯鼠，傍晚後偶有活動。這比虛構吉祥物更適合當隨機事件：「回宿舍路上樹上突然有大型黑影滑過」——玩家一開始以為靈異事件，結果只是飛鼠。",
+    "tags": [
+      "飛鼠",
+      "大赤鼯鼠",
+      "夜間",
+      "後山"
+    ],
+    "locations": [
+      "政大後山",
+      "山上校區"
+    ],
+    "source_type": "official",
+    "source_url": "https://www.nccu.edu.tw/p/404-1000-16024.php?Lang=zh-tw",
+    "verified": true,
+    "credibility": "high",
+    "safe_as_fact": true
+  },
+  {
+    "id": "ANI-002",
+    "category": "campus_animals",
+    "title": "校園附近的野生動物比想像中豐富",
+    "content": "政大後山調查記錄多種野生哺乳類，包括山羌、白鼻心、食蟹獴等，部分保育類動物也曾現蹤。玩家看到不熟悉動物時，合理反應應是保持距離，不要安排「追上去摸牠」作為正常選項。",
+    "tags": [
+      "山羌",
+      "白鼻心",
+      "食蟹獴",
+      "野生動物"
+    ],
+    "locations": [
+      "政大後山"
+    ],
+    "source_type": "news",
+    "source_url": "https://www.cna.com.tw/news/ahel/202402010179.aspx",
+    "verified": true,
+    "credibility": "high",
+    "safe_as_fact": true
+  },
+  {
+    "id": "ANI-003",
+    "category": "campus_animals",
+    "title": "「雨天走山路注意腳下」不是純都市傳說",
+    "content": "官方校園生態資料記錄好漢坡、環山道路附近可能出現蛇類，包括赤尾青竹絲與龜殼花。遊戲可以偶發「看到蛇」事件，但應導向遠離與通報，而不是鼓勵捕捉。",
+    "tags": [
+      "蛇",
+      "青竹絲",
+      "龜殼花",
+      "好漢坡"
+    ],
+    "locations": [
+      "好漢坡",
+      "環山道路"
+    ],
+    "source_type": "official",
+    "source_url": "https://www.nccu.edu.tw/p/404-1000-16024.php?Lang=zh-tw",
+    "verified": true,
+    "credibility": "high",
+    "safe_as_fact": true
+  },
+  {
+    "id": "ANI-004",
+    "category": "campus_animals",
+    "title": "學生曾把校園野生動物誤認成動物園逃犯",
+    "content": "一篇學生文章描述夜間看到體型比貓大、尾巴長的不明動物，因鄰近動物園而一度懷疑是逃出的動物，甚至聯絡動物園辨識。故事很適合遊戲：玩家遇到陌生動物，社群立刻出現各種猜測。",
+    "tags": [
+      "白鼻心",
+      "不明動物",
+      "動物園",
+      "夜間"
+    ],
+    "locations": [
+      "研究大樓",
+      "商學院附近"
+    ],
+    "source_type": "scenario",
+    "source_url": "https://www.dcard.tw/f/nccu/p/234874347",
+    "verified": false,
+    "credibility": "medium",
+    "safe_as_fact": false
+  },
+  {
+    "id": "ANI-005",
+    "category": "campus_animals",
+    "title": "校園動物事件不一定只有療癒",
+    "content": "政大校園曾有遊蕩犬貓管理與餵食爭議；校方環安單位也負責犬貓及野生動物相關管理。遊戲可以呈現「看到貓很可愛」與「餵食可能造成生態、繁殖與管理問題」的兩面性，而不需要指涉任何特定私人個案。",
+    "tags": [
+      "遊蕩動物",
+      "貓",
+      "狗",
+      "生態",
+      "餵食"
+    ],
+    "locations": [
+      "校園"
+    ],
+    "source_type": "official",
+    "source_url": "https://environ.nccu.edu.tw/PageStaffing?fid=8473",
+    "verified": true,
+    "credibility": "high",
+    "safe_as_fact": true
+  }
+]

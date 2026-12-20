@@ -1,0 +1,155 @@
+- id: friend-dinner
+  type: main
+  category: friends
+  title: 朋友問你要不要一起吃飯
+  description: 同學傳來訊息，說今天想找幾個人一起吃晚餐。
+  tags:
+    - 宵夜
+    - 社交
+    - 指南路
+  choices:
+    - id: stay-for-dinner
+      label: 一起吃晚餐
+      hint: 多花一些生活費，換來放鬆和陪伴。
+      requires:
+        path: money
+        op: ">="
+        value: 3
+      effects:
+        money: -4
+        social: 12
+        stress: -6
+        skills: 2
+        experience: 6
+    - id: short-chat
+      label: 只坐一下聊近況
+      hint: 控制花費與時間，仍能和朋友交流。
+      requires:
+        path: money
+        op: ">="
+        value: 1
+      effects:
+        money: -2
+        social: 6
+        skills: 2
+        experience: 6
+    - id: go-home
+      label: 婉拒並回去休息
+      hint: 省下支出，可能有點錯過相聚的惋惜。
+      effects:
+        stress: -4
+        social: -4
+        skills: 2
+        experience: 6
+- id: random-classmate-greeting
+  type: random
+  category: friends
+  title: 路上遇到認識的同學
+  description: 一位同學剛好也在附近，簡短打聲招呼後，你可以決定要不要多聊幾句。
+  tags:
+    - 社團
+    - 社交
+  probability: 0.1
+  choices:
+    - id: chat-briefly
+      label: 停下來聊近況
+      hint: 多花一點時間，重新連結彼此近況。
+      effects:
+        social: 6
+        stress: -2
+        skills: 2
+        experience: 6
+    - id: exchange-greeting
+      label: 互相問候後繼續行程
+      hint: 短暫互動讓心情好一些，不打亂原本安排。
+      effects:
+        social: 2
+        skills: 2
+        experience: 6
+    - id: keep-moving
+      label: 打聲招呼就先離開
+      hint: 保留自己的時間，也沒有忽略對方。
+      effects:
+        social: 2
+        skills: 2
+        experience: 6
+- id: peer-study-coffee
+  type: main
+  category: friends
+  title: 同學揪去咖啡廳邊讀書邊聊天
+  description: 下課後同學傳訊息問你要不要一起去政大附近的咖啡廳讀書順便聊近況，你可以答應加深感情，或婉拒專心自己的事。
+  tags:
+    - 社交
+    - 指南路
+    - 圖書館
+  choices:
+    - id: go-coffee-together
+      label: 答應一起去咖啡廳邊讀邊聊
+      hint: 花一點飲料錢，跟對方變熟不少，心情也變好。
+      requires:
+        path: money
+        op: ">="
+        value: 2
+      effects:
+        money: -4
+        social: 12
+        academic: 4
+        stress: -6
+    - id: study-library-instead
+      label: 提議改去達賢圖書館安靜一起讀書
+      hint: 省錢又能顧課業，也能增加彼此默契。
+      effects:
+        academic: 10
+        social: 8
+        stress: 2
+    - id: decline-politely
+      label: 婉拒邀約，各自回宿舍處理進度
+      hint: 留給自己完整時間，但對方可能會有點失望。
+      effects:
+        academic: 6
+        social: -6
+        stress: -2
+- id: partner-weekend-date
+  type: advanced
+  category: friends
+  title: 跟交往對象的週末約會
+  description: 難得週末沒排課，你的伴侶傳訊息約你出門約會，問你想去貓空走走、進市區吃大餐，還是改天再約。
+  tags:
+    - 社交
+    - 貓空
+    - 指南路
+  when:
+    flag: has_partner
+  probability: 0.22
+  repeatable: true
+  choices:
+    - id: maokong-date
+      label: 一起去貓空喝茶看夜景聊未來
+      hint: 氣氛浪漫、大幅減壓，感情迅速升溫。
+      requires:
+        path: money
+        op: ">="
+        value: 3
+      effects:
+        money: -6
+        social: 14
+        stress: -14
+        experience: 4
+    - id: campus-walk-date
+      label: 在政大河堤散步吃指南路小吃就好
+      hint: 花費輕鬆又自在，感情穩定加溫。
+      requires:
+        path: money
+        op: ">="
+        value: 1
+      effects:
+        money: -2
+        social: 10
+        stress: -8
+    - id: rain-check-date
+      label: 課業太趕，抱歉地提議下週再補約
+      hint: 顧到課業進度，但對方多少有點失落。
+      effects:
+        academic: 10
+        social: -8
+        stress: 4

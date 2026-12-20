@@ -1,0 +1,122 @@
+[
+  {
+    "id": "campus_culture-01",
+    "category": "campus_culture",
+    "title": "包種茶節",
+    "content": "政大包種茶節包含校系博覽會等活動，提供高中生認識學系的機會；每年活動安排以官方公告為準。",
+    "tags": [
+      "campus_culture"
+    ],
+    "locations": [
+      "國立政治大學校園"
+    ],
+    "source_type": "official",
+    "source_url": "https://aca.nccu.edu.tw/index.php?Itemid=1179&id=2519&lang=zh&option=com_content&view=article",
+    "verified": true
+  },
+  {
+    "id": "campus_culture-02",
+    "category": "campus_culture",
+    "title": "校慶活動週",
+    "content": "校慶相關活動的內容與日期每年不同。可留意校方公告或學生社團資訊，不預設固定節目。",
+    "tags": [
+      "campus_culture"
+    ],
+    "locations": [
+      "國立政治大學校園"
+    ],
+    "source_type": "scenario",
+    "source_url": null,
+    "verified": false
+  },
+  {
+    "id": "campus_culture-03",
+    "category": "campus_culture",
+    "title": "山上與山下的生活節奏",
+    "content": "校園地勢與建築分布讓不同區域的移動體驗有所差異；這是遊戲可採用的校園生活觀察。",
+    "tags": [
+      "campus_culture"
+    ],
+    "locations": [
+      "國立政治大學校園"
+    ],
+    "source_type": "scenario",
+    "source_url": null,
+    "verified": false
+  },
+  {
+    "id": "campus_culture-04",
+    "category": "campus_culture",
+    "title": "考週的圖書館氛圍",
+    "content": "考試期間學生可能增加自習時間，座位需求也會改變。實際開放時間與入館規則依館方公告。",
+    "tags": [
+      "campus_culture"
+    ],
+    "locations": [
+      "國立政治大學校園"
+    ],
+    "source_type": "scenario",
+    "source_url": null,
+    "verified": false
+  },
+  {
+    "id": "campus_culture-05",
+    "category": "campus_culture",
+    "title": "不同學院的日常",
+    "content": "各學院的課程與學習方式多元。遊戲中的學院生活描寫屬概括情境，不代表每位學生經驗。",
+    "tags": [
+      "campus_culture"
+    ],
+    "locations": [
+      "國立政治大學校園"
+    ],
+    "source_type": "scenario",
+    "source_url": null,
+    "verified": false
+  },
+  {
+    "id": "campus_culture-06",
+    "category": "campus_culture",
+    "title": "政大校園用語",
+    "content": "學生可能使用熟悉的建築、地點或接駁站名作為校園方向提示。避免將非正式說法當作校方規定。",
+    "tags": [
+      "campus_culture"
+    ],
+    "locations": [
+      "國立政治大學校園"
+    ],
+    "source_type": "scenario",
+    "source_url": null,
+    "verified": false
+  },
+  {
+    "id": "campus_culture-07",
+    "category": "campus_culture",
+    "title": "迎接高中生的校園日",
+    "content": "校系博覽會期間，學生可能協助介紹校園或學習經驗。活動角色與內容以當年主辦資訊為準。",
+    "tags": [
+      "campus_culture"
+    ],
+    "locations": [
+      "國立政治大學校園"
+    ],
+    "source_type": "scenario",
+    "source_url": null,
+    "verified": false
+  },
+  {
+    "id": "campus_culture-08",
+    "category": "campus_culture",
+    "title": "山城午後的雨",
+    "content": "午後降雨可作為校園劇情氣氛設定，但天氣描述屬虛構情境，並非即時預報。",
+    "tags": [
+      "campus_culture"
+    ],
+    "locations": [
+      "國立政治大學校園"
+    ],
+    "source_type": "scenario",
+    "source_url": null,
+    "verified": false
+  }
+]

@@ -1,0 +1,92 @@
+[
+  {
+    "id": "HIS-001",
+    "category": "campus_history",
+    "title": "政大的校園其實搬過很多次",
+    "content": "政大的歷史並不是從木柵開始。學校前身於南京發展，戰爭期間曾遷往重慶，後來在臺復校。這讓政大的校史帶有非常強烈的「遷徙」性格。若拿來做遊戲，可以讓老校友 NPC 說：「你現在嫌從山下爬到山上遠，以前政大可是直接跨省搬學校。」這類橋段既有史實根據，又有校園內梗的潛力。",
+    "tags": [
+      "校史",
+      "南京",
+      "重慶",
+      "復校",
+      "老政大"
+    ],
+    "locations": [
+      "南京",
+      "重慶",
+      "政大校本部"
+    ],
+    "source_type": "official",
+    "source_url": "https://nccuwiki.lib.nccu.edu.tw/index.php/政大校史",
+    "verified": true,
+    "credibility": "high",
+    "safe_as_fact": true
+  },
+  {
+    "id": "HIS-002",
+    "category": "campus_history",
+    "title": "政大逐漸「往山上長」",
+    "content": "復校早期的主要建築集中在今天較低處的校區；之後因校地與教學空間需求，學校逐步取得山坡地，道藩樓、百年樓、季陶樓等建築陸續出現，形成今天學生口中的「山上／山下」。也就是說，現在每天令人糾結的爬山通勤，本身就是校園擴張歷史留下來的結果。",
+    "tags": [
+      "山上",
+      "山下",
+      "校園擴張",
+      "百年樓",
+      "道藩樓"
+    ],
+    "locations": [
+      "百年樓",
+      "道藩樓",
+      "季陶樓"
+    ],
+    "source_type": "official",
+    "source_url": "https://financial.nccu.edu.tw/index.php/3-1-2/",
+    "verified": true,
+    "credibility": "high",
+    "safe_as_fact": true
+  },
+  {
+    "id": "HIS-003",
+    "category": "campus_history",
+    "title": "包種茶節不只是因為文山產茶",
+    "content": "政大自 2001 年開始舉辦包種茶節，名稱一方面連結文山地區的包種茶，另一方面也有「包中」的吉祥諧音。活動後來成為大型校園開放與科系介紹日。遊戲裡可以設計高中生大批湧入校園、各系擺攤搶人、在學生突然被抓去顧攤等事件。",
+    "tags": [
+      "包種茶節",
+      "包中",
+      "招生",
+      "高中生",
+      "系所"
+    ],
+    "locations": [
+      "四維堂",
+      "藝文中心",
+      "山下校區"
+    ],
+    "source_type": "official",
+    "source_url": "https://www.alumni.nccu.edu.tw/news/view/899",
+    "verified": true,
+    "credibility": "high",
+    "safe_as_fact": true
+  },
+  {
+    "id": "HIS-004",
+    "category": "campus_history",
+    "title": "今天漂亮的達賢圖書館，背後是校地擴張計畫",
+    "content": "政大多年爭取鄰近指南山莊土地，正式取得後規劃新校區與圖書館。達賢圖書館之名來自捐建者對司徒達賢教授的敬意。它不是單純「突然出現的網美圖書館」，而是校園往新區域發展的一部分。",
+    "tags": [
+      "達賢圖書館",
+      "指南山莊",
+      "新校區",
+      "圖書館"
+    ],
+    "locations": [
+      "達賢圖書館",
+      "指南山莊"
+    ],
+    "source_type": "official",
+    "source_url": "https://www.lib.nccu.edu.tw/p/404-1000-567.php?Lang=zh-tw",
+    "verified": true,
+    "credibility": "high",
+    "safe_as_fact": true
+  }
+]

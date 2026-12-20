@@ -1,5 +1,7 @@
 import { z } from 'zod'
-import { currentStageMessages } from './engine.js'
+import { resolveDestination } from './ending.js'
+import { currentStageMessages, resolveEvent } from './engine.js'
+import { applyPeerUpdates } from './peers.js'
 
 /**
  * 回合結算：主回應寫完之後，另外請 LLM 裁定數值效果、決定下一個事件的選項，
@@ -39,9 +41,13 @@ import { currentStageMessages } from './engine.js'
  * @param {string} input  這回合的玩家訊息
  * @returns {SettlementInput}
  */
-export function settlementInput(def, draft, narrative, historyBefore, input) {
-  const event = draft.resolved?.eventId ? def.events.get(draft.resolved.eventId) ?? null : null
-  const next = draft.current?.eventId ? def.events.get(draft.current.eventId) ?? null : null
+export function settlementInput(def, draft, narrative, historyBefore, input, character = null) {
+  const peers = draft.peers ?? []
+  const event = resolveEvent(def, draft.resolved?.eventId, peers, character)
+  const next = resolveEvent(def, draft.current?.eventId, peers, character)
+  const prevSnap = historyBefore.findLast((m) => m.role === 'assistant')?.snapshot ?? null
+  const resolvedPeer = prevSnap?.spotlitPeerId ? peers.find((p) => p.id === prevSnap.spotlitPeerId) ?? null : null
+  const nextSpotlitPeer = draft.spotlitPeerId ? peers.find((p) => p.id === draft.spotlitPeerId) ?? null : null
 
   let summarize = null
   if (event?.type === 'milestone') {
@@ -53,10 +59,15 @@ export function settlementInput(def, draft, narrative, historyBefore, input) {
       messages: [
         ...before.map(({ role, content }) => ({ role, content })),
         { role: 'user', content: input },
-        { role: 'assistant', content: narrative }
+        ...(narrative ? [{ role: 'assistant', content: narrative }] : [])
       ]
     }
   }
+
+  const destinationPlan =
+    draft.ending && def.endings.destinations
+      ? resolveDestination(def.endings.destinations, draft.variables, draft.ending.score, character)
+      : null
 
   return {
     variables: draft.variables,
@@ -66,6 +77,10 @@ export function settlementInput(def, draft, narrative, historyBefore, input) {
     next,
     improvise: draft.current?.type === 'free',
     summarize,
+    destinationPlan,
+    peers,
+    resolvedPeer,
+    nextSpotlitPeer,
     budget: event?.type === 'advanced' ? def.effects.advancedBudget : def.effects.budget
   }
 }
@@ -103,9 +118,7 @@ export function buildSettlementMessages(def, input) {
   }
   if (input.next) {
     format.push(
-      '- "options"：陣列，下一個事件最終要給玩家的選項，每個是 { "id"?, "label", "hint" }。' +
-        '作者寫的選項都要保留，可以改寫 label 和 hint 讓它貼合剛寫好的敘事，但 id 不能改；' +
-        `也可以新增沒有 id 的選項，總數最多 4 個。`
+      '- "options"：陣列（可省略或回傳空陣列以直接沿用作者選項；若要微調或補充，每個為 { "id"?, "label", "hint" }，保留作者 id，總數最多 4 個）。'
     )
   }
   if (input.improvise) {
@@ -116,6 +129,16 @@ export function buildSettlementMessages(def, input) {
   }
   if (input.summarize) {
     format.push(`- "summary"：字串，用 150~300 字摘要「${input.summarize.label}」這個階段發生的事，之後會取代這個階段的原文。`)
+  }
+  if (input.destinationPlan) {
+    format.push(
+      '- "destination"：物件 { "title": 字串（8~24 字具體的畢業去向頭銜，須貼合科系與評定層級）, "detail": 字串（20~50 字一句話說明，呼應科系、各項數值與畢業敘事）}。'
+    )
+  }
+  if (needEffects && input.resolvedPeer) {
+    format.push(
+      `- "peerUpdates"：選填陣列，每項 { "id": "${input.resolvedPeer.id}", "affinityDelta": 整數(-15~20), "status"?: 字串（可選，一句話更新對方近況）}。依玩家剛才對「${input.resolvedPeer.name}」的回應增減好感度（答應一起互動加 8~18，婉拒或冷淡減 3~10）。`
+    )
   }
 
   const data = []
@@ -129,13 +152,37 @@ export function buildSettlementMessages(def, input) {
   } else {
     data.push('## 這是開局回合，不需要 effects。')
   }
-  data.push('## 本回合的敘事', input.narrative)
-  if (input.next) data.push('## 下一個事件', describeEvent(input.next, false))
+  if (input.narrative) data.push('## 本回合的敘事', input.narrative)
+  if (input.next) {
+    const peerNote = input.nextSpotlitPeer
+      ? `\n（下個事件有「${input.nextSpotlitPeer.name}」出場，改寫或新增選項時可自然帶入對方名字，並保留加深互動或婉拒的選項）`
+      : ''
+    data.push('## 下一個事件', `${describeEvent(input.next, false)}${peerNote}`)
+  }
+  if (input.resolvedPeer && input.decision) {
+    const rp = input.resolvedPeer
+    data.push(
+      '## 本回合互動的同學',
+      `id: ${rp.id}｜${rp.name}（${rp.gender}、${rp.department}、目前好感度 ${rp.affinity}/100）`
+    )
+  }
   if (input.improvise) data.push('## 下一個情境', '（自由發揮：敘事最後提出的情境，沒有作者選項）')
   if (input.summarize) {
     data.push(
       `## 「${input.summarize.label}」階段的紀錄`,
       input.summarize.messages.map((m) => `${m.role === 'user' ? '玩家' : '敘事'}：${m.content}`).join('\n\n')
+    )
+  }
+  if (input.destinationPlan) {
+    const p = input.destinationPlan
+    data.push(
+      '## 畢業去向評定',
+      [
+        `科系：${p.department || '未指定'}`,
+        `層級：${p.tierLabel}（${p.focus === 'academic' ? '學業偏強，傾向研究所／學術' : '實務或人脈偏強，傾向業界／實戰'}）`,
+        p.hints.length ? `同科系參考方向：${p.hints.join('、')}` : `保底方向：${p.title}`,
+        `生成指引：${p.prompt}`
+      ].join('\n')
     )
   }
 
@@ -200,7 +247,22 @@ export function parseSettlement(def, input, text) {
       : input.improvise
         ? z.array(z.object({ label: z.string().trim().min(1), hint: z.string().nullish() }).passthrough()).min(2)
         : z.unknown().optional(),
-    summary: input.summarize ? z.string().trim().min(1) : z.unknown().optional()
+    summary: input.summarize ? z.string().trim().min(1) : z.unknown().optional(),
+    destination: input.destinationPlan
+      ? z.object({ title: z.string().trim().min(1).max(60), detail: z.string().trim().max(160).default('') }).optional()
+      : z.unknown().optional(),
+    peerUpdates: input.peers?.length
+      ? z
+          .array(
+            z.object({
+              id: z.string().min(1),
+              met: z.boolean().optional(),
+              affinityDelta: z.number().int().min(-15).max(20).optional(),
+              status: z.string().trim().max(80).optional()
+            })
+          )
+          .default([])
+      : z.unknown().optional()
   })
   const parsed = schema.safeParse(json)
   if (!parsed.success) {
@@ -248,7 +310,9 @@ export function parseSettlement(def, input, text) {
     effects,
     successful: data.successful ?? null,
     options,
-    summary: input.summarize ? data.summary : null
+    summary: input.summarize ? data.summary : null,
+    destination: input.destinationPlan && data.destination ? data.destination : null,
+    peerUpdates: input.peers?.length && Array.isArray(data.peerUpdates) ? data.peerUpdates : []
   }
 }
 
@@ -299,14 +363,30 @@ export function applySettlement(def, draft, result, input) {
     if (value !== variables[key]) applied[key] = value - variables[key]
     variables[key] = value
   }
+  const ending =
+    draft.ending && input.destinationPlan
+      ? {
+          ...draft.ending,
+          destination: {
+            tier: input.destinationPlan.tierLabel,
+            title: result.destination?.title ?? input.destinationPlan.title,
+            detail: result.destination?.detail || input.destinationPlan.detail
+          }
+        }
+      : draft.ending
+
+  const peers = draft.peers?.length ? applyPeerUpdates(draft.peers, result.peerUpdates) : draft.peers
+
   return {
     ...draft,
     variables,
     effects: applied,
+    ...(peers ? { peers } : {}),
     current: draft.current && result.options ? { ...draft.current, options: result.options } : draft.current,
     summaries: input.summarize
       ? [...draft.summaries, { stageId: input.summarize.stageId, text: result.summary }]
       : draft.summaries,
+    ending,
     settlement: 'settled'
   }
 }

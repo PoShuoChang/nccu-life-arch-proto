@@ -4,7 +4,7 @@ import { serveStatic } from '@hono/node-server/serve-static'
 import { streamSSE } from 'hono/streaming'
 import { z } from 'zod'
 import { compileFields } from '../core/fields.js'
-import { availableOptions, checkDecision } from '../core/game/engine.js'
+import { availableOptions, checkDecision, resolveEvent } from '../core/game/engine.js'
 import { playRound, resettle } from '../core/game/play.js'
 import { builtinModules } from '../core/modules/index.js'
 import { listPackIds, loadPack, PackError } from '../core/pack.js'
@@ -38,13 +38,31 @@ const pickVisible = (pack, values) =>
  * @param {import('../core/pack.js').Pack} pack
  * @param {import('../core/game/engine.js').Snapshot | null} snapshot  head 的快照；還沒開局時是 null
  */
-function stateView(pack, snapshot) {
+const RELATION_RANK = { partner: 0, close_friend: 1, acquaintance: 2, stranger: 3 }
+
+function visiblePeers(snapshot) {
+  return (snapshot.peers ?? [])
+    .filter((p) => p.met)
+    .map(({ id, name, gender, department, relation, affinity, status, archetypeLabel }) => ({
+      id,
+      name,
+      gender,
+      department,
+      relation,
+      affinity,
+      status,
+      archetypeLabel
+    }))
+    .sort((a, b) => (RELATION_RANK[a.relation] ?? 9) - (RELATION_RANK[b.relation] ?? 9) || b.affinity - a.affinity)
+}
+
+function stateView(pack, snapshot, character = null) {
   const def = pack.game
   if (!snapshot) {
-    return { started: false, variables: null, effects: {}, timeline: null, event: null, options: [], resolved: null, settlement: 'settled', ending: null }
+    return { started: false, variables: null, effects: {}, timeline: null, event: null, options: [], resolved: null, settlement: 'settled', ending: null, peers: [] }
   }
   const stage = def.stages[snapshot.timeline.stageIndex]
-  const event = snapshot.current?.eventId ? def.events.get(snapshot.current.eventId) : null
+  const event = resolveEvent(def, snapshot.current?.eventId, snapshot.peers ?? [], character)
   return {
     started: true,
     variables: pickVisible(pack, snapshot.variables),
@@ -55,10 +73,11 @@ function stateView(pack, snapshot) {
         ? { id: event.id, type: event.type, category: event.category ?? null, title: event.title, description: event.description }
         : { id: null, type: 'free', category: null, title: '自由發揮', description: '' }
       : null,
-    options: availableOptions(def, snapshot),
+    options: availableOptions(def, snapshot, character),
     resolved: snapshot.resolved,
     settlement: snapshot.settlement,
-    ending: snapshot.ending
+    ending: snapshot.ending,
+    peers: visiblePeers(snapshot)
   }
 }
 
@@ -234,7 +253,7 @@ export function createApp({ store, provider, settlementProvider = provider, cont
       character: game.character,
       endedAt: game.endedAt,
       messages,
-      state: stateView(pack, head)
+      state: stateView(pack, head, game.character)
     })
   })
 
@@ -271,7 +290,7 @@ export function createApp({ store, provider, settlementProvider = provider, cont
         })
         const pending = round.snapshot?.settlement === 'pending'
         if (pack.game && !pending) {
-          await stream.writeSSE({ event: 'settled', data: JSON.stringify(stateView(pack, round.snapshot)) })
+          await stream.writeSSE({ event: 'settled', data: JSON.stringify(stateView(pack, round.snapshot, game.character)) })
         }
         const done = { messageId: assistantId, warnings: round.warnings }
         if (pack.game) done.pending = pending
@@ -320,7 +339,7 @@ export function createApp({ store, provider, settlementProvider = provider, cont
       if (head.settlement === 'pending') return c.json({ error: 'The last round is not settled yet' }, 409)
       if (game.endedAt || head.ending) return c.json({ error: 'The game has ended' }, 409)
       decision = body.data
-      const problem = checkDecision(pack.game, head, decision)
+      const problem = checkDecision(pack.game, head, decision, game.character)
       if (problem) return c.json({ error: problem }, 400)
     }
 
@@ -345,12 +364,12 @@ export function createApp({ store, provider, settlementProvider = provider, cont
     const { pack } = loaded
 
     const path = store.pathToHead(game)
-    const result = await resettle({ pack, path, settlementProvider, signal: c.req.raw.signal })
+    const result = await resettle({ pack, path, character: game.character, settlementProvider, signal: c.req.raw.signal })
     if (!result.ok) return c.json({ error: result.error }, 502)
     if (!store.settleMessage(game.id, message.id, result.snapshot)) {
       return c.json({ error: 'The round was settled or moved on in the meantime' }, 409)
     }
-    return c.json(stateView(pack, result.snapshot))
+    return c.json(stateView(pack, result.snapshot, game.character))
   })
 
   if (clientDir) {

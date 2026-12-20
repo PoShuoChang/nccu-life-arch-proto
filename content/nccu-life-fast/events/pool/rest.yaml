@@ -1,0 +1,69 @@
+- id: finals-stress
+  type: main
+  category: rest
+  title: 期末考週壓力累積
+  description: 考試、報告和其他安排擠在同一週，你感到有些喘不過氣。
+  tags:
+    - 期末
+    - 壓力
+  when:
+    path: stress
+    op: ">="
+    value: 55
+  choices:
+    - id: prioritize
+      label: 列出優先順序
+      hint: 掌握最重要的任務，仍保留適量休息。
+      effects:
+        stress: -8
+        academic: 6
+        experience: 2
+    - id: take-evening-off
+      label: 今晚先休息
+      hint: 心情和體力回穩一些，進度稍微延後。
+      effects:
+        stress: -16
+        academic: -2
+        experience: 2
+    - id: ask-for-support
+      label: 找朋友聊聊並一起讀書
+      hint: 獲得陪伴和鼓勵，也更容易回到節奏。
+      effects:
+        social: 8
+        stress: -10
+        academic: 4
+        experience: 2
+- id: energy-crash
+  type: advanced
+  category: rest
+  title: 身心都在提醒你該休息了
+  description: 近期疲勞和壓力同時累積，繼續硬撐可能讓接下來更難安排。
+  tags:
+    - 壓力
+    - 期末
+  when:
+    path: stress
+    op: ">="
+    value: 70
+  probability: 1
+  choices:
+    - id: take-real-break
+      label: 先休息並補充水分
+      hint: 暫停一下，讓體力和壓力回到比較穩定的狀態。
+      effects:
+        stress: -20
+        experience: 2
+    - id: ask-friend-for-help
+      label: 找朋友一起整理待辦
+      hint: 把事情拆小，也得到一些陪伴與支持。
+      effects:
+        stress: -16
+        social: 6
+        experience: 2
+    - id: drop-one-task
+      label: 先放下一件非急迫的事
+      hint: 進度稍微延後，換取喘息空間。
+      effects:
+        stress: -20
+        academic: -4
+        experience: 2

@@ -1,0 +1,6 @@
+# 快速模式：4 個學年共 10 個一般事件（3, 2, 3, 2），大一至大三各以學年期末考收尾，大四結束即畢業。
+stages:
+  - { id: y1, label: 大一, eventsBefore: 3, milestone: events/milestones/y1-final.yaml }
+  - { id: y2, label: 大二, eventsBefore: 2, milestone: events/milestones/y2-final.yaml }
+  - { id: y3, label: 大三, eventsBefore: 3, milestone: events/milestones/y3-final.yaml }
+  - { id: y4, label: 大四, eventsBefore: 2 }

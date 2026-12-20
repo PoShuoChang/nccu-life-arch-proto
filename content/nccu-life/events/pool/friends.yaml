@@ -74,3 +74,83 @@
         social: 1
         skills: 1
         experience: 3
+- id: peer-study-coffee
+  type: main
+  category: friends
+  title: 同學揪去咖啡廳邊讀書邊聊天
+  description: 下課後同學傳訊息問你要不要一起去政大附近的咖啡廳讀書順便聊近況，你可以答應加深感情，或婉拒專心自己的事。
+  tags:
+    - 社交
+    - 指南路
+    - 圖書館
+  choices:
+    - id: go-coffee-together
+      label: 答應一起去咖啡廳邊讀邊聊
+      hint: 花一點飲料錢，跟對方變熟不少，心情也變好。
+      requires:
+        path: money
+        op: ">="
+        value: 2
+      effects:
+        money: -2
+        social: 6
+        academic: 2
+        stress: -3
+    - id: study-library-instead
+      label: 提議改去達賢圖書館安靜一起讀書
+      hint: 省錢又能顧課業，也能增加彼此默契。
+      effects:
+        academic: 5
+        social: 4
+        stress: 1
+    - id: decline-politely
+      label: 婉拒邀約，各自回宿舍處理進度
+      hint: 留給自己完整時間，但對方可能會有點失望。
+      effects:
+        academic: 3
+        social: -3
+        stress: -1
+- id: partner-weekend-date
+  type: advanced
+  category: friends
+  title: 跟交往對象的週末約會
+  description: 難得週末沒排課，你的伴侶傳訊息約你出門約會，問你想去貓空走走、進市區吃大餐，還是改天再約。
+  tags:
+    - 社交
+    - 貓空
+    - 指南路
+  when:
+    flag: has_partner
+  probability: 0.22
+  repeatable: true
+  choices:
+    - id: maokong-date
+      label: 一起去貓空喝茶看夜景聊未來
+      hint: 氣氛浪漫、大幅減壓，感情迅速升溫。
+      requires:
+        path: money
+        op: ">="
+        value: 3
+      effects:
+        money: -3
+        social: 7
+        stress: -7
+        experience: 2
+    - id: campus-walk-date
+      label: 在政大河堤散步吃指南路小吃就好
+      hint: 花費輕鬆又自在，感情穩定加溫。
+      requires:
+        path: money
+        op: ">="
+        value: 1
+      effects:
+        money: -1
+        social: 5
+        stress: -4
+    - id: rain-check-date
+      label: 課業太趕，抱歉地提議下週再補約
+      hint: 顧到課業進度，但對方多少有點失落。
+      effects:
+        academic: 5
+        social: -4
+        stress: 2

@@ -105,6 +105,30 @@ const timelineSchema = z.object({
     .min(1)
 })
 
+const destinationTierSchema = z.object({
+  id: z.string().min(1),
+  label: z.string().min(1),
+  when: conditionSchema.optional(),
+  prompt: z.string().min(1),
+  fallback: z.object({ title: z.string().min(1), detail: z.string().default('') }).optional()
+})
+
+const destinationCatalogSchema = z.object({
+  apex: z.array(z.string().min(1)).default([]),
+  academic: z.array(z.string().min(1)).default([]),
+  career: z.array(z.string().min(1)).default([]),
+  solid: z.array(z.string().min(1)).default([])
+})
+
+const destinationsSchema = z.object({
+  departmentField: z.string().default('department'),
+  academicVariable: z.string().default('academic'),
+  careerVariables: z.array(z.string()).default(['skills', 'social', 'experience']),
+  tiers: z.array(destinationTierSchema).min(1),
+  byDepartment: z.record(z.string(), destinationCatalogSchema).default({}),
+  defaultCatalog: destinationCatalogSchema.default({ apex: [], academic: [], career: [], solid: [] })
+})
+
 const endingsSchema = z.object({
   score: z
     .object({
@@ -117,7 +141,8 @@ const endingsSchema = z.object({
   endings: z
     .array(z.object({ id: z.string(), label: z.string(), when: conditionSchema.optional(), prompt: z.string() }))
     .min(1),
-  titles: z.array(z.object({ id: z.string(), label: z.string(), when: conditionSchema })).default([])
+  titles: z.array(z.object({ id: z.string(), label: z.string(), when: conditionSchema })).default([]),
+  destinations: destinationsSchema.optional()
 })
 
 /** 劇本包的遊戲規則有問題。message 會寫出檔案和欄位。 */
@@ -160,7 +185,7 @@ function conditionPaths(condition) {
  * @param {string[]} [categories]  介面類別的 id；有給的話，事件的 category 必須在裡面
  * @returns {Promise<GameDefinition>}
  */
-export async function loadGameDefinition({ packId, readYaml, readText, listFiles }, config, categories) {
+export async function loadGameDefinition({ packId, readYaml, readText, listFiles }, config, categories, options = {}) {
   const where = (file) => `${packId}/${file}`
 
   const variables = parseWith(where(config.variables), fieldsSchema, await readYaml(config.variables))
@@ -250,9 +275,19 @@ export async function loadGameDefinition({ packId, readYaml, readText, listFiles
   endings.endings.forEach((e, i) => checkCondition(config.endings, `endings.${i}.when`, e.when, ['score']))
   endings.titles.forEach((t, i) => checkCondition(config.endings, `titles.${i}.when`, t.when, ['score']))
   endings.score.penalties.forEach((p, i) => checkCondition(config.endings, `score.penalties.${i}.when`, p.when))
+  if (endings.destinations) {
+    const tiers = endings.destinations.tiers
+    if (tiers.at(-1).when) {
+      throw new GameDefinitionError(`${where(config.endings)}: destinations.tiers.${tiers.length - 1}.when: the last tier is the fallback and must not have a condition`)
+    }
+    tiers.forEach((t, i) => checkCondition(config.endings, `destinations.tiers.${i}.when`, t.when, ['score']))
+  }
   for (const v of [...(endings.score.average?.of ?? []), ...endings.score.terms.map((t) => t.variable)]) {
     if (!variableIds.includes(v)) throw new GameDefinitionError(`${where(config.endings)}: score: unknown variable "${v}"`)
   }
+
+  const rawDepts = options.character?.department?.type === 'enum' ? options.character.department.options : []
+  const departments = rawDepts.filter((d) => d !== '其他')
 
   return {
     settlementPrompt: (await readText(config.settlementPrompt)).trim(),
@@ -263,6 +298,8 @@ export async function loadGameDefinition({ packId, readYaml, readText, listFiles
     stages,
     events,
     pool,
-    endings
+    endings,
+    departments,
+    peersEnabled: Boolean(options.peersEnabled && departments.length)
   }
 }

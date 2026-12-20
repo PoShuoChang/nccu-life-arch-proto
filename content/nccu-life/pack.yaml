@@ -24,11 +24,12 @@ ui:
 modules:
   - id: system
   - id: character
+  - id: peers
   - id: variables
   - id: timeline
   - id: graphrag
-    config: { hops: 2, topK: 5 }
+    config: { hops: 2, topK: 3 }
   - id: history
     config:
-      maxRounds: 12
+      maxRounds: 6
   - id: event

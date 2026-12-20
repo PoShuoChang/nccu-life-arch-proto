@@ -1,0 +1,31 @@
+id: y3-final
+category: money
+title: 期末考完就要上工
+description: 期末考的最後一科在週五，暑期實習在下週一開始。你還沒找好住的地方，也還沒想好要怎麼跟主管介紹自己。
+tags:
+  - 期末
+  - 金錢
+  - 通勤
+choices:
+  - id: prepare-for-internship
+    label: 考完立刻準備實習
+    hint: 開工比較順，但完全沒有喘息。
+    effects:
+      skills: 10
+      experience: 8
+      stress: 10
+  - id: rest-a-weekend
+    label: 考完先休息一個週末
+    hint: 開工有點手忙腳亂，精神比較好。
+    effects:
+      skills: 4
+      stress: -8
+      experience: 4
+  - id: room-with-classmate
+    label: 和同學合租、一起通勤
+    hint: 省錢也有伴。
+    effects:
+      money: 8
+      social: 8
+      experience: 4
+      stress: 2

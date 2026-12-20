@@ -39,7 +39,7 @@ export async function loadKnowledgeGraph(pack, dir) {
 
 /**
  * 從知識圖檢索跟這回合有關的知識條目，附上可信度標記後放進 prompt。
- * 種子：玩家回應的事件和下一個事件的 tags，加上玩家輸入裡出現的節點名稱。
+ * 種子：下一個事件的 tags，加上玩家輸入裡出現的節點名稱。
  *
  * @type {import('../assembly.js').Module}
  */
@@ -55,7 +55,7 @@ export const graphragModule = {
     if (!graphs.has(config.knowledgeDir)) graphs.set(config.knowledgeDir, loadKnowledgeGraph(ctx.pack, config.knowledgeDir))
     const graph = await graphs.get(config.knowledgeDir)
 
-    const tags = [...(state.resolving?.event?.tags ?? []), ...(state.next?.tags ?? [])]
+    const tags = [...(state.next?.tags ?? [])]
     const seeds = findSeeds(graph, { tags, text: ctx.input })
     if (!seeds.length) return []
     const ranked = rankEntries(graph, seeds, config)

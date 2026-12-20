@@ -1,0 +1,122 @@
+[
+  {
+    "id": "food-01",
+    "category": "food",
+    "title": "校門口用餐選擇",
+    "content": "校門周邊可作為學生覓食與聚餐的生活場景。店家資訊、價格和營業時間會變動，出發前應自行確認。",
+    "tags": [
+      "food"
+    ],
+    "locations": [
+      "國立政治大學校園"
+    ],
+    "source_type": "scenario",
+    "source_url": null,
+    "verified": false
+  },
+  {
+    "id": "food-02",
+    "category": "food",
+    "title": "指南路周邊餐飲",
+    "content": "指南路周邊用餐可成為下課後的日常選項。此資料不指名店家，也不保證營業狀態。",
+    "tags": [
+      "food"
+    ],
+    "locations": [
+      "國立政治大學校園"
+    ],
+    "source_type": "scenario",
+    "source_url": null,
+    "verified": false
+  },
+  {
+    "id": "food-03",
+    "category": "food",
+    "title": "校內學生餐廳",
+    "content": "校內餐飲設施可作為課間用餐的情境。供應時間、店鋪與付款方式依現場及校方資訊為準。",
+    "tags": [
+      "food"
+    ],
+    "locations": [
+      "國立政治大學校園"
+    ],
+    "source_type": "scenario",
+    "source_url": null,
+    "verified": false
+  },
+  {
+    "id": "food-04",
+    "category": "food",
+    "title": "午餐尖峰排隊",
+    "content": "午餐尖峰時段，熱門用餐地點可能需要排隊。錯開時間或先準備替代方案是常見選擇。",
+    "tags": [
+      "food"
+    ],
+    "locations": [
+      "國立政治大學校園"
+    ],
+    "source_type": "scenario",
+    "source_url": null,
+    "verified": false
+  },
+  {
+    "id": "food-05",
+    "category": "food",
+    "title": "每週餐費規劃",
+    "content": "學生可依預算規劃每日餐費，同時保留彈性應付臨時聚餐或課間點心。",
+    "tags": [
+      "food"
+    ],
+    "locations": [
+      "國立政治大學校園"
+    ],
+    "source_type": "scenario",
+    "source_url": null,
+    "verified": false
+  },
+  {
+    "id": "food-06",
+    "category": "food",
+    "title": "山上上課的午餐安排",
+    "content": "若課堂地點離常用餐飲區較遠，可以提前安排用餐或攜帶簡單點心；實際供應需現場確認。",
+    "tags": [
+      "food"
+    ],
+    "locations": [
+      "國立政治大學校園"
+    ],
+    "source_type": "scenario",
+    "source_url": null,
+    "verified": false
+  },
+  {
+    "id": "food-07",
+    "category": "food",
+    "title": "課間快速補充",
+    "content": "連續課程之間可能只有短暫空檔，準備飲水與簡單點心能讓行程更從容。",
+    "tags": [
+      "food"
+    ],
+    "locations": [
+      "國立政治大學校園"
+    ],
+    "source_type": "scenario",
+    "source_url": null,
+    "verified": false
+  },
+  {
+    "id": "food-08",
+    "category": "food",
+    "title": "和同學一起吃飯",
+    "content": "與同學共餐是維持社交連結的常見方式。選擇地點時可一併考量預算、交通與大家的時間。",
+    "tags": [
+      "food"
+    ],
+    "locations": [
+      "國立政治大學校園"
+    ],
+    "source_type": "scenario",
+    "source_url": null,
+    "verified": false
+  }
+]

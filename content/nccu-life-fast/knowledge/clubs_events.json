@@ -1,0 +1,85 @@
+[
+  {
+    "id": "CLB-001",
+    "category": "clubs_events",
+    "title": "新生會一次被大量社團包圍",
+    "content": "學生會每學期初舉辦社團聯展，是社團展示與招新的重要管道。模擬器可以一次生成多個 NPC 邀請，讓玩家在有限社團時間中取捨。",
+    "tags": [
+      "社團聯展",
+      "招新",
+      "新生",
+      "社團"
+    ],
+    "locations": [
+      "校園活動場地"
+    ],
+    "source_type": "official",
+    "source_url": "https://freshmen.nccu.edu.tw/web/newborn/newborn_in.jsp?cp_id=CP1628151767697",
+    "verified": true,
+    "credibility": "high",
+    "safe_as_fact": true
+  },
+  {
+    "id": "CLB-002",
+    "category": "clubs_events",
+    "title": "社團不只是興趣社",
+    "content": "政大官方將社團分為學生自治、學術、藝術、聯誼、服務、體適能等類型。遊戲角色若加入不同社團，可以影響 social、stress、skill 與時間，而不是只有統一的「社團值」。",
+    "tags": [
+      "社團",
+      "自治",
+      "藝術",
+      "服務",
+      "體適能"
+    ],
+    "locations": [
+      "風雩樓",
+      "校園"
+    ],
+    "source_type": "official",
+    "source_url": "https://osa.nccu.edu.tw/tw/.../社團網頁連結",
+    "verified": true,
+    "credibility": "high",
+    "safe_as_fact": true
+  },
+  {
+    "id": "CLB-003",
+    "category": "clubs_events",
+    "title": "有些社團比學生的父母還早就在政大",
+    "content": "官方新生資料介紹長廊詩社成立於民國 65 年，為校內具有長期歷史的文學社團。這種資料很適合塑造校園時間感：社辦裡可能有老海報、前社員留下的刊物與歷屆傳統。",
+    "tags": [
+      "長廊詩社",
+      "文學",
+      "老社團",
+      "傳承"
+    ],
+    "locations": [
+      "政大校園"
+    ],
+    "source_type": "official",
+    "source_url": "https://freshmen.nccu.edu.tw/web/newborn/societies.jsp?dm_id=DM1628646353717",
+    "verified": true,
+    "credibility": "high",
+    "safe_as_fact": true
+  },
+  {
+    "id": "CLB-004",
+    "category": "clubs_events",
+    "title": "每個系都突然變得很會招生",
+    "content": "包種茶節期間，各學系與社團會集中介紹特色、表演與與高中生互動。非常適合大型事件：玩家被系學會抓去顧攤、認識高中生、遇到其他系競爭，甚至因為前一晚準備活動而睡眠不足。",
+    "tags": [
+      "包種茶節",
+      "系學會",
+      "招生",
+      "嘉年華"
+    ],
+    "locations": [
+      "四維堂",
+      "藝文中心"
+    ],
+    "source_type": "official",
+    "source_url": "https://aca.nccu.edu.tw/zh/服務項目/招生宣傳/包種茶節",
+    "verified": true,
+    "credibility": "high",
+    "safe_as_fact": true
+  }
+]

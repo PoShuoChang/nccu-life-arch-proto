@@ -1,0 +1,32 @@
+id: y1-final
+category: study
+title: 期末考和暑假的打算
+description: 大一就要結束了。期末報告還沒寫完，同學已經在聊暑假要打工、上營隊，還是回家耍廢。你得在期末週裡同時想好接下來的兩個月。
+tags:
+  - 期末
+  - 讀書
+  - 金錢
+  - 時間管理
+choices:
+  - id: focus-finals
+    label: 先專心把期末顧好
+    hint: 暑假的事考完再說。
+    effects:
+      academic: 12
+      stress: 6
+  - id: line-up-summer-job
+    label: 邊準備考試邊找暑期打工
+    hint: 有點分心，但暑假有收入。
+    effects:
+      academic: 4
+      money: 12
+      skills: 4
+      stress: 8
+  - id: join-summer-camp
+    label: 報名系上的營隊籌備
+    hint: 期末變得更忙，也多了一群夥伴。
+    effects:
+      academic: 2
+      social: 12
+      experience: 6
+      stress: 8

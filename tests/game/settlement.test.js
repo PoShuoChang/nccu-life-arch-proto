@@ -119,4 +119,50 @@ describe('runSettlement', () => {
     expect(result.ok).toBe(true)
     expect(result.result.effects).toEqual({ hp: 1 })
   })
+
+  it('結局回合有 destinationPlan 時，會採用 AI 生成的畢業去向；AI 未提供時退回保底', () => {
+    const destinationPlan = {
+      tierId: 'elite',
+      tierLabel: '優秀進階出路',
+      department: '新聞學系',
+      focus: 'career',
+      hints: ['三立新聞採訪記者'],
+      prompt: '依科系給出具體媒體職位',
+      title: '三立新聞採訪記者',
+      detail: '保底說明'
+    }
+    const endingInput = { ...input2, next: null, destinationPlan }
+    const draft = {
+      variables: { hp: 10, gold: 5 },
+      flags: [],
+      timeline: { stageIndex: 0, count: 1 },
+      drawn: [],
+      summaries: [],
+      current: null,
+      resolved: input2.decision,
+      effects: {},
+      settlement: 'pending',
+      ending: { id: 'good', label: '優良畢業', score: 105, titles: [] }
+    }
+
+    const parsed = parseSettlement(
+      def,
+      endingInput,
+      '{"effects":{"hp":1},"destination":{"title":"三立新聞政治線記者","detail":"四年採訪經驗讓你一畢業就進駐主跑線路。"}}'
+    )
+    const applied = applySettlement(def, draft, parsed, endingInput)
+    expect(applied.ending.destination).toEqual({
+      tier: '優秀進階出路',
+      title: '三立新聞政治線記者',
+      detail: '四年採訪經驗讓你一畢業就進駐主跑線路。'
+    })
+
+    const fallbackParsed = parseSettlement(def, endingInput, '{"effects":{"hp":1}}')
+    const fallbackApplied = applySettlement(def, draft, fallbackParsed, endingInput)
+    expect(fallbackApplied.ending.destination).toEqual({
+      tier: '優秀進階出路',
+      title: '三立新聞採訪記者',
+      detail: '保底說明'
+    })
+  })
 })

@@ -1,0 +1,106 @@
+[
+  {
+    "id": "TRA-001",
+    "category": "transport_daily_life",
+    "title": "捷運到了，不代表到政大了",
+    "content": "搭文湖線至動物園站後再轉公車，是前往政大的常見方式之一。遊戲中的通勤生可以遇到捷運剛到、接駁剛走、雨天塞車等事件；但公車路線應從即時資料查詢，不應由 RAG 固定回答。",
+    "tags": [
+      "動物園站",
+      "公車",
+      "通勤",
+      "文湖線"
+    ],
+    "locations": [
+      "捷運動物園站",
+      "政大站"
+    ],
+    "source_type": "official",
+    "source_url": "https://2024nccu.nccu.edu.tw/p/426-1000-12.php?Lang=zh-tw",
+    "verified": true,
+    "credibility": "high",
+    "safe_as_fact": true
+  },
+  {
+    "id": "TRA-002",
+    "category": "transport_daily_life",
+    "title": "公車不是觀光設施，是上課生存工具",
+    "content": "政大校園接駁連接行政大樓、百年樓、藝文中心、自強宿舍與其他山上設施，不同路線與班次會變動。遊戲不應硬編時刻，但可以把「等校車」當作重要行動。",
+    "tags": [
+      "校園公車",
+      "山上",
+      "接駁",
+      "上課"
+    ],
+    "locations": [
+      "行政大樓",
+      "百年樓",
+      "自強宿舍"
+    ],
+    "source_type": "official",
+    "source_url": "https://oic.nccu.edu.tw/Post/866",
+    "verified": true,
+    "credibility": "high",
+    "safe_as_fact": true
+  },
+  {
+    "id": "TRA-003",
+    "category": "transport_daily_life",
+    "title": "課表看起來沒有衝堂，腿可能覺得有",
+    "content": "官方資訊曾以山下到研創中心步行約半小時、校車約十分鐘作為交通說明。這表示遊戲排課系統可以加入「地點轉場時間」，避免所有課程只看鐘點而不看空間。",
+    "tags": [
+      "跑堂",
+      "步行",
+      "研創中心",
+      "時間"
+    ],
+    "locations": [
+      "山下校區",
+      "研創中心"
+    ],
+    "source_type": "official",
+    "source_url": "https://en.cicii.nccu.edu.tw/article-transportation.html",
+    "verified": true,
+    "credibility": "high",
+    "safe_as_fact": true
+  },
+  {
+    "id": "TRA-004",
+    "category": "transport_daily_life",
+    "title": "雨傘、坡道、排隊與遲到同時發生",
+    "content": "政大山坡校園使下雨時的移動成本特別有感：走路較慢、等車者變多、鞋襪濕掉、宿舍與教室間轉場更麻煩。這是一個可高頻出現但不必誇張成「木柵永遠下雨」的遊戲環境 modifier。",
+    "tags": [
+      "下雨",
+      "木柵",
+      "山坡",
+      "遲到"
+    ],
+    "locations": [
+      "政大校園"
+    ],
+    "source_type": "scenario",
+    "source_url": "https://www.dcard.tw/f/nccu/p/256702283",
+    "verified": false,
+    "credibility": "medium",
+    "safe_as_fact": false
+  },
+  {
+    "id": "TRA-005",
+    "category": "transport_daily_life",
+    "title": "連堂課的真正風險是跨山",
+    "content": "「上一堂山下、下一堂山上」是比單純連堂更有政大味的排課問題。遊戲的行動系統可以依兩個 location 的距離扣除時間與 energy，甚至在玩家排出不合理課表時提示「理論上不衝堂，實際上可能要跑」。",
+    "tags": [
+      "課表",
+      "山上山下",
+      "跑堂",
+      "體力"
+    ],
+    "locations": [
+      "全校"
+    ],
+    "source_type": "scenario",
+    "source_url": "https://bdmap.nccu.edu.tw/",
+    "verified": false,
+    "credibility": "medium",
+    "safe_as_fact": false
+  }
+]

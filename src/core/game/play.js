@@ -37,13 +37,44 @@ export async function playRound({
   const opening = decision === null
   const input = opening ? openingInput(pack.character, character) : decisionInput(prepared.draft.resolved)
 
-  const { output, warnings } = await runRound({
-    pack, history, input, provider, signal, onText, state: prepared.state
-  })
-  const allWarnings = [...prepared.warnings.map((message) => ({ moduleId: 'game', message })), ...warnings]
+  // 一般回合（非開局、非自由發揮、非結局）的敘事只寫新事件，與舊決定結算互不相依 → 並行執行加速一倍
+  const canParallel = !opening && !prepared.state.free && !prepared.state.ending
+  let output
+  let warnings
+  let settleInput
+  let settled
 
-  const settleInput = settlementInput(def, prepared.draft, output, history, input)
-  const settled = await runSettlement({ def, input: settleInput, provider: settlementProvider, signal })
+  if (canParallel) {
+    settleInput = settlementInput(def, prepared.draft, '', history, input, character)
+    const settleAbort = new AbortController()
+    const onParentAbort = () => settleAbort.abort()
+    signal.addEventListener('abort', onParentAbort, { once: true })
+    const settlePromise = runSettlement({ def, input: settleInput, provider: settlementProvider, signal: settleAbort.signal })
+    try {
+      const roundRes = await runRound({
+        pack, history, input, provider, signal, onText, state: prepared.state
+      })
+      output = roundRes.output
+      warnings = roundRes.warnings
+      settled = await settlePromise
+    } catch (error) {
+      settleAbort.abort()
+      await settlePromise.catch(() => {})
+      throw error
+    } finally {
+      signal.removeEventListener('abort', onParentAbort)
+    }
+  } else {
+    const roundRes = await runRound({
+      pack, history, input, provider, signal, onText, state: prepared.state
+    })
+    output = roundRes.output
+    warnings = roundRes.warnings
+    settleInput = settlementInput(def, prepared.draft, output, history, input, character)
+    settled = await runSettlement({ def, input: settleInput, provider: settlementProvider, signal })
+  }
+
+  const allWarnings = [...prepared.warnings.map((message) => ({ moduleId: 'game', message })), ...warnings]
   signal.throwIfAborted()
 
   let snapshot = prepared.draft
@@ -63,11 +94,11 @@ export async function playRound({
  * @param {AbortSignal} options.signal
  * @returns {Promise<{ ok: true, snapshot: import('./engine.js').Snapshot } | { ok: false, error: string }>}
  */
-export async function resettle({ pack, path, settlementProvider, signal }) {
+export async function resettle({ pack, path, character = null, settlementProvider, signal }) {
   const def = pack.game
   const assistant = path.at(-1)
   const user = path.at(-2)
-  const settleInput = settlementInput(def, assistant.snapshot, assistant.content, path.slice(0, -2), user.content)
+  const settleInput = settlementInput(def, assistant.snapshot, assistant.content, path.slice(0, -2), user.content, character)
   const settled = await runSettlement({ def, input: settleInput, provider: settlementProvider, signal })
   if (!settled.ok) return settled
   return { ok: true, snapshot: applySettlement(def, assistant.snapshot, settled.result, settleInput) }

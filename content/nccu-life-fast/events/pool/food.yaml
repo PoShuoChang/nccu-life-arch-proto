@@ -1,0 +1,127 @@
+- id: lunch-queue
+  type: main
+  category: food
+  title: 午餐尖峰大排長龍
+  description: 午餐時間的隊伍比預期長，你的下一堂課也快開始了。
+  tags:
+    - 排隊
+    - 午餐
+    - 指南路
+  choices:
+    - id: wait-and-eat
+      label: 排隊吃喜歡的餐點
+      hint: 吃得滿足，但需要留意下一堂課的時間。
+      requires:
+        path: money
+        op: ">="
+        value: 1
+      effects:
+        money: -2
+        stress: 4
+        experience: 2
+    - id: quick-snack
+      label: 買簡單點心
+      hint: 快速補充一點體力，這餐沒有吃得很完整。
+      requires:
+        path: money
+        op: ">="
+        value: 1
+      effects:
+        money: -2
+        experience: 2
+    - id: eat-with-friend
+      label: 和同學換一家店
+      hint: 多走一小段路，順便和同學聊聊。
+      requires:
+        path: money
+        op: ">="
+        value: 1
+      effects:
+        money: -2
+        social: 6
+        experience: 2
+- id: cafeteria-sold-out
+  type: main
+  category: food
+  title: 想吃的餐點剛好賣完
+  description: 走到熟悉的攤位才發現招牌餐點售完了，你重新看看其他選擇。
+  tags:
+    - 午餐
+    - 吃飯
+  choices:
+    - id: choose-set-meal
+      label: 改買店家的套餐
+      hint: 多花一點錢，至少能好好吃一餐。
+      requires:
+        path: money
+        op: ">="
+        value: 2
+      effects:
+        money: -2
+        experience: 2
+    - id: buy-bread
+      label: 買份簡單麵包
+      hint: 快速補充體力，省下部分生活費。
+      requires:
+        path: money
+        op: ">="
+        value: 1
+      effects:
+        money: -2
+        experience: 2
+    - id: try-another-shop
+      label: 多走幾步找其他店
+      hint: 可能找到合胃口的餐點，但得多花一些力氣。
+      requires:
+        path: money
+        op: ">="
+        value: 1
+      effects:
+        money: -2
+        social: 2
+        experience: 2
+- id: random-guide-road-lunch
+  type: random
+  category: food
+  title: 指南路午餐選擇
+  description: 午餐時間，你和同學在指南路一帶討論要吃什麼。幾家熟悉的店都有人排隊，最後得在口味、花費和時間之間做決定。
+  tags:
+    - 午餐
+    - 指南路
+    - 排隊
+    - 日常
+  probability: 0.1
+  choices:
+    - id: follow-friends-choice
+      label: 跟著同學挑一家新店
+      hint: 多一次交流，也可能發現新的午餐選擇。
+      requires:
+        path: money
+        op: ">="
+        value: 2
+      effects:
+        money: -4
+        social: 4
+        experience: 2
+    - id: choose-familiar-meal
+      label: 去常吃的店快速解決
+      hint: 熟悉又省心，留一些時間準備下一件事。
+      requires:
+        path: money
+        op: ">="
+        value: 1
+      effects:
+        money: -2
+        stress: -2
+        experience: 2
+    - id: bring-lunch-back
+      label: 外帶回去和同學一起吃
+      hint: 避開人潮，順便和同學聊聊近況。
+      requires:
+        path: money
+        op: ">="
+        value: 2
+      effects:
+        money: -4
+        social: 4
+        experience: 2

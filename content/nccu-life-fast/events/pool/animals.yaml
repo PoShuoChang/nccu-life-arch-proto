@@ -1,0 +1,30 @@
+- id: campus-cat-detour
+  type: main
+  category: animals
+  title: 路邊的小動物吸引了注意
+  description: 途中有人停下腳步看著一隻校園常見的小動物，你也稍微放慢了速度。
+  tags:
+    - 貓
+    - 狗
+    - 生態
+  choices:
+    - id: take-a-breath
+      label: 停一下看看再繼續
+      hint: 短暫轉換心情，步調也跟著慢下來。
+      effects:
+        stress: -4
+        academic: -2
+        experience: 2
+    - id: keep-distance
+      label: 保持距離繼續行程
+      hint: 不打擾動物，照原本安排前進。
+      effects:
+        academic: 2
+        stress: -2
+        experience: 2
+    - id: share-the-moment
+      label: 和身旁同學聊幾句
+      hint: 從小插曲開啟話題，認識彼此多一點。
+      effects:
+        social: 6
+        experience: 2

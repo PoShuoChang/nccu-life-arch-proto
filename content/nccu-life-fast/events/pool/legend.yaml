@@ -1,0 +1,33 @@
+- id: random-campus-ghost-story
+  type: random
+  category: legend
+  title: 晚自習後聽見一則校園傳說
+  description: 晚自習結束後，同學說起一則流傳於學長姐之間的校園怪談。這只是未經證實的傳說，大家便把它當作故事聊聊，沒有把它當成校園事實。
+  tags:
+    - 怪談
+    - 都市傳說
+    - 校園傳說
+    - 未經證實
+  probability: 0.05
+  choices:
+    - id: ask-for-story
+      label: 請同學把故事說完
+      hint: 聽完一段傳聞故事，和同學笑著走回宿舍。
+      effects:
+        social: 2
+        experience: 4
+        skills: 2
+    - id: share-another-tale
+      label: 分享自己聽過的趣聞
+      hint: 大家交換各自聽來的故事，也提醒彼此它們都只是傳聞。
+      effects:
+        social: 4
+        experience: 4
+        skills: 2
+    - id: head-back-early
+      label: 先回去休息
+      hint: 把夜晚留給休息，改天再聽大家聊天。
+      effects:
+        stress: -4
+        skills: 2
+        experience: 4

@@ -1,0 +1,56 @@
+# 政大生活模擬器（快速模式）：10 個一般事件走完四年，每回合數值變化與影響力翻倍。
+name: 政大生活模擬器（快速模式）
+game:
+  settlementPrompt: settlement.md
+  effects:
+    perVariableLimit: 20
+    budget: 36
+    advancedBudget: 54
+    retries: 1
+  randomEventProbability: 0.14
+ui:
+  categories:
+    - id: study
+      label: 課業與選課
+      icon: icons/study.svg
+    - id: activities
+      label: 社團與節慶
+      icon: icons/activities.svg
+    - id: food
+      label: 校園飲食
+      icon: icons/food.svg
+    - id: money
+      label: 打工與收支
+      icon: icons/money.svg
+    - id: transport
+      label: 通勤與交通
+      icon: icons/transport.svg
+    - id: friends
+      label: 朋友與聚會
+      icon: icons/friends.svg
+    - id: dorm
+      label: 宿舍生活
+      icon: icons/dorm.svg
+    - id: rest
+      label: 壓力與休息
+      icon: icons/rest.svg
+    - id: animals
+      label: 校園動物
+      icon: icons/animals.svg
+    - id: legend
+      label: 校園傳說
+      icon: icons/legend.svg
+modules:
+  - id: system
+  - id: character
+  - id: peers
+  - id: variables
+  - id: timeline
+  - id: graphrag
+    config:
+      hops: 2
+      topK: 3
+  - id: history
+    config:
+      maxRounds: 6
+  - id: event

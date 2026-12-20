@@ -1,0 +1,137 @@
+[
+  {
+    "id": "campus-01",
+    "category": "campus",
+    "title": "山城校園的上下坡",
+    "content": "政大校園依地勢分布，課堂與活動可能需要在不同坡度與建築群之間移動。把步行時間納入行程，是安排一天時實用的做法。",
+    "tags": [
+      "campus"
+    ],
+    "locations": [
+      "國立政治大學校園"
+    ],
+    "source_type": "scenario",
+    "source_url": null,
+    "verified": false
+  },
+  {
+    "id": "campus-02",
+    "category": "campus",
+    "title": "百年樓",
+    "content": "百年樓位於政大校園範圍內，校園接駁路線設有百年樓站點；實際路線與班次應查閱校方最新公告。",
+    "tags": [
+      "campus"
+    ],
+    "locations": [
+      "國立政治大學校園"
+    ],
+    "source_type": "official",
+    "source_url": "https://sgnweb.nccu.edu.tw/campusbus/",
+    "verified": true
+  },
+  {
+    "id": "campus-03",
+    "category": "campus",
+    "title": "綜合院館與跨院上課",
+    "content": "學生一天可能在不同院館上課；轉換教室時需預留移動時間，尤其遇到尖峰或天候不佳時。",
+    "tags": [
+      "campus"
+    ],
+    "locations": [
+      "國立政治大學校園"
+    ],
+    "source_type": "scenario",
+    "source_url": null,
+    "verified": false
+  },
+  {
+    "id": "campus-04",
+    "category": "campus",
+    "title": "商學院的一天",
+    "content": "商學院學生可能在課堂、個案討論與小組合作之間切換。這是一般學習情境，不代表特定課程或系所規定。",
+    "tags": [
+      "campus"
+    ],
+    "locations": [
+      "國立政治大學校園"
+    ],
+    "source_type": "scenario",
+    "source_url": null,
+    "verified": false
+  },
+  {
+    "id": "campus-05",
+    "category": "campus",
+    "title": "達賢圖書館",
+    "content": "達賢圖書館位於指南山莊校區，校方資料提到可由校總區搭乘政大3路前往；班次資訊可能調整。",
+    "tags": [
+      "campus"
+    ],
+    "locations": [
+      "國立政治大學校園"
+    ],
+    "source_type": "official",
+    "source_url": "https://dhl.lib.nccu.edu.tw/p/404-1001-558.php",
+    "verified": true
+  },
+  {
+    "id": "campus-06",
+    "category": "campus",
+    "title": "中正圖書館讀書時段",
+    "content": "圖書館可作為自習與查找資料的場景。開放時間、座位與服務依圖書館公告為準。",
+    "tags": [
+      "campus"
+    ],
+    "locations": [
+      "國立政治大學校園"
+    ],
+    "source_type": "scenario",
+    "source_url": null,
+    "verified": false
+  },
+  {
+    "id": "campus-07",
+    "category": "campus",
+    "title": "校園接駁車與移動",
+    "content": "政大設有校園接駁車，官方頁面列有經過百年樓、藝文中心等站點；請以最新公告確認路線。",
+    "tags": [
+      "campus"
+    ],
+    "locations": [
+      "國立政治大學校園"
+    ],
+    "source_type": "official",
+    "source_url": "https://sgnweb.nccu.edu.tw/campusbus/",
+    "verified": true
+  },
+  {
+    "id": "campus-08",
+    "category": "campus",
+    "title": "宿舍生活",
+    "content": "宿舍生活常包含共用空間、室友協調與作息磨合。具體住宿規定及申請方式需查詢住宿輔導組公告。",
+    "tags": [
+      "campus"
+    ],
+    "locations": [
+      "國立政治大學校園"
+    ],
+    "source_type": "scenario",
+    "source_url": null,
+    "verified": false
+  },
+  {
+    "id": "campus-09",
+    "category": "campus",
+    "title": "運動與放鬆",
+    "content": "學生可把散步、慢跑或球類活動安排在讀書之間；設施使用資訊以校方最新公告為準。",
+    "tags": [
+      "campus"
+    ],
+    "locations": [
+      "國立政治大學校園"
+    ],
+    "source_type": "scenario",
+    "source_url": null,
+    "verified": false
+  }
+]

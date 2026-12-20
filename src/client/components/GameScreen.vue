@@ -8,6 +8,7 @@ import CustomDecisionModal from './CustomDecisionModal.vue'
 import DrawReel from './DrawReel.vue'
 import EventCard from './EventCard.vue'
 import GraduationCard from './GraduationCard.vue'
+import PeerPanel from './PeerPanel.vue'
 import ResultStamp from './ResultStamp.vue'
 import StageProgress from './StageProgress.vue'
 import StatPanel from './StatPanel.vue'
@@ -108,7 +109,10 @@ onMounted(async () => {
         <div class="avatar" aria-hidden="true">{{ (game.character?.name ?? '?').slice(0, 1) }}</div>
         <div>
           <h2>{{ game.character?.name ?? '玩家' }}</h2>
-          <p>{{ pack.name }}<template v-if="game.character?.department">・{{ game.character.department }}</template></p>
+          <p>
+            {{ pack.name }}<template v-if="game.character?.department">・{{ game.character.department }}</template
+            ><template v-if="game.character?.gender">（{{ game.character.gender }}）</template>
+          </p>
         </div>
       </div>
       <div class="controls">
@@ -120,23 +124,31 @@ onMounted(async () => {
     <StageProgress :stages="pack.stages" :timeline="state.timeline" />
 
     <div class="layout">
-      <aside><StatPanel :variables="pack.variables" :values="state.variables ?? {}" :effects="phase === 'result' ? state.effects : {}" /></aside>
+      <aside class="sidebar">
+        <StatPanel :variables="pack.variables" :values="state.variables ?? {}" :effects="phase === 'result' ? state.effects : {}" />
+        <PeerPanel v-if="state.peers" :peers="state.peers" />
+      </aside>
 
       <div class="center">
-        <!-- 串流中、以及剛結算完：顯示玩家正在回應的事件和這回合的敘事 -->
-        <template v-if="phase === 'streaming' || phase === 'result' || phase === 'loading'">
+        <!-- 串流中：開局直接顯示串流；一般回合顯示等待提示，避免把新劇情提前貼在舊事件下 -->
+        <template v-if="phase === 'streaming' || phase === 'loading'">
           <EventCard
-            :event="resolvingEvent"
-            :category="categoryOf(resolvingEvent)"
-            :narrative="phase === 'streaming' ? streamText : lastNarrative"
-            :streaming="phase === 'streaming'"
+            v-if="phase === 'streaming' && !resolvingEvent"
+            :event="null"
+            :category="null"
+            :narrative="streamText"
+            :streaming="true"
             :stage-label="state.timeline?.label ?? ''"
           />
           <div v-if="phase === 'streaming'" class="notice">
-            <span>{{ streamText ? '故事正在展開…' : '正在想像接下來的發展…' }}</span>
+            <span>{{ resolvingEvent ? '正在結算結果並生成下一個事件…' : streamText ? '故事正在展開…' : '正在想像接下來的發展…' }}</span>
             <button class="danger-quiet" type="button" @click="controller?.abort()">停止</button>
           </div>
-          <ResultStamp v-if="phase === 'result' && state.resolved" :resolved="state.resolved" :effects="state.effects" :labels="labels" @continue="continueAfterResult" />
+        </template>
+
+        <!-- 剛結算完：只顯示舊事件的結果蓋章卡，不混入新事件劇情 -->
+        <template v-else-if="phase === 'result'">
+          <ResultStamp v-if="state.resolved" :resolved="state.resolved" :effects="state.effects" :labels="labels" @continue="continueAfterResult" />
         </template>
 
         <!-- 平常：目前的事件、選項，或結局 -->
@@ -180,6 +192,7 @@ onMounted(async () => {
 .game-top p { color: var(--rpl-muted); margin: 0; font-size: 14px; }
 .controls { display: flex; gap: 8px; }
 .layout { display: grid; grid-template-columns: 260px minmax(0, 1fr); gap: 20px; align-items: start; }
+.sidebar { display: grid; gap: 16px; }
 .center { display: grid; gap: 16px; min-width: 0; }
 @media (max-width: 860px) {
   .layout { grid-template-columns: 1fr; }

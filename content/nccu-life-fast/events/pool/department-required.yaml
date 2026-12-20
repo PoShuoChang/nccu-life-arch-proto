@@ -1,0 +1,1720 @@
+- id: req-chinese
+  type: advanced
+  category: study
+  title: 小學三門的震撼：文字、聲韻、訓詁
+  description: 必修的文字學、聲韻學與訓詁學接連登場，加上中國文學史與思想史報告，你得決定這學期怎麼啃完這些硬骨頭。
+  tags:
+    - 中國文學系
+    - 必修
+    - 文字學
+    - 聲韻學
+    - 訓詁學
+  stages:
+    - y2
+    - y3
+  when:
+    character: department
+    in:
+      - 中國文學系
+  probability: 0.45
+  choices:
+    - id: drill-phonology
+      label: 揪同學組讀書會狂背反切與韻表
+      hint: 基礎打得很穩，但腦袋快被古音塞滿。
+      effects:
+        academic: 14
+        social: 6
+        stress: 10
+        experience: 2
+    - id: focus-essays
+      label: 穩穩顧好歷代文選習作與文學史筆記
+      hint: 節奏較平均，聲韻小考就靠臨場發揮。
+      effects:
+        academic: 8
+        skills: 6
+        stress: 4
+    - id: audit-classics
+      label: 先衝思想類群修（老莊／史記）找回熱情
+      hint: 心情輕鬆不少，但小學必修得靠期末補救。
+      effects:
+        academic: 4
+        stress: -6
+        experience: 4
+- id: req-history
+  type: advanced
+  category: study
+  title: 史料堆裡的《歷史思惟與方法》
+  description: 台灣、東亞與世界文明三連修已經不輕鬆，歷史閱讀與書寫和史學多元實踐又要交一手史料分析報告。
+  tags:
+    - 歷史學系
+    - 必修
+    - 歷史思惟與方法
+    - 史學多元實踐
+  stages:
+    - y1
+    - y2
+    - y3
+  when:
+    character: department
+    in:
+      - 歷史學系
+  probability: 0.45
+  choices:
+    - id: archive-dig
+      label: 泡在圖書館資料庫翻一手史料寫紮實報告
+      hint: 史學訓練大增，但熬夜傷神。
+      effects:
+        academic: 14
+        skills: 8
+        stress: 10
+        experience: 4
+    - id: peer-critique
+      label: 找同學互相改稿順論點
+      hint: 論述更清楚，也多認識幾個同好。
+      effects:
+        academic: 8
+        social: 8
+        stress: 4
+    - id: slim-scope
+      label: 縮小題目範圍，保住基本分就好
+      hint: 壓力小一點，但專題深度有限。
+      effects:
+        academic: 4
+        stress: -4
+- id: req-philosophy
+  type: advanced
+  category: study
+  title: 邏輯、知識論與形上學的三重夾擊
+  description: 西洋哲學史與中國哲學史剛讀完，必修的邏輯推演、倫理學與知識論又要求你在課堂上當場拆解論證。
+  tags:
+    - 哲學系
+    - 必修
+    - 邏輯
+    - 西洋哲學史
+    - 知識論
+    - 形上學
+  stages:
+    - y1
+    - y2
+    - y3
+  when:
+    character: department
+    in:
+      - 哲學系
+  probability: 0.45
+  choices:
+    - id: drill-logic
+      label: 把邏輯證明題與康德文本逐段啃透
+      hint: 思辨能力大躍進，但常常懷疑人生。
+      effects:
+        academic: 14
+        skills: 8
+        stress: 10
+    - id: seminar-debate
+      label: 課堂主動發言跟教授和同學辯論
+      hint: 印象分與人脈上升，但也考驗臨場反應。
+      effects:
+        academic: 8
+        social: 8
+        experience: 4
+        stress: 6
+    - id: steady-notes
+      label: 先整理清楚哲學史脈絡，不硬拚冷門論戰
+      hint: 穩健過關，保有喘息空間。
+      effects:
+        academic: 6
+        stress: -4
+- id: req-politics
+  type: advanced
+  category: study
+  title: 政治哲學、憲法與方法論的期中週
+  description: 必修的政治哲學概論、中華民國憲法及政府、比較政府與政治同時逼近，政治學方法論還要交研究設計。
+  tags:
+    - 政治學系
+    - 必修
+    - 政治哲學概論
+    - 比較政府與政治
+    - 政治學方法論
+  stages:
+    - y1
+    - y2
+    - y3
+  when:
+    character: department
+    in:
+      - 政治學系
+  probability: 0.45
+  choices:
+    - id: quant-design
+      label: 認真跑統計學資料完成方法論研究設計
+      hint: 實證能力大幅提升，但除錯很花時間。
+      effects:
+        academic: 12
+        skills: 10
+        stress: 10
+    - id: case-compare
+      label: 結合時事把比較政府與憲法重點整理成筆記
+      hint: 讀起來有感，還能拿去跟同學交流。
+      effects:
+        academic: 10
+        social: 6
+        stress: 4
+    - id: focus-theory
+      label: 專攻政治哲學申論，其他科目抓考古題
+      hint: 省力不少，但分數比較看運氣。
+      effects:
+        academic: 6
+        stress: -4
+        experience: 2
+- id: req-sociology
+  type: advanced
+  category: study
+  title: 社會學理論與社會統計的拉鋸戰
+  description: 一邊是 8 學分的社會學理論經典閱讀，另一邊是社會統計（一）（二）與社會研究方法的實作作業，這週完全停不下來。
+  tags:
+    - 社會學系
+    - 必修
+    - 社會學理論
+    - 社會統計
+    - 社會研究方法
+  stages:
+    - y1
+    - y2
+    - y3
+  when:
+    character: department
+    in:
+      - 社會學系
+  probability: 0.45
+  choices:
+    - id: fieldwork-plus-stats
+      label: 親自做訪談又自己跑統計報表
+      hint: 質性量化雙修，收穫很大也超累。
+      effects:
+        academic: 12
+        skills: 10
+        experience: 4
+        stress: 12
+    - id: reading-group
+      label: 跟系上同學組理論讀書會分工導讀
+      hint: 理解更快，還多認識幾個戰友。
+      effects:
+        academic: 10
+        social: 8
+        stress: 4
+    - id: survive-stats
+      label: 先保住社會統計不當掉，理論報告簡寫
+      hint: 避開重修風險，壓力稍微降溫。
+      effects:
+        academic: 6
+        skills: 4
+        stress: -4
+- id: req-public-finance
+  type: advanced
+  category: study
+  title: 財政學、會計與三稅法的連環轟炸
+  description: 必修的財政學、個總經、統計剛考完，所得稅／消費稅／財產稅理論與制度和租稅法又排上來，稅務組還要面對中級會計學。
+  tags:
+    - 財政學系
+    - 必修
+    - 財政學
+    - 租稅法
+    - 稅務
+  stages:
+    - y2
+    - y3
+  when:
+    character: department
+    in:
+      - 財政學系
+  probability: 0.45
+  choices:
+    - id: drill-tax-law
+      label: 逐條啃透稅法條文與計算題型
+      hint: 專業實力暴漲，未來考照也受用。
+      effects:
+        academic: 14
+        skills: 10
+        stress: 12
+    - id: group-problem-set
+      label: 找同組同學對答案、分工整理稅制表格
+      hint: 效率高又有人一起哀嚎。
+      effects:
+        academic: 8
+        social: 8
+        stress: 4
+    - id: balance-econ
+      label: 先抓大觀念與核心題型，保留睡眠時間
+      hint: 身心比較穩，但細節題可能掉分。
+      effects:
+        academic: 6
+        stress: -6
+- id: req-public-admin
+  type: advanced
+  category: study
+  title: 行政法、預算與公共治理的滿滿必修課表
+  description: 公共行政系高達 57 學分的必修把課表塞滿——行政學、行政法、政府預算與財政、加上人工智慧與公共治理的專題報告接踵而至。
+  tags:
+    - 公共行政學系
+    - 必修
+    - 行政學
+    - 行政法
+    - 公共政策
+  stages:
+    - y2
+    - y3
+  when:
+    character: department
+    in:
+      - 公共行政學系
+  probability: 0.45
+  choices:
+    - id: policy-case
+      label: 挑真實地方政府案例寫出完整政策分析
+      hint: 實務感十足，教授評價很好。
+      effects:
+        academic: 12
+        skills: 8
+        experience: 4
+        stress: 10
+    - id: admin-law-notes
+      label: 先把行政法爭點與行政統計考題刷熟
+      hint: 筆試穩當，也能幫國考打底。
+      effects:
+        academic: 12
+        skills: 6
+        stress: 6
+    - id: split-teamwork
+      label: 妥善分工小組報告，把力氣花在刀口上
+      hint: 人際和壓力都顧得不錯。
+      effects:
+        academic: 6
+        social: 8
+        stress: -4
+- id: req-land-econ
+  type: advanced
+  category: study
+  title: 扛儀器出外業：測量學實習與土地法
+  description: 烈日下扛著測量儀器在校園跑測量學及實習，晚上還得背土地法、民法，以及不動產估價或 8 學分規劃實務的評圖。
+  tags:
+    - 地政學系
+    - 必修
+    - 測量學及實習
+    - 土地法
+    - 規劃實務
+  stages:
+    - y1
+    - y2
+    - y3
+  when:
+    character: department
+    in:
+      - 地政學系
+  probability: 0.45
+  choices:
+    - id: precise-survey
+      label: 重測一次把誤差壓到最低再回去寫土地法筆記
+      hint: 專業度滿分，但體力快見底。
+      effects:
+        academic: 12
+        skills: 10
+        experience: 4
+        stress: 12
+    - id: team-fieldwork
+      label: 跟外業組員默契配合，收工一起吃宵夜討論
+      hint: 革命情感深厚，報告也順利過關。
+      effects:
+        academic: 8
+        social: 10
+        stress: 4
+        money: -4
+    - id: prioritize-law
+      label: 外業達標就好，把重心放回土地法考試
+      hint: 節省體力，筆試分數更穩。
+      effects:
+        academic: 10
+        stress: -4
+- id: req-economics
+  type: advanced
+  category: study
+  title: 個體、總體與計量經濟的模型海
+  description: 必修的個體經濟學（6學分）、總體經濟學（6學分）與統計學排山倒海而來，加上經濟數學與計量群修的偏微分和迴歸推導，草稿紙已經寫滿一整疊。
+  tags:
+    - 經濟學系
+    - 必修
+    - 個體經濟學
+    - 總體經濟學
+    - 計量經濟學
+  stages:
+    - y2
+    - y3
+  when:
+    character: department
+    in:
+      - 經濟學系
+  probability: 0.45
+  choices:
+    - id: derive-all
+      label: 把所有效用極大化與模型推導從頭手算一遍
+      hint: 數學底子變超強，但也燒光不少腦細胞。
+      effects:
+        academic: 16
+        skills: 8
+        stress: 12
+    - id: ta-office-hour
+      label: 準時去助教課問清楚圖形直覺與考古題
+      hint: 效率高，考前不會手忙腳亂。
+      effects:
+        academic: 10
+        social: 4
+        stress: 4
+    - id: skim-graphs
+      label: 先背熟重要結論和圖形移動方向應戰
+      hint: 壓力小，但遇到證明題會有風險。
+      effects:
+        academic: 6
+        stress: -6
+- id: req-ethnology
+  type: advanced
+  category: study
+  title: 民族誌閱讀、田野實作與民族語言必修
+  description: 台灣、中國、世界民族誌加上 6 學分的民族學研究方法與實作，同時還要修滿 4 學分的民族語言群修，這學期充滿跨文化衝擊。
+  tags:
+    - 民族學系
+    - 必修
+    - 民族誌
+    - 民族學研究方法與實作
+  stages:
+    - y1
+    - y2
+    - y3
+  when:
+    character: department
+    in:
+      - 民族學系
+  probability: 0.45
+  choices:
+    - id: deep-fieldwork
+      label: 投入實作訪談並認真練好民族語言發音
+      hint: 留下很難得的實地經歷，視野大開。
+      effects:
+        academic: 10
+        skills: 8
+        experience: 8
+        stress: 8
+    - id: share-notes
+      label: 跟同學交換民族史與民族誌重點整理
+      hint: 進度穩穩推進，人際關係也加分。
+      effects:
+        academic: 8
+        social: 8
+        stress: 2
+    - id: steady-pace
+      label: 挑熟悉的主題寫報告，別讓自己太緊繃
+      hint: 維持步調，心情比較自在。
+      effects:
+        academic: 6
+        stress: -4
+- id: req-ib
+  type: advanced
+  category: study
+  title: 商院共同必修與國貿四大群修排課難題
+  description: 微積分、經濟、初會、統計、商事法與財務管理全都是必修，還得在國貿法規、國貿理論金融、國企行銷、財務數據四大群修裡排滿 21 學分。
+  tags:
+    - 國際經營與貿易學系
+    - 必修
+    - 國貿
+    - 商事法
+    - 財務管理
+  stages:
+    - y2
+    - y3
+  when:
+    character: department
+    in:
+      - 國際經營與貿易學系
+  probability: 0.45
+  choices:
+    - id: quant-finance-track
+      label: 硬修財務數據與國貿金融群修拼實戰力
+      hint: 履歷很有亮點，但報告和考試都很硬。
+      effects:
+        academic: 12
+        skills: 12
+        stress: 10
+    - id: marketing-team
+      label: 找好夥伴一起修國企行銷與個案課
+      hint: 團隊合作愉快，簡報表達更流暢。
+      effects:
+        academic: 8
+        social: 10
+        skills: 6
+        stress: 4
+    - id: balanced-schedule
+      label: 把四大群修分散在各學期，避免同時間爆炸
+      hint: 排課從容，壓力控制得很好。
+      effects:
+        academic: 6
+        stress: -6
+        experience: 2
+- id: req-money-banking
+  type: advanced
+  category: study
+  title: 投資學與衍生性金融商品的定價考驗
+  description: 熬過微積分甲、初會與個總經，金融系核心的貨幣銀行學、投資學、衍生性金融商品與銀行經營管理接力登場，選擇權定價公式密密麻麻。
+  tags:
+    - 金融學系
+    - 必修
+    - 衍生性金融商品
+    - 投資學
+    - 貨幣銀行學
+  stages:
+    - y2
+    - y3
+    - y4
+  when:
+    character: department
+    in:
+      - 金融學系
+  probability: 0.45
+  choices:
+    - id: excel-modeling
+      label: 用 Excel 與程式把避險與定價模型全跑過一遍
+      hint: 金融實作力大升，找實習超加分。
+      effects:
+        academic: 12
+        skills: 12
+        experience: 4
+        stress: 10
+    - id: study-with-peers
+      label: 跟系上同學組隊刷金融考題與市場個案
+      hint: 討論熱烈，順便打聽實習資訊。
+      effects:
+        academic: 8
+        social: 8
+        stress: 4
+    - id: focus-core
+      label: 先把投資學與貨銀重點穩住，不熬夜硬背冷門推導
+      hint: 作息正常，成績維持在中上。
+      effects:
+        academic: 8
+        stress: -4
+- id: req-accounting
+  type: advanced
+  category: study
+  title: 會計系三連魔王：中會、高會與審計學
+  description: 初級會計只是暖身，中級會計學（一）到（三）、成本管理會計、高級會計學與審計學排滿課表，每週小考和公報更新幾乎沒有喘息空檔。
+  tags:
+    - 會計學系
+    - 必修
+    - 中級會計學
+    - 高級會計學
+    - 審計學
+  stages:
+    - y2
+    - y3
+  when:
+    character: department
+    in:
+      - 會計學系
+  probability: 0.45
+  choices:
+    - id: drill-problems
+      label: 每天固定刷題庫、把分錄和合併報表練到反射動作
+      hint: 專業度無敵，但黑眼圈越來越深。
+      effects:
+        academic: 16
+        skills: 10
+        stress: 14
+    - id: accounting-study-group
+      label: 跟同學在商院討論室互相抽考公報與題目
+      hint: 撐過崩潰瞬間，還收穫一堆戰友。
+      effects:
+        academic: 10
+        social: 8
+        stress: 6
+    - id: pace-yourself
+      label: 抓緊核心章節、適當休息避免考前燒乾
+      hint: 撐得比較久，心態穩定。
+      effects:
+        academic: 8
+        stress: -4
+- id: req-statistics
+  type: advanced
+  category: study
+  title: 機率論、數理統計與迴歸分析的三重證明
+  description: 微積分甲與線性代數打底後，必修的機率論、數理統計學（一）（二）、迴歸分析與統計軟體全面開啟，從手寫定理證明到寫程式跑資料樣樣來。
+  tags:
+    - 統計學系
+    - 必修
+    - 數理統計學
+    - 機率論
+    - 迴歸分析
+  stages:
+    - y2
+    - y3
+  when:
+    character: department
+    in:
+      - 統計學系
+  probability: 0.45
+  choices:
+    - id: master-proofs-and-code
+      label: 定理證明自己推，順便把 R／Python 迴歸分析做到位
+      hint: 理論與資料分析能力同時起飛。
+      effects:
+        academic: 14
+        skills: 12
+        stress: 12
+    - id: ask-ta-and-friends
+      label: 卡關就找同學和助教一起看推導步驟
+      hint: 少走很多冤枉路，也拉近同學距離。
+      effects:
+        academic: 10
+        social: 6
+        stress: 4
+    - id: focus-applied
+      label: 專攻統計軟體與應用題，純數學證明量力而為
+      hint: 實用技能到手，壓力小不少。
+      effects:
+        academic: 6
+        skills: 8
+        stress: -4
+- id: req-ba
+  type: advanced
+  category: study
+  title: 商管五管齊發與策略管理個案報告
+  description: 行銷、財管、人資、營運與供應鏈、資訊管理加上組織行為與策略管理全部列入必修，這學期你同時卡著四個不同小組的個案簡報。
+  tags:
+    - 企業管理學系
+    - 必修
+    - 策略管理
+    - 組織行為
+    - 管理科學
+  stages:
+    - y2
+    - y3
+  when:
+    character: department
+    in:
+      - 企業管理學系
+  probability: 0.45
+  choices:
+    - id: lead-case-pitch
+      label: 扛起策略個案主講與架構統整，做到商業競賽水準
+      hint: 簡報與統籌能力大增，但也忙到半夜。
+      effects:
+        academic: 10
+        skills: 12
+        experience: 4
+        stress: 10
+    - id: divide-and-sync
+      label: 訂好明確分工與死線，確保每組都準時收尾
+      hint: 合作氣氛好，大家之後都還想跟你同組。
+      effects:
+        academic: 8
+        social: 10
+        skills: 6
+        stress: 4
+    - id: keep-it-lean
+      label: 簡報精簡講重點，把時間留給管理科學筆試
+      hint: 筆試穩健，沒那麼焦頭爛額。
+      effects:
+        academic: 10
+        stress: -4
+- id: req-mis
+  type: advanced
+  category: study
+  title: 9 學分《資訊系統專案設計》衝刺夜
+  description: 經過程式設計、資料結構、系統分析與資料庫管理，終於迎來資管系最重磅的 9 學分必修「資訊系統專案設計」，下週就要上台 Demo，系統卻還有 Bug。
+  tags:
+    - 資訊管理學系
+    - 必修
+    - 資訊系統專案設計
+    - 資料結構
+    - 資料庫管理
+  stages:
+    - y3
+    - y4
+  when:
+    character: department
+    in:
+      - 資訊管理學系
+  probability: 0.45
+  choices:
+    - id: overnight-debug
+      label: 跟組員留校除錯，把核心功能與資料庫全部接通
+      hint: 作品完整度超高，但也差點看到日出。
+      effects:
+        academic: 12
+        skills: 14
+        experience: 6
+        stress: 14
+    - id: cut-scope-polish
+      label: 果斷砍掉花俏功能，先把主要流程做到零當機
+      hint: 專案管理思維成熟，Demo 穩穩過關。
+      effects:
+        academic: 10
+        skills: 8
+        social: 6
+        stress: 4
+    - id: focus-presentation
+      label: 先把商業企劃與簡報做好，技術端抓最小可行版
+      hint: 壓力減輕，表達與溝通能力提升。
+      effects:
+        academic: 6
+        skills: 6
+        social: 6
+        stress: -4
+- id: req-finance
+  type: advanced
+  category: study
+  title: 中會、投資學與《財務管理個案》連番上陣
+  description: 財管系必修橫跨中級會計學（一）（二）、財務管理、投資學、衍生性金融商品與財務管理個案，這週你必須交出一份完整的企業估值與資本結構分析。
+  tags:
+    - 財務管理學系
+    - 必修
+    - 財務管理個案
+    - 衍生性金融商品
+    - 投資學
+  stages:
+    - y2
+    - y3
+    - y4
+  when:
+    character: department
+    in:
+      - 財務管理學系
+  probability: 0.45
+  choices:
+    - id: build-dcf-model
+      label: 自己拉財報建完整估值模型，把每個假設講清楚
+      hint: 專業實力超扎實，上台被稱讚。
+      effects:
+        academic: 14
+        skills: 12
+        experience: 4
+        stress: 10
+    - id: team-case-prep
+      label: 跟組員分工查產業資料並互相模擬教授提問
+      hint: 默契加分，應答從容很多。
+      effects:
+        academic: 10
+        social: 8
+        skills: 6
+        stress: 4
+    - id: clean-summary
+      label: 套用標準模型算出結果，留時間準備中會考試
+      hint: 顧好整體平均，不讓自己累垮。
+      effects:
+        academic: 8
+        stress: -4
+- id: req-rmi
+  type: advanced
+  category: study
+  title: 《精算數學》與《保險契約法》的雙重挑戰
+  description: 風險管理與保險系必修同時考驗數理與法學——一邊是精算數學的生命表與貼現推導，另一邊是人壽／財產保險與保險契約法的條文案例。
+  tags:
+    - 風險管理與保險學系
+    - 必修
+    - 精算數學
+    - 保險契約法
+    - 風險管理
+  stages:
+    - y2
+    - y3
+  when:
+    character: department
+    in:
+      - 風險管理與保險學系
+  probability: 0.45
+  choices:
+    - id: drill-actuarial
+      label: 猛算精算數學與再保險題型，順便為精算證照暖身
+      hint: 專業技術含金量飆升，但頭很痛。
+      effects:
+        academic: 14
+        skills: 12
+        experience: 4
+        stress: 12
+    - id: law-case-study
+      label: 跟同學討論真實理賠糾紛案例，把保險契約法念活
+      hint: 記憶深刻又有趣，社交也加分。
+      effects:
+        academic: 10
+        social: 8
+        stress: 4
+    - id: steady-review
+      label: 照進度穩定複習兩科重點，不硬拼超前進度
+      hint: 步調平穩，壓力降下來。
+      effects:
+        academic: 8
+        stress: -4
+- id: req-journalism
+  type: advanced
+  category: study
+  title: 《新聞媒體實驗》截稿前的採訪與查證
+  description: 新聞系核心必修「新聞媒體實驗（一）（二）」進入出刊倒數，受訪者臨時改時間，你還得核對事實、修稿並兼顧傳播方法與實踐的報告。
+  tags:
+    - 新聞學系
+    - 必修
+    - 新聞媒體實驗
+    - 傳播學的想像
+  stages:
+    - y2
+    - y3
+  when:
+    character: department
+    in:
+      - 新聞學系
+  probability: 0.45
+  choices:
+    - id: chase-interview
+      label: 臨時衝現場補採並多方查證把專題寫透
+      hint: 稿件質感極佳，累積寶貴新聞作品。
+      effects:
+        academic: 10
+        skills: 12
+        experience: 6
+        stress: 10
+    - id: team-pivot
+      label: 立刻跟編輯台與組員討論換切角並分工補資料
+      hint: 危機處理得當，團隊感情變好。
+      effects:
+        academic: 8
+        social: 10
+        skills: 6
+        stress: 4
+    - id: file-clean-short
+      label: 改寫成精簡即時報導準時交稿，保住睡眠
+      hint: 準時收工，壓力沒爆表。
+      effects:
+        academic: 6
+        stress: -6
+- id: req-advertising
+  type: advanced
+  category: study
+  title: 《廣告創意》與《廣告策略與企劃》提案比稿
+  description: 視覺傳達設計、廣告創意、廣告策略與公關企劃是廣告系四大必修核心，明天就要向教授和業師 Pitch，你們組的創意方向卻還在最後微調。
+  tags:
+    - 廣告學系
+    - 必修
+    - 廣告創意
+    - 視覺傳達設計
+    - 廣告策略與企劃
+  stages:
+    - y2
+    - y3
+  when:
+    character: department
+    in:
+      - 廣告學系
+  probability: 0.45
+  choices:
+    - id: polish-deck
+      label: 把洞察、主視覺和簡報排練到最亮眼再收工
+      hint: 提案大獲好評，作品集多一件強作。
+      effects:
+        academic: 10
+        skills: 14
+        experience: 6
+        stress: 12
+    - id: align-team
+      label: 快速統整大家意見、讓每個人負責最擅長的一段
+      hint: 氣氛融洽，簡報流暢又自然。
+      effects:
+        academic: 8
+        social: 10
+        skills: 6
+        stress: 4
+    - id: keep-simple-idea
+      label: 選最穩妥清楚的策略方案，別為了酷而重做
+      hint: 少走彎路，還能早點睡。
+      effects:
+        academic: 8
+        stress: -4
+- id: req-rtv
+  type: advanced
+  category: study
+  title: 《影像製作》片場與剪輯室的不眠夜
+  description: 廣電系必修的影像製作、影視寫作與媒體企劃全部卡在一起，剛拍完外景素材要趕進剪輯室順腳本，聲音和調光還有地方得補救。
+  tags:
+    - 廣播電視學系
+    - 必修
+    - 影像製作
+    - 影視寫作
+    - 媒體企劃
+  stages:
+    - y2
+    - y3
+  when:
+    character: department
+    in:
+      - 廣播電視學系
+  probability: 0.45
+  choices:
+    - id: reshoot-and-grade
+      label: 補拍關鍵鏡頭並把剪輯與成音磨到最好
+      hint: 成片超有質感，但人快累癱、器材費也小噴。
+      effects:
+        academic: 10
+        skills: 14
+        experience: 6
+        stress: 12
+        money: -6
+    - id: crew-sync
+      label: 跟劇組夥伴輪班剪接，順便檢討下次拍片流程
+      hint: 劇組向心力大增，效率也提高。
+      effects:
+        academic: 8
+        social: 10
+        skills: 8
+        stress: 4
+    - id: smart-edit
+      label: 用剪輯節奏和旁白巧修瑕疵，準時輸出交片
+      hint: 省力又聰明，學到實戰救片技巧。
+      effects:
+        academic: 8
+        skills: 6
+        stress: -4
+- id: req-comm-undeclared
+  type: advanced
+  category: study
+  title: 傳院基礎必修完修與大三分流抉擇
+  description: 修過互動設計基礎、基礎影音製作、傳播概論與資料分析基礎後，你必須決定大三要分流到新聞、廣告、廣電還是實驗學程。
+  tags:
+    - 傳播學院大一大二不分系
+    - 必修
+    - 基礎影音製作
+    - 互動設計基礎
+    - 分流
+  stages:
+    - y1
+    - y2
+  when:
+    character: department
+    in:
+      - 傳播學院大一大二不分系
+  probability: 0.5
+  choices:
+    - id: try-cross-projects
+      label: 趁分流前多跟不同領域同學合做影音與互動作品
+      hint: 更清楚自己的興趣，作品也變多。
+      effects:
+        skills: 10
+        social: 8
+        experience: 6
+        stress: 6
+    - id: ask-seniors
+      label: 約新聞、廣告、廣電學長姐聊課表與出路
+      hint: 資訊透明許多，心裡踏實不少。
+      effects:
+        social: 10
+        experience: 4
+        stress: -4
+    - id: focus-grades
+      label: 先把傳播基礎必修成績拉高，保留所有分流彈性
+      hint: 選擇權最大，課業表現亮眼。
+      effects:
+        academic: 12
+        stress: 4
+- id: req-english
+  type: advanced
+  category: study
+  title: 英文系必修：語言學、西概與長篇英文寫作
+  description: 英語語言學概論的音標與樹狀圖還沒畫完，西洋文學概論的文本分析、寫作與閱讀（一至三）的長篇 Essay 和口語訓練又同時到期。
+  tags:
+    - 英國語文學系
+    - 必修
+    - 英語語言學概論
+    - 西洋文學概論
+    - 寫作與閱讀
+  stages:
+    - y1
+    - y2
+    - y3
+  when:
+    character: department
+    in:
+      - 英國語文學系
+  probability: 0.45
+  choices:
+    - id: polish-essay
+      label: 逐句精修 Essay 論點並把語言學分析練到全懂
+      hint: 英文讀寫與分析實力大幅進步。
+      effects:
+        academic: 14
+        skills: 10
+        stress: 10
+    - id: speaking-partner
+      label: 找同學全英文練習口語報告並互相潤稿
+      hint: 口說更自然，也多幾個固定練英文的夥伴。
+      effects:
+        academic: 8
+        skills: 8
+        social: 8
+        stress: 4
+    - id: focus-literature
+      label: 順著喜歡的文學文本先寫完，語言學靠重點筆記撐過
+      hint: 寫起來愉快許多，壓力減半。
+      effects:
+        academic: 6
+        stress: -4
+        experience: 2
+- id: req-arabic
+  type: advanced
+  category: study
+  title: 阿拉伯語詞法、語法與從右到左的聽說震撼
+  description: 大一大二的阿拉伯語、應用阿拉伯語各有 6 學分，加上詞法概論、語法與聽說訓練，連寫字母和變位都像在解開全新密碼。
+  tags:
+    - 阿拉伯語文學系
+    - 必修
+    - 阿拉伯語
+    - 阿拉伯語詞法概論
+  stages:
+    - y1
+    - y2
+    - y3
+  when:
+    character: department
+    in:
+      - 阿拉伯語文學系
+  probability: 0.45
+  choices:
+    - id: daily-drill
+      label: 每天固定聽錄音跟讀、手寫詞形變化表
+      hint: 語感建立得超穩，老師頻頻點頭。
+      effects:
+        academic: 14
+        skills: 12
+        stress: 10
+    - id: language-exchange
+      label: 跟系上同學或外籍生組口說練習小圈圈
+      hint: 敢開口講了，人脈與文化視野一起增加。
+      effects:
+        skills: 8
+        social: 10
+        experience: 4
+        stress: 4
+    - id: focus-culture
+      label: 先從阿拉伯世界概論抓背景興趣，語法慢慢消化
+      hint: 不至於被變位勸退，心態穩很多。
+      effects:
+        academic: 6
+        stress: -4
+        experience: 2
+- id: req-slavic
+  type: advanced
+  category: study
+  title: 俄語六格變化：語法、會話與進階俄語三連發
+  description: 斯拉夫語系必修由初／中／進階俄語、俄語語法與四階俄語會話層層堆疊，名詞六格加上動詞體變化讓你每次開口前都要在腦中先算三秒。
+  tags:
+    - 斯拉夫語文學系
+    - 必修
+    - 俄語語法
+    - 俄語會話
+  stages:
+    - y1
+    - y2
+    - y3
+  when:
+    character: department
+    in:
+      - 斯拉夫語文學系
+  probability: 0.45
+  choices:
+    - id: master-grammar
+      label: 整理完整六格與動詞變位筆記並反覆造句
+      hint: 語法功力大增，考試底氣十足。
+      effects:
+        academic: 14
+        skills: 10
+        stress: 10
+    - id: conversation-practice
+      label: 跟同學用俄語演練日常對話，講錯就笑著重來
+      hint: 口說反應變快，班上氣氛超好。
+      effects:
+        skills: 10
+        social: 8
+        stress: 2
+    - id: lit-and-audio
+      label: 搭配俄語影劇和文學史補充語感，放慢硬背節奏
+      hint: 維持學習熱情，壓力輕不少。
+      effects:
+        academic: 6
+        stress: -6
+        experience: 2
+- id: req-japanese
+  type: advanced
+  category: study
+  title: 《日語會話演習》與《日文習作》的高密度訓練
+  description: 日文系必修光是初／中／高級日語加上 16 學分的日語會話演習與日文習作就佔去大半課表，這週還有敬語情境發表與長篇作文要交。
+  tags:
+    - 日本語文學系
+    - 必修
+    - 日語會話演習
+    - 日文習作
+  stages:
+    - y1
+    - y2
+    - y3
+  when:
+    character: department
+    in:
+      - 日本語文學系
+  probability: 0.45
+  choices:
+    - id: drill-keigo
+      label: 把敬語情境與作文句型反覆潤修到自然道地
+      hint: 日語精準度大升，對檢定和交換都有幫助。
+      effects:
+        academic: 12
+        skills: 12
+        stress: 8
+    - id: roleplay-peers
+      label: 找同學互當主考官演練會話發表
+      hint: 上台不再結巴，默契也更好。
+      effects:
+        skills: 8
+        social: 10
+        stress: 2
+    - id: shadow-media
+      label: 看日本節目練跟讀語調，保持輕鬆步調
+      hint: 語感自然提升，壓力減輕。
+      effects:
+        skills: 6
+        stress: -6
+        experience: 2
+- id: req-korean
+  type: advanced
+  category: study
+  title: 韓語口說訓練三連修與《韓文寫作》考驗
+  description: 初／中／高級韓國語、三階段 18 學分的韓語口說訓練、韓語語法與應用加上韓文寫作全面推進，老師要求上台全程用敬語做主題簡報。
+  tags:
+    - 韓國語文學系
+    - 必修
+    - 韓語口說訓練
+    - 韓文寫作
+  stages:
+    - y1
+    - y2
+    - y3
+  when:
+    character: department
+    in:
+      - 韓國語文學系
+  probability: 0.45
+  choices:
+    - id: script-and-rehearse
+      label: 寫出紮實韓文講稿並對著鏡子錄音修正發音
+      hint: 口說與寫作實力同步躍升。
+      effects:
+        academic: 12
+        skills: 12
+        stress: 8
+    - id: pair-practice
+      label: 約同學一起練韓語問答並互相抓文法小錯
+      hint: 反應變靈活，還多了讀書好搭檔。
+      effects:
+        skills: 8
+        social: 10
+        stress: 2
+    - id: culture-angle
+      label: 挑自己熟的韓國文化主題發揮，先求講得自然
+      hint: 過程開心，表現也穩定。
+      effects:
+        academic: 6
+        stress: -4
+        experience: 4
+- id: req-turkish
+  type: advanced
+  category: study
+  title: 20 學分《土耳其語視聽與會話》與文史專題
+  description: 土耳其語系的必修幾乎每天都有課——大一大二土語、四階段共 20 學分的視聽與會話，加上土耳其文史專題、語法寫作與翻譯輪番登場。
+  tags:
+    - 土耳其語文學系
+    - 必修
+    - 土耳其語視聽與會話
+    - 土耳其語翻譯
+  stages:
+    - y1
+    - y2
+    - y3
+  when:
+    character: department
+    in:
+      - 土耳其語文學系
+  probability: 0.45
+  choices:
+    - id: intensive-practice
+      label: 每天練黏著語詞尾變化並精翻一篇新聞
+      hint: 語言底子打得極牢，少數語種優勢超明顯。
+      effects:
+        academic: 14
+        skills: 12
+        experience: 4
+        stress: 10
+    - id: class-bonding
+      label: 跟小班同學一起排練會話短劇與文史報告
+      hint: 小班感情緊密，上課變成期待的事。
+      effects:
+        skills: 8
+        social: 10
+        stress: 2
+    - id: steady-pace
+      label: 專注把這週聽力與基本會話顧穩，不貪快
+      hint: 穩紮穩打，壓力好控制。
+      effects:
+        academic: 8
+        stress: -4
+- id: req-european
+  type: advanced
+  category: study
+  title: 歐語系 56 學分密集必修與《專業翻譯實務》
+  description: 不論法文、德文或西班牙文組，從初級到進階的語法、閱讀、聽會、寫作一路銜接到文化文學概論與翻譯實務，幾乎沒有鬆懈空間。
+  tags:
+    - 歐洲語文學系
+    - 必修
+    - 法文
+    - 德文
+    - 西班牙文
+    - 翻譯實務
+  stages:
+    - y2
+    - y3
+  when:
+    character: department
+    in:
+      - 歐洲語文學系
+  probability: 0.45
+  choices:
+    - id: deep-translation
+      label: 精雕專業翻譯實務作業並把進階語法徹底弄懂
+      hint: 專業外語能力顯著拉開差距。
+      effects:
+        academic: 14
+        skills: 12
+        stress: 10
+    - id: group-oral
+      label: 跟同組同學練外語辯論和文學導讀
+      hint: 口語流暢許多，大家互相打氣。
+      effects:
+        academic: 8
+        skills: 8
+        social: 8
+        stress: 4
+    - id: enjoy-culture
+      label: 透過電影與文化概論吸收語感，別把自己逼太緊
+      hint: 維持對歐洲文化的熱愛，心情輕鬆。
+      effects:
+        skills: 6
+        stress: -6
+        experience: 4
+- id: req-southeast-asian
+  type: advanced
+  category: study
+  title: 主修越／泰／印尼語＋第二東南亞語雙語夾擊
+  description: 東南亞語系不只主修語的讀寫會話層層加難，還規定群修 6 學分的「第二東南亞語」，這學期你常常不小心把兩種語言的單字混在一起說。
+  tags:
+    - 東南亞語文學系
+    - 必修
+    - 越語
+    - 泰語
+    - 印尼語
+  stages:
+    - y2
+    - y3
+  when:
+    character: department
+    in:
+      - 東南亞語文學系
+  probability: 0.45
+  choices:
+    - id: separate-drills
+      label: 做分色筆記嚴格區分主修語與第二語的聲調文法
+      hint: 雙語切換越來越穩，專業辨識度超高。
+      effects:
+        academic: 12
+        skills: 12
+        experience: 4
+        stress: 10
+    - id: cultural-exchange
+      label: 參加東南亞文化活動並跟同學實戰練會話
+      hint: 實地開口進步飛快，人脈也更廣。
+      effects:
+        skills: 8
+        social: 10
+        experience: 4
+        stress: 2
+    - id: protect-major
+      label: 先確保主修語高分過關，第二語求穩穩及格
+      hint: 腦袋沒那麼打結，壓力降下來。
+      effects:
+        academic: 8
+        stress: -4
+- id: req-law
+  type: advanced
+  category: study
+  title: 民總、刑法、債總與訴訟法的實例題馬拉松
+  description: 法律系必修一條龍——民法總則、刑法（一）（二）、債編總論、物權、身分法一路接到民訴與刑訴，加上憲法行政法與商事法群修，案頭法典越疊越高。
+  tags:
+    - 法律學系
+    - 必修
+    - 民法總則
+    - 刑法
+    - 債編總論
+    - 訴訟法
+  stages:
+    - y1
+    - y2
+    - y3
+  when:
+    character: department
+    in:
+      - 法律學系
+  probability: 0.45
+  choices:
+    - id: write-mock-cases
+      label: 照三段論法自己計時寫完歷屆實例題並查實務見解
+      hint: 涵攝與爭點意識大躍進，國考底子超穩。
+      effects:
+        academic: 16
+        skills: 10
+        stress: 14
+    - id: law-study-group
+      label: 跟系上戰友組讀書會分工整理學說與實務爭點
+      hint: 效率倍增，不會一個人讀到崩潰。
+      effects:
+        academic: 10
+        social: 8
+        stress: 6
+    - id: grasp-framework
+      label: 先把體系架構畫清楚、保住睡眠再去考場發揮
+      hint: 思路清晰不當機，身心維持平衡。
+      effects:
+        academic: 8
+        stress: -4
+- id: req-math
+  type: advanced
+  category: study
+  title: 《高等微積分》與《線性代數》的證明深淵
+  description: 應數系 8 學分的高等微積分加上線性代數、代數學、微分方程與複變函數論，這週光是 epsilon-delta 證明和習題課就讓你盯著黑板發呆了好久。
+  tags:
+    - 應用數學系
+    - 必修
+    - 高等微積分
+    - 線性代數
+    - 複變函數論
+  stages:
+    - y2
+    - y3
+  when:
+    character: department
+    in:
+      - 應用數學系
+  probability: 0.45
+  choices:
+    - id: prove-from-scratch
+      label: 不看解答硬把每題高微證明自己推到懂
+      hint: 數學直覺大開，寫出來的證明超漂亮。
+      effects:
+        academic: 16
+        skills: 10
+        stress: 14
+    - id: blackboard-group
+      label: 約同學去空教室在黑板上一起推導討論
+      hint: 互相抓邏輯漏洞，氣氛比孤軍奮戰好太多。
+      effects:
+        academic: 10
+        social: 8
+        stress: 4
+    - id: focus-applied-math
+      label: 把數值分析與程式實作先做好，高微抓核心定理
+      hint: 實用技能加分，心態比較不崩。
+      effects:
+        academic: 8
+        skills: 8
+        stress: -4
+- id: req-psychology
+  type: advanced
+  category: study
+  title: 《心理實驗法》收受試者與《心理統計》跑分析
+  description: 普通心理學之後，心理及教育統計學（6學分）、心理實驗法及實驗、生理／認知／發展／社會心理學全部上陣，這週你還要湊齊實驗受試者並跑出統計結果。
+  tags:
+    - 心理學系
+    - 必修
+    - 心理實驗法
+    - 心理及教育統計學
+    - 普通心理學
+  stages:
+    - y2
+    - y3
+  when:
+    character: department
+    in:
+      - 心理學系
+  probability: 0.45
+  choices:
+    - id: rigorous-experiment
+      label: 嚴格控制實驗變項、收滿樣本並寫出完整 APA 報告
+      hint: 研究訓練非常紮實，進實驗室超加分。
+      effects:
+        academic: 14
+        skills: 10
+        experience: 4
+        stress: 10
+    - id: recruit-friends
+      label: 動員朋友互當受試者並一起對統計軟體報表
+      hint: 順利湊齊人數，也順便聯絡感情。
+      effects:
+        academic: 8
+        social: 10
+        stress: 4
+    - id: clean-replication
+      label: 選經典小實驗穩穩重現，不把設計搞太複雜
+      hint: 風險低、準時結案，壓力小許多。
+      effects:
+        academic: 8
+        stress: -4
+- id: req-ep
+  type: advanced
+  category: study
+  title: 《普通物理實驗》、《電子學》與《電磁學》連擊
+  description: 電子物理學程的必修滿滿都是硬底子——普物實驗的誤差分析報告剛交，電子學、近代物理與電磁學（一）（二）的向量微積分又接踵而至。
+  tags:
+    - 電子物理學士學位學程
+    - 必修
+    - 電磁學
+    - 電子學
+    - 普通物理學實驗
+  stages:
+    - y1
+    - y2
+    - y3
+  when:
+    character: department
+    in:
+      - 電子物理學士學位學程
+  probability: 0.45
+  choices:
+    - id: master-em-and-lab
+      label: 把電磁學推導和電路實驗數據從頭驗證到完美
+      hint: 物理與實作功力大幅精進，但也爆肝。
+      effects:
+        academic: 14
+        skills: 12
+        experience: 4
+        stress: 12
+    - id: lab-partner-sync
+      label: 跟實驗夥伴分工整理數據圖表並互問工程數學
+      hint: 效率翻倍，實驗室氣氛很好。
+      effects:
+        academic: 10
+        social: 8
+        skills: 6
+        stress: 4
+    - id: focus-key-laws
+      label: 先吃透核心物理直覺與常見考題，別鑽牛角尖
+      hint: 考場表現穩定，保留體力。
+      effects:
+        academic: 8
+        stress: -4
+- id: req-diplomacy
+  type: advanced
+  category: study
+  title: 國際關係、《國際公法》與《國際談判》模擬會議
+  description: 外交系必修涵蓋國際關係、中外外交史、國際安全、6 學分國際公法與國際談判，這週模擬會議你要代表國家立場上台攻防並提交立場文件。
+  tags:
+    - 外交學系
+    - 必修
+    - 國際關係
+    - 國際公法
+    - 國際談判
+  stages:
+    - y2
+    - y3
+  when:
+    character: department
+    in:
+      - 外交學系
+  probability: 0.45
+  choices:
+    - id: lead-negotiation
+      label: 查遍國際法判例與條約，在模擬談判中主導議程
+      hint: 口條與專業氣場全開，收穫滿滿。
+      effects:
+        academic: 12
+        skills: 10
+        experience: 6
+        stress: 10
+    - id: build-coalition
+      label: 提前串聯其他代表組隊結盟、協商共識草案
+      hint: 外交實戰感十足，人脈大漲。
+      effects:
+        academic: 8
+        social: 12
+        experience: 4
+        stress: 4
+    - id: solid-brief
+      label: 穩穩交出立場文件、把時間留給外交史與國際公法筆試
+      hint: 分數穩健，不至於太緊繃。
+      effects:
+        academic: 10
+        stress: -4
+- id: req-education
+  type: advanced
+  category: study
+  title: 教育理論必修與《教學實習》試教演練
+  description: 教育心理學、教育統計、教育社會學與教育哲學打底之餘，教學實習與教材教法要求你寫出完整教案並在全班面前站上講台試教。
+  tags:
+    - 教育學系
+    - 必修
+    - 教育心理學
+    - 教育哲學
+    - 教學實習
+  stages:
+    - y2
+    - y3
+  when:
+    character: department
+    in:
+      - 教育學系
+  probability: 0.45
+  choices:
+    - id: interactive-lesson
+      label: 設計互動式教案與教具，把試教當成正式課堂演練
+      hint: 教學表達力大增，獲得老師高度肯定。
+      effects:
+        academic: 10
+        skills: 12
+        experience: 6
+        stress: 8
+    - id: peer-feedback
+      label: 找同學先聽自己試講一次，邊笑邊改教案節奏
+      hint: 臨場不緊張，也收穫很棒的建議。
+      effects:
+        skills: 8
+        social: 10
+        stress: 2
+    - id: focus-theory-exams
+      label: 試教照標準流程完成，把主力放在教育統計與心理學考科
+      hint: 課業成績穩穩上升，壓力可控。
+      effects:
+        academic: 12
+        stress: -2
+- id: req-ici
+  type: advanced
+  category: study
+  title: 全英文跨領域必修與三軌（SS／GG／DA）專題
+  description: 創新國際學院學士班的全球研究導論、統計、程式設計與研究方法都是必修，還要在永續社會、全球治理、資料分析三軌中選兩軌修滿 15 學分並用英文簡報。
+  tags:
+    - 創新國際學院學士班
+    - 必修
+    - 全球研究導論
+    - 三軌選兩軌
+  stages:
+    - y2
+    - y3
+  when:
+    character: department
+    in:
+      - 創新國際學院學士班
+  probability: 0.45
+  choices:
+    - id: data-plus-policy
+      label: 用程式跑真實跨國數據，結合全球治理框架做全英文提案
+      hint: 跨域實力超亮眼，教授印象深刻。
+      effects:
+        academic: 12
+        skills: 12
+        experience: 6
+        stress: 10
+    - id: international-team
+      label: 主動跟外籍同學一組，在跨文化討論中激盪點子
+      hint: 英文溝通與國際人脈一起升級。
+      effects:
+        skills: 8
+        social: 12
+        experience: 4
+        stress: 4
+    - id: focus-core-track
+      label: 鎖定自己最拿手的軌道深化，不貪多跨太散
+      hint: 步調清晰，負擔小很多。
+      effects:
+        academic: 10
+        stress: -4
+- id: req-cs
+  type: advanced
+  category: study
+  title: 資科必修硬仗：資料結構、演算法與《程式能力檢定》
+  description: 微積分甲、線代、離散、資料結構、演算法、作業系統與計算機結構排成一長串，還有 0 學分卻攸關畢業門檻的「程式能力檢定」下週就要上機考。
+  tags:
+    - 資訊科學系
+    - 必修
+    - 資料結構
+    - 演算法
+    - 作業系統
+    - 程式能力檢定
+  stages:
+    - y1
+    - y2
+    - y3
+  when:
+    character: department
+    in:
+      - 資訊科學系
+  probability: 0.45
+  choices:
+    - id: grind-oj
+      label: 猛刷上機題與演算法作業，拼一次通過程式能力檢定
+      hint: 寫程式速度與手感飆升，但眼睛快花掉。
+      effects:
+        academic: 14
+        skills: 14
+        experience: 4
+        stress: 12
+    - id: debug-with-friends
+      label: 去機房跟同學互相 Code Review、討論 OS 與演算法題
+      hint: 盲點瞬間被點破，也交到一起打專案的夥伴。
+      effects:
+        academic: 10
+        skills: 8
+        social: 8
+        stress: 4
+    - id: pace-prep
+      label: 先把本學期必修作業顧穩，檢定按部就班練基礎題
+      hint: 心態穩，不會被上機壓力壓垮。
+      effects:
+        academic: 8
+        skills: 6
+        stress: -4
+- id: req-dct
+  type: advanced
+  category: study
+  title: 《設計思維》與《專案實作》跨域原型驗收
+  description: 數位內容與科技學程的必修核心就是動手做——設計思維、導論一路銜接到專案實作（上）（下），還得兼顧內容設計與數位科技兩大課群，期中
+    Prototype 馬上要驗收。
+  tags:
+    - 數位內容與科技學士學位學程
+    - 必修
+    - 設計思維
+    - 專案實作
+  stages:
+    - y2
+    - y3
+  when:
+    character: department
+    in:
+      - 數位內容與科技學士學位學程
+  probability: 0.45
+  choices:
+    - id: build-interactive-demo
+      label: 熬夜把互動原型做出來，讓評審現場直接試玩
+      hint: 展示效果驚豔全場，作品集大升級。
+      effects:
+        academic: 10
+        skills: 14
+        experience: 6
+        stress: 12
+    - id: user-testing
+      label: 找跨系朋友先來做使用者測試並快速迭代介面
+      hint: 發現一堆真實痛點，作品更貼近人心。
+      effects:
+        skills: 10
+        social: 10
+        experience: 4
+        stress: 4
+    - id: clean-storyboard
+      label: 先用清楚的流程圖與精簡原型說好故事，不硬塞功能
+      hint: 節奏穩當，不會做到崩潰。
+      effects:
+        academic: 8
+        skills: 6
+        stress: -4
+- id: req-ai-app
+  type: advanced
+  category: study
+  title: 《人工智慧實務專題》模型訓練與數理課群
+  description: 修完計算思維與 AI 應用導論，程式設計、數理邏輯與 AI 技術三大課群的作業全堆在一起，你的 AI 實務專題模型驗證準確率卻始終卡在瓶頸。
+  tags:
+    - 人工智慧應用學士學位學程
+    - 必修
+    - 人工智慧實務專題
+    - 計算思維
+  stages:
+    - y2
+    - y3
+  when:
+    character: department
+    in:
+      - 人工智慧應用學士學位學程
+  probability: 0.45
+  choices:
+    - id: clean-data-and-tune
+      label: 回頭重清資料集、有系統做消融實驗找出問題
+      hint: 工程與研究思維大進階，模型終於突破。
+      effects:
+        academic: 14
+        skills: 14
+        experience: 4
+        stress: 12
+    - id: lab-discussion
+      label: 拿實驗紀錄找同學和助教一起看 Loss 曲線找盲點
+      hint: 少浪費很多算力與時間，討論很有收穫。
+      effects:
+        academic: 10
+        skills: 8
+        social: 8
+        stress: 4
+    - id: baseline-report
+      label: 誠實分析 Baseline 失敗原因寫進報告，先保住其他必修
+      hint: 報告依然有理有據，壓力減半。
+      effects:
+        academic: 8
+        skills: 6
+        stress: -4
+- id: req-sportx
+  type: advanced
+  category: study
+  title: 《SportX 活動策劃與執行》與跨界實驗室實戰
+  description: X 實驗學院運動產業與文化學程的必修強調做中學——跨界實驗室、運動產業概論與 SportX
+    活動策劃與執行同步啟動，你們籌辦的校園運動活動下週就要正式登場。
+  tags:
+    - 運動產業與文化學士學位學程
+    - 必修
+    - SportX 活動策劃與執行
+    - 跨界實驗室
+  stages:
+    - y1
+    - y2
+    - y3
+  when:
+    character: department
+    in:
+      - 運動產業與文化學士學位學程
+  probability: 0.45
+  choices:
+    - id: full-event-ops
+      label: 親自盯場勘、贊助與動線排練，把活動辦出專業規格
+      hint: 現場大成功，實戰經歷與執行力爆棚。
+      effects:
+        skills: 12
+        social: 10
+        experience: 8
+        stress: 10
+    - id: sponsor-and-promo
+      label: 善用社群宣傳並拉攏不同社團一起跨界合作
+      hint: 人氣很旺，認識超多跨領域夥伴。
+      effects:
+        social: 12
+        skills: 8
+        experience: 4
+        stress: 4
+    - id: lean-execution
+      label: 精簡活動流程控好預算，把檢討報告寫紮實
+      hint: 不透支體力也不超支，穩穩拿高分。
+      effects:
+        academic: 10
+        skills: 6
+        money: 4
+        stress: -4

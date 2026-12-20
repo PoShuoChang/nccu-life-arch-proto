@@ -1,0 +1,85 @@
+[
+  {
+    "id": "FOOD-001",
+    "category": "food_local_area",
+    "title": "校門外吃什麼，本身就是每日決策",
+    "content": "政大校門鄰近指南路，學生美食討論長期集中在校門周邊與指南路巷弄。店家生命週期很短，因此 RAG 最好記「商圈型態」而不要永久寫死店名；遊戲可以用虛構店家映射便當、麵店、飲料、咖哩、小火鍋等學生餐飲類型。",
+    "tags": [
+      "指南路",
+      "美食",
+      "校門",
+      "學生商圈"
+    ],
+    "locations": [
+      "指南路二段",
+      "政大校門"
+    ],
+    "source_type": "official",
+    "source_url": "https://www.dcard.tw/f/nccu/p/232002196",
+    "verified": true,
+    "credibility": "medium",
+    "safe_as_fact": true
+  },
+  {
+    "id": "FOOD-002",
+    "category": "food_local_area",
+    "title": "吃飯不只花錢，也花下一堂課前的時間",
+    "content": "政大校園與校外餐飲集中時段會產生排隊，對遊戲而言應把「時間」一起算進吃飯選擇：便宜店排很久、較遠店人少、便利商店快但滿足感較低。這是模擬生活感的重要來源。",
+    "tags": [
+      "午餐",
+      "排隊",
+      "金錢",
+      "時間管理"
+    ],
+    "locations": [
+      "校內餐飲",
+      "指南路"
+    ],
+    "source_type": "scenario",
+    "source_url": "https://www.dcard.tw/f/nccu/p/232002196",
+    "verified": false,
+    "credibility": "medium",
+    "safe_as_fact": false
+  },
+  {
+    "id": "FOOD-003",
+    "category": "food_local_area",
+    "title": "「為了吃東西要不要下山」可以是一個真實選擇",
+    "content": "山上住宿生公開討論中常出現餐飲選擇較少的抱怨。官方資料也顯示自強宿舍區與山下生活機能位置不同。遊戲可以將「下山吃好一點」設為多花時間與體力、提升幸福值的選擇。",
+    "tags": [
+      "山上",
+      "吃飯",
+      "宿舍",
+      "幸福值"
+    ],
+    "locations": [
+      "自強宿舍",
+      "山下校區"
+    ],
+    "source_type": "scenario",
+    "source_url": "https://oic.nccu.edu.tw/Post/353",
+    "verified": false,
+    "credibility": "medium",
+    "safe_as_fact": false
+  },
+  {
+    "id": "FOOD-004",
+    "category": "food_local_area",
+    "title": "「要不要一起叫外送？」",
+    "content": "山上宿舍的地理條件讓團體叫外送、湊單、等外送成為很自然的社交場景。它不需要使用真實店名，就可以生成非常政大的宿舍劇情：本來要讀期中，最後四個人花半小時決定吃什麼。",
+    "tags": [
+      "宵夜",
+      "外送",
+      "室友",
+      "社交"
+    ],
+    "locations": [
+      "自強宿舍"
+    ],
+    "source_type": "scenario",
+    "source_url": "https://www.dcard.tw/f/nccu/p/242695089",
+    "verified": false,
+    "credibility": "medium",
+    "safe_as_fact": false
+  }
+]

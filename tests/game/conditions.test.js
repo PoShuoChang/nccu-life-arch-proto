@@ -1,7 +1,7 @@
 import { describe, expect, it } from 'vitest'
 import { describeCondition, evaluate } from '../../src/core/game/conditions.js'
 
-const scope = { variables: { hp: 10, gold: 0, name: 'x' }, flags: ['brave'] }
+const scope = { variables: { hp: 10, gold: 0, name: 'x' }, flags: ['brave'], character: { department: '資訊科學系' } }
 
 describe('evaluate', () => {
   it.each([
@@ -14,6 +14,8 @@ describe('evaluate', () => {
     [{ path: 'missing', op: '>=', value: 0 }, false],
     [{ flag: 'brave' }, true],
     [{ flag: 'coward' }, false],
+    [{ character: 'department', in: ['資訊科學系'] }, true],
+    [{ character: 'department', in: ['中國文學系', '法律學系'] }, false],
     [{ and: [{ path: 'hp', op: '>=', value: 5 }, { flag: 'brave' }] }, true],
     [{ and: [{ path: 'hp', op: '>=', value: 5 }, { flag: 'coward' }] }, false],
     [{ or: [{ path: 'gold', op: '>', value: 0 }, { flag: 'brave' }] }, true],

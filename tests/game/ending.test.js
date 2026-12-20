@@ -20,6 +20,50 @@ describe('computeEnding（nccu-life 的畢業規則）', async () => {
     expect(ending.id).toBe(id)
     expect(ending.titles.map((t) => t.id)).toEqual(titles)
   })
+
+  it('依科系、分數與數值偏向決定畢業去向（頂尖→哈佛／名校、優秀分學術／職場、失敗→7-11打工）', () => {
+    const topChinese = computeEnding(
+      pack.game.endings,
+      { academic: 190, skills: 170, social: 150, stress: 40, money: 140, experience: 150 },
+      { department: '中國文學系' }
+    )
+    expect(topChinese.destination.tierId).toBe('apex')
+    expect(topChinese.destination.hints.join(' ')).toContain('哈佛')
+
+    const academicChinese = computeEnding(
+      pack.game.endings,
+      { academic: 130, skills: 95, social: 95, stress: 50, money: 100, experience: 90 },
+      { department: '中國文學系' }
+    )
+    expect(academicChinese.destination.tierId).toBe('elite')
+    expect(academicChinese.destination.focus).toBe('academic')
+    expect(academicChinese.destination.title).toContain('助教')
+
+    const careerJournalism = computeEnding(
+      pack.game.endings,
+      { academic: 95, skills: 130, social: 130, stress: 50, money: 100, experience: 100 },
+      { department: '新聞學系' }
+    )
+    expect(careerJournalism.destination.tierId).toBe('elite')
+    expect(careerJournalism.destination.focus).toBe('career')
+    expect(careerJournalism.destination.title).toContain('三立新聞')
+
+    const academicCs = computeEnding(
+      pack.game.endings,
+      { academic: 130, skills: 100, social: 90, stress: 50, money: 100, experience: 90 },
+      { department: '資訊科學系' }
+    )
+    expect(academicCs.destination.tierId).toBe('elite')
+    expect(academicCs.destination.title).toContain('資工所')
+
+    const failed = computeEnding(
+      pack.game.endings,
+      { academic: 40, skills: 30, social: 20, stress: 185, money: 10, experience: 5 },
+      { department: '資訊科學系' }
+    )
+    expect(failed.destination.tierId).toBe('rock-bottom')
+    expect(failed.destination.title).toContain('7-11')
+  })
 })
 
 describe('computeEnding', () => {

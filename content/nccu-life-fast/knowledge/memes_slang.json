@@ -1,0 +1,101 @@
+[
+  {
+    "id": "MEM-001",
+    "category": "memes_slang",
+    "title": "「綜院」＝綜合院館",
+    "content": "政大學生說「我在綜院」時，通常就是綜合院館。這類建築縮寫應直接放進 RAG，否則 LLM 很容易把對話寫得不像學生。",
+    "tags": [
+      "綜院",
+      "縮寫",
+      "校園黑話"
+    ],
+    "locations": [
+      "綜合院館"
+    ],
+    "source_type": "official",
+    "source_url": "https://financial.nccu.edu.tw/index.php/3-1-2/",
+    "verified": true,
+    "credibility": "high",
+    "safe_as_fact": true
+  },
+  {
+    "id": "MEM-002",
+    "category": "memes_slang",
+    "title": "「你下一堂山上還山下？」",
+    "content": "「山上」與「山下」不只是地理描述，也是排課與生活判斷單位。同一天連續兩堂課分處不同區域，意味著必須計算走路、等車與體力。對遊戲而言，這個詞比精確海拔更重要。",
+    "tags": [
+      "山上",
+      "山下",
+      "跑堂",
+      "排課"
+    ],
+    "locations": [
+      "政大校園"
+    ],
+    "source_type": "official",
+    "source_url": "https://oic.nccu.edu.tw/Post/353",
+    "verified": true,
+    "credibility": "high",
+    "safe_as_fact": true
+  },
+  {
+    "id": "MEM-003",
+    "category": "memes_slang",
+    "title": "地名本身就是一個梗",
+    "content": "「好漢坡」已經是校園通用地名。遊戲 NPC 不需要說「通往自強宿舍的大型階梯」，直接說「走好漢坡」反而更像政大人。",
+    "tags": [
+      "好漢坡",
+      "黑話",
+      "校園地名"
+    ],
+    "locations": [
+      "好漢坡"
+    ],
+    "source_type": "official",
+    "source_url": "https://tisec.nccu.edu.tw/upload/17/doc/23347/暑期停車規定與校園平面圖.pdf",
+    "verified": true,
+    "credibility": "high",
+    "safe_as_fact": true
+  },
+  {
+    "id": "MEM-004",
+    "category": "memes_slang",
+    "title": "為了加到課而四處奔走",
+    "content": "過往學生把加簽流程戲稱為「加簽大地遊戲」：在不同教室、老師與系辦間奔走。這個稱呼很適合描述制度之外的學生感受。不過政大自 115 學年度第 2 學期起規劃將加簽退課線上化，因此遊戲若設定在 2027 年後，不應把紙本奔跑流程當成現行制度。",
+    "tags": [
+      "選課",
+      "加簽",
+      "大地遊戲",
+      "黑話"
+    ],
+    "locations": [
+      "教室",
+      "系辦"
+    ],
+    "source_type": "student_culture",
+    "source_url": "https://moltke.nccu.edu.tw/Registration/registration.do?action=conferenceInfo&conferenceID=X27325",
+    "verified": false,
+    "credibility": "high",
+    "safe_as_fact": false
+  },
+  {
+    "id": "MEM-005",
+    "category": "memes_slang",
+    "title": "校園事件常先在匿名社群發酵",
+    "content": "政大學生 Dcard 板長期存在選課、感情、宿舍、失物、奇聞、抱怨與迷因內容。遊戲可以模擬匿名校版，讓某些事件隔天以「有人昨晚是不是在綜院……」形式再次出現，增加世界的連續性。",
+    "tags": [
+      "Dcard",
+      "匿名社群",
+      "校版",
+      "八卦"
+    ],
+    "locations": [
+      "online"
+    ],
+    "source_type": "official",
+    "source_url": "https://www.dcard.tw/f/nccu",
+    "verified": true,
+    "credibility": "medium",
+    "safe_as_fact": true
+  }
+]

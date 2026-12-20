@@ -148,7 +148,8 @@ export async function loadPack(contentDir, id, registry) {
       game = await loadGameDefinition(
         { packId: id, readYaml, readText, listFiles },
         parsed.data.game,
-        ui.categories.length ? ui.categories.map((c) => c.id) : undefined
+        ui.categories.length ? ui.categories.map((c) => c.id) : undefined,
+        { character, peersEnabled: modules.some((m) => m.module.id === 'peers') }
       )
     } catch (error) {
       if (error instanceof GameDefinitionError) throw new PackError(error.message)
